@@ -1,0 +1,401 @@
+plugins {
+    id 'java-test-fixtures'
+    id 'com.github.node-gradle.node' version '7.1.0'
+    alias(libs.plugins.org.springframework.boot)
+    alias(libs.plugins.org.cyclonedx.bom)
+}
+
+tasks.named('bootJar') {
+    archiveFileName.set('app.jar')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+springBoot {
+    mainClass = 'se.inera.intyg.webcert.WebcertApplication'
+}
+
+def buildDirectory = project.layout.buildDirectory.get().asFile
+def applicationDir = "${rootProject.projectDir}/devops/dev"
+
+ext {
+    generatedJavaDir = file("${buildDirectory}/generatedSource/java")
+    xsdBindings = file("src/main/resources/schemas/dss/bindings.xjb")
+    xsdDir = file("src/main/resources/schemas/dss")
+}
+
+configurations {
+    // This is required to make the Schematron implementation pick up Saxon instead of Xalan.
+    runtime { exclude group: 'xalan', module: 'xalan' }
+
+    xsdgen
+
+    testImplemetationClasspath.extendsFrom implementation
+}
+
+tasks.register('xsd2Java') {
+    doLast {
+        mkdir generatedJavaDir.path
+        ant.taskdef(
+                name: 'xjc',
+                classname: 'com.sun.tools.xjc.XJCTask',
+                classpath: configurations.xsdgen.asPath
+        )
+        ant.xjc(
+                destdir: generatedJavaDir.path,
+                binding: xsdBindings,
+                fork: true) {
+            schema(dir: xsdDir.path, includes: "**/*.xsd")
+            produces(dir: generatedJavaDir.path, includes: "**/*")
+            jvmarg(value: '-Djavax.xml.accessExternalDTD=file')
+        }
+    }
+}
+
+compileJava.dependsOn(xsd2Java)
+sourceSets.main.java { srcDir generatedJavaDir }
+
+// The Webcert single-page app in frontend/, a pnpm workspace. check runs its lint and vitest
+// suite, and processResources builds its bundle into src/main/resources/static (Vite's outDir in
+// frontend/vite.config.ts), so app.jar carries it under static/.
+def frontendDir = file("${rootProject.projectDir}/frontend")
+def staticDir = file("${projectDir}/src/main/resources/static")
+
+node {
+    download = true
+    // A bump replaces node's component in gradle/verification-metadata.xml: its version, and one
+    // artifact for each node-v<version>-<os>-<arch>.tar.gz and node-v<version>-win-<arch>.zip
+    // line of the version's signed SHASUMS256.txt, its sha256 from that file. Every platform's,
+    // not only this machine's as --write-verification-metadata would write: nodeSetup fails
+    // verification on a platform left out, CI's among them.
+    version = '22.20.0' // frontend/.node-version
+    // A bump replaces pnpm's component in gradle/verification-metadata.xml: its version, the
+    // pnpm-<version>.tgz artifact and its sha512, from the npm registry's signed dist.integrity,
+    // or pnpmSetupVerified (below) fails verification.
+    pnpmVersion = '9.11.0' // frontend/package.json packageManager
+    workDir = file("${rootDir}/.gradle/nodejs")
+    pnpmWorkDir = file("${rootDir}/.gradle/pnpm")
+    nodeProjectDir = frontendDir
+}
+
+// The plugin's own inputs are the root package.json only. The workspace manifests are added, so
+// a change to one re-runs the install, as --frozen-lockfile on a clean CI checkout would.
+tasks.named('pnpmInstall') {
+    args = ['--frozen-lockfile']
+    inputs.file("${frontendDir}/pnpm-workspace.yaml").withPropertyName('pnpmWorkspace')
+    inputs.files(fileTree("${frontendDir}/packages") {
+        include '*/package.json'
+    }).withPropertyName('workspacePackageJsons').withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+// The plugin's pnpmSetup runs npm install pnpm@<pnpmVersion>, which fetches pnpm from the npm
+// registry against no hash this repository holds. Here Gradle resolves pnpm's tarball instead and
+// checks it against gradle/verification-metadata.xml, and npm installs that file with --offline,
+// so from it alone, into the directory the plugin's pnpm tasks run pnpm from. pnpmSetup is
+// disabled, not removed: pnpmInstall and every PnpmTask depend on it by name, and its dependency on
+// pnpmSetupVerified still runs. The repository, configuration, dependency and tasks for this are
+// kept together here, not split into the root build's repositories and this file's configurations
+// and dependencies blocks.
+repositories {
+    ivy {
+        name = 'npm registry'
+        url = 'https://registry.npmjs.org'
+        patternLayout { artifact '[module]/-/[module]-[revision].[ext]' }
+        metadataSources { artifact() }
+        content { includeModule('org.npmjs', 'pnpm') }
+    }
+}
+
+configurations {
+    pnpmDist {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+dependencies {
+    pnpmDist "org.npmjs:pnpm:${node.pnpmVersion.get()}@tgz"
+}
+
+// The plugin's own pnpm directory, pnpmWorkDir/pnpm-v<pnpmVersion>, mirrored on purpose from
+// node-gradle's VariantComputer.computePnpmDir (without its blank-version branch), not read off
+// pnpmSetup's pnpmDir, so that pnpmSetupVerified does not refer to the task it replaces. A
+// node-gradle bump that renames the directory leaves pnpm installed where the pnpm tasks do not
+// look; check it there.
+def pnpmDir = node.pnpmWorkDir.dir(node.pnpmVersion.map { "pnpm-v${it}" })
+
+def pnpmSetupVerified = tasks.register('pnpmSetupVerified', NpmTask) {
+    description = 'Installs pnpm from its tarball, verified by gradle/verification-metadata.xml.'
+    group = 'pnpm'
+    def tarball = configurations.pnpmDist
+    inputs.files(tarball).withPropertyName('pnpmTarball')
+    outputs.dir(pnpmDir)
+    npmCommand = ['install']
+    args = provider {
+        ['--global', '--no-save', '--offline', '--prefix', pnpmDir.get().asFile.absolutePath,
+         tarball.singleFile.absolutePath]
+    }
+}
+
+tasks.named('pnpmSetup') {
+    description = 'Disabled: pnpmSetupVerified installs pnpm.'
+    enabled = false
+    dependsOn pnpmSetupVerified
+}
+
+// Everything under frontend/ but what pnpm installs, what the builds write and Markdown, which no
+// task reads. Not a hand list of paths: one misses a configuration file such as
+// tailwind.config.ts, and a stale bundle then stays UP-TO-DATE. The test files and their support
+// stay in it, frontendBuild's input too: tailwind.config.ts's content scans every file under
+// src, so a class name in a test file reaches the bundle's CSS.
+def frontendSources = fileTree(frontendDir) {
+    exclude '**/node_modules/**'
+    exclude '**/dist/**'
+    exclude 'coverage/**'
+    exclude '**/*.md'
+}
+
+// -PskipFrontendBuild skips frontendBuild alone, so a backend developer's :app:test does not wait
+// for the bundle. The jar, bootRun and the integration suite then carry whatever bundle
+// src/main/resources/static already holds, stale or none, and SpaServingIT and ServerErrorIT test
+// that one. CI sets no -P property; check's frontendLint and frontendTest still run.
+def skipFrontendBuild = providers.gradleProperty('skipFrontendBuild')
+
+// frontendLint and frontendTest produce nothing, so each writes a marker to be up-to-date
+// checkable. Without one they run on every build.
+def frontendMarker = { String name -> layout.buildDirectory.file("frontend/${name}.marker") }
+
+// The app resolves @frontend/utils through its dist, so it is built before the app is linted,
+// tested or bundled.
+tasks.register('frontendBuildUtils', PnpmTask) {
+    description = 'Builds the @frontend/utils workspace package into its dist.'
+    dependsOn 'pnpmInstall'
+    workingDir = frontendDir
+    args = ['--filter', '@frontend/utils', 'build']
+    inputs.files(fileTree("${frontendDir}/packages/utils") {
+        exclude 'node_modules/**'
+        exclude 'dist/**'
+    }).withPropertyName('utilsSources').withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file("${frontendDir}/pnpm-lock.yaml").withPropertyName('pnpmLock').withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir("${frontendDir}/packages/utils/dist")
+}
+
+tasks.register('frontendLint', PnpmTask) {
+    description = 'Runs eslint over the frontend.'
+    dependsOn 'frontendBuildUtils'
+    workingDir = frontendDir
+    args = ['run', 'lint']
+    inputs.files(frontendSources).withPropertyName('frontendSources').withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.file(frontendMarker('lint'))
+    doLast {
+        def marker = frontendMarker('lint').get().asFile
+        marker.parentFile.mkdirs()
+        marker.text = 'ok'
+    }
+}
+
+// The suite runs once per CI pipeline: with coverage in the build step, which writes
+// frontend/coverage/lcov.info, so that `sonar` (the root build.gradle), run after it in the same
+// workspace, finds frontendTest up to date instead of running the suite again. The coverage is
+// collected on Jenkins, whose pipeline (intyg-app's pipelines/multibranch/Jenkinsfile) sets
+// JENKINS_URL but not CI, and on another CI that sets CI=true; and when `sonar` is among the
+// requested tasks, so that a local analysis has it too. A local build runs without it, which is
+// faster. The thresholds in vitest.config.ts apply only to a run with coverage, so they fail the
+// CI build step and a local `sonar`.
+def frontendTestCoverage = providers.environmentVariable('JENKINS_URL').isPresent() ||
+        providers.environmentVariable('CI').map { it == 'true' }.getOrElse(false) ||
+        gradle.startParameter.taskNames.any { it in ['sonar', ':sonar', 'sonarqube', ':sonarqube'] }
+
+// The test script (cross-env TZ=UTC vitest) with --run, because it watches on a terminal.
+// --silent=passed-only keeps the passing tests' console output out of the build log; a failing
+// test's output and the failure itself are still printed.
+tasks.register('frontendTest', PnpmTask) {
+    description = 'Runs the frontend vitest suite, with coverage on CI or for sonar.'
+    dependsOn 'frontendBuildUtils'
+    workingDir = frontendDir
+    args = ['run', 'test', '--run', '--silent=passed-only'] + (frontendTestCoverage ? ['--coverage'] : [])
+    inputs.files(frontendSources).withPropertyName('frontendSources').withPathSensitivity(PathSensitivity.RELATIVE)
+    // A run without coverage does not do for one that needs it
+    inputs.property('coverage', frontendTestCoverage)
+    outputs.file(frontendMarker('test'))
+    if (frontendTestCoverage) {
+        outputs.dir("${frontendDir}/coverage").withPropertyName('coverageReport')
+    }
+    doLast {
+        def marker = frontendMarker('test').get().asFile
+        marker.parentFile.mkdirs()
+        marker.text = 'ok'
+    }
+}
+
+tasks.register('frontendBuild', PnpmTask) {
+    description = 'Builds the frontend bundle into src/main/resources/static.'
+    dependsOn 'frontendBuildUtils'
+    workingDir = frontendDir
+    args = ['run', 'build']
+    inputs.files(frontendSources).withPropertyName('frontendSources').withPathSensitivity(PathSensitivity.RELATIVE)
+    // vite.config.ts adds or drops the legacy plugin by it, so it changes the bundle.
+    inputs.property('legacySupport', providers.environmentVariable('LEGACY_SUPPORT').orElse(''))
+    outputs.dir(staticDir)
+    onlyIf('-PskipFrontendBuild is not set') { !skipFrontendBuild.present }
+}
+
+// node-gradle's PnpmTask is not cacheable by itself, and it keeps the node extension out of its
+// inputs. The four frontend tasks declare their inputs and outputs, so they are made cacheable,
+// with the node and pnpm versions as inputs: a result made by another node is not restored.
+// nodeSetup, pnpmSetupVerified, pnpmSetup and pnpmInstall stay uncached. Nothing here turns the
+// cache on (CLAUDE.md).
+tasks.named { it in ['frontendBuildUtils', 'frontendLint', 'frontendTest', 'frontendBuild'] }.configureEach {
+    outputs.cacheIf { true }
+    inputs.property('nodeVersion', node.version)
+    inputs.property('pnpmVersion', node.pnpmVersion)
+}
+
+tasks.named('check') {
+    dependsOn 'frontendLint', 'frontendTest'
+}
+
+tasks.named('processResources') {
+    dependsOn 'frontendBuild'
+}
+
+// The bundle is written outside build/, so clean deletes it, or frontendBuild stays UP-TO-DATE
+// against a stale one.
+tasks.named('clean') {
+    delete staticDir
+}
+
+// ViteProxyPrefixesTest reads Vite's proxy list from frontend/vite.config.ts, outside this module.
+tasks.named('test') {
+    inputs.file("${frontendDir}/vite.config.ts").withPropertyName('viteConfig').withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+dependencies {
+    runtimeOnly project(':integration-fmb')
+    runtimeOnly project(':mail-stub')
+    runtimeOnly project(':notification-sender')
+    runtimeOnly project(':notification-stub')
+    runtimeOnly project(':integration-servicenow')
+    runtimeOnly project(':integration-certificate-analytics-service')
+    runtimeOnly project(':integration-certificate-print-service')
+    runtimeOnly project(':integration-private-practitioner-service')
+
+    implementation "se.inera.intyg.transportstyrelsen:intyg-transportstyrelsen-schemas:${intygTransportstyrelsenSchemasVersion}"
+    implementation "se.inera.intyg.common:af00213:${commonVersion}"
+    implementation "se.inera.intyg.common:af00251:${commonVersion}"
+    implementation "se.inera.intyg.common:ag114:${commonVersion}"
+    implementation "se.inera.intyg.common:ag7804:${commonVersion}"
+    implementation "se.inera.intyg.common:common-schemas:${commonVersion}"
+    implementation "se.inera.intyg.common:common-services:${commonVersion}"
+    implementation "se.inera.intyg.common:common-support:${commonVersion}"
+    implementation "se.inera.intyg.common:db:${commonVersion}"
+    implementation "se.inera.intyg.common:sos_parent:${commonVersion}"
+    implementation "se.inera.intyg.common:doi:${commonVersion}"
+    implementation "se.inera.intyg.common:fk-parent:${commonVersion}"
+    implementation "se.inera.intyg.common:fk7263:${commonVersion}"
+    implementation "se.inera.intyg.common:integration-util:${commonVersion}"
+    implementation "se.inera.intyg.common:lisjp:${commonVersion}"
+    implementation "se.inera.intyg.common:logging-util:${commonVersion}"
+    implementation "se.inera.intyg.common:luae_fs:${commonVersion}"
+    implementation "se.inera.intyg.common:luae_na:${commonVersion}"
+    implementation "se.inera.intyg.common:luse:${commonVersion}"
+    implementation "se.inera.intyg.common:ts-bas:${commonVersion}"
+    implementation "se.inera.intyg.common:ts-diabetes:${commonVersion}"
+    implementation "se.inera.intyg.common:tstrk1009:${commonVersion}"
+    implementation "se.inera.intyg.common:tstrk1062:${commonVersion}"
+
+    implementation "se.inera.intyg.clinicalprocess.healthcond.certificate:intyg-clinicalprocess-healthcond-certificate-schemas:${intygClinicalprocessSchemasVersion}"
+    implementation "se.inera.intyg.clinicalprocess.healthcond.rehabilitation:intyg-clinicalprocess-healthcond-rehabilitation-schemas:${intygHealthcondRehabilitationSchemasVersion}"
+    implementation "se.inera.intyg.clinicalprocess.healthcond.srs:intyg-clinicalprocess-healthcond-srs-schemas:${srsSchemasVersion}"
+    implementation "se.inera.intyg.schemas:schemas-contract:${schemasContractVersion}"
+    implementation "se.riv.clinicalprocess.healthcond.certificate:clinicalprocess-healthcond-certificate-schemas:${rivtaClinicalprocessSchemasVersion}"
+    implementation "se.riv.insuranceprocess.healthreporting:insuranceprocess-healthreporting-schemas:${rivtaInsuranceprocessSchemasVersion}"
+
+    implementation "org.springframework.boot:spring-boot-starter-activemq"
+    implementation "org.springframework.boot:spring-boot-starter-actuator"
+    implementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    implementation "org.springframework.boot:spring-boot-starter-data-redis"
+    implementation "org.springframework.boot:spring-boot-starter-jackson"
+    implementation "org.springframework.boot:spring-boot-starter-liquibase"
+    implementation "org.springframework.boot:spring-boot-starter-mail"
+    implementation "org.springframework.boot:spring-boot-starter-webmvc"
+    implementation "org.springframework.boot:spring-boot-starter-security"
+    implementation "org.springframework.boot:spring-boot-starter-session-data-redis"
+
+    implementation "codes.rafael.jaxb2_commons:jaxb2-basics"
+    implementation "com.github.ua-parser:uap-java:1.6.1"
+    implementation "com.google.guava:guava"
+    implementation "com.mysql:mysql-connector-j"
+    implementation "commons-io:commons-io"
+    implementation "io.micrometer:micrometer-registry-prometheus"
+    implementation "io.vavr:vavr"
+    implementation "jakarta.persistence:jakarta.persistence-api"
+    implementation "jakarta.transaction:jakarta.transaction-api"
+    implementation "jakarta.ws.rs:jakarta.ws.rs-api"
+    implementation "jakarta.xml.ws:jakarta.xml.ws-api"
+    implementation "net.javacrumbs.shedlock:shedlock-spring"
+    implementation "net.javacrumbs.shedlock:shedlock-provider-redis-spring"
+    runtimeOnly "org.apache.activemq:activemq-broker"
+    implementation "org.apache.cxf:cxf-rt-frontend-jaxrs"
+    implementation "org.apache.cxf:cxf-rt-frontend-jaxws"
+    implementation "org.apache.cxf:cxf-rt-transports-http"
+    implementation "org.apache.httpcomponents.client5:httpclient5"
+    implementation "org.apache.lucene:lucene-analysis-common"
+    implementation "org.apache.santuario:xmlsec:4.0.4"
+    implementation "org.jxls:jxls-poi"
+    implementation "org.liquibase:liquibase-core"
+    implementation 'org.springframework.security:spring-security-saml2-service-provider'
+    implementation "org.springframework.ws:spring-xml"
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9"
+    implementation "tools.jackson.dataformat:jackson-dataformat-yaml"
+    implementation "tools.jackson.jakarta.rs:jackson-jakarta-rs-json-provider"
+
+    implementation "se.inera.intyg.refdata:refdata:${refDataVersion}"
+
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testAnnotationProcessor 'org.projectlombok:lombok'
+    testCompileOnly 'org.projectlombok:lombok'
+
+    implementation "com.helger.schematron:ph-schematron-xslt"
+    testImplementation "com.h2database:h2"
+    testImplementation "org.glassfish.jaxb:jaxb-runtime"
+    testImplementation "org.mockito:mockito-junit-jupiter"
+    testImplementation "org.assertj:assertj-core"
+    testImplementation "org.springframework.boot:spring-boot-starter-data-jpa-test"
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "org.springframework.security:spring-security-test"
+    testImplementation "org.xmlunit:xmlunit-legacy"
+    testImplementation "se.inera.intyg.common:ts-parent:${commonVersion}"
+    testImplementation "se.inera.intyg.common:ag-parent:${commonVersion}"
+
+    testFixturesApi "com.tngtech.archunit:archunit-junit5:${archunitVersion}"
+
+    xsdgen "org.glassfish.jaxb:jaxb-xjc:${xsdgenVersion}"
+    xsdgen "com.sun.xml.bind:jaxb-impl:${xsdgenVersion}"
+}
+
+bootRun {
+    systemProperty("spring.profiles.active", "dev,testability-api,caching-enabled,ia-stub,certificate-analytics-service-active")
+    systemProperty("spring.config.additional-location", "file:${applicationDir}/config/")
+    systemProperty("application.dir", "${applicationDir}")
+    jvmArgs = [
+            "-Djava.awt.headless=true",
+            "-Dfile.encoding=UTF-8",
+            "-Dxml.catalog.cacheEnabled=false"
+    ]
+}
+
+tasks.register("appRunDebug") {
+    println("######## Running in Debug mode ########")
+    doFirst {
+        bootRun.configure {
+            jvmArgs += ["-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8820"]
+        }
+    }
+    finalizedBy("bootRun")
+}
+
+tasks.register("appRun") {
+    println("######## Running in normal mode ########")
+    finalizedBy("bootRun")
+}

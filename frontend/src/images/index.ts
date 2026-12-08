@@ -1,0 +1,20 @@
+export { ArrowLeftIcon } from './ArrowLeftIcon'
+export { AttentionIcon } from './AttentionIcon'
+export { default as bankIdLogoImage } from './BankID_logo.svg'
+export { default as CheckIcon } from './CheckIcon'
+export { ChevronDownIcon } from './ChevronDownIcon'
+export { ChevronUpIcon } from './ChevronUpIcon'
+export { CopyIcon } from './CopyIcon'
+export { LightbulpIcon } from './LightbulpIcon'
+export { default as QuestionCircle } from './QuestionCircle'
+
+export { StarFilledIcon } from './StarFilledIcon'
+export { StarIcon } from './StarIcon'
+
+export { default as calendarImage } from './calendar.svg'
+export { default as copyFile } from './copyfile.svg'
+export { default as epostImage } from './epost.svg'
+export { default as houseImage } from './house.svg'
+
+export { default as noDraftsImage } from './no-drafts-image.svg'
+export { default as noQuestionImage } from './no-questions-image.svg'

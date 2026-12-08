@@ -3,7 +3,7 @@ import java.util.concurrent.TimeUnit
 // Runs the AI resources bootstrap from settings.gradle, so it happens on an IDE project
 // import and on every Gradle invocation — before anyone has been told to run anything.
 //
-// The work itself is in .github/scripts/ai-bootstrap.sh, shared with the Claude Code
+// The work itself is in .claude/hooks/ai-bootstrap.sh, shared with the Claude Code
 // session-start hook. All this adds is a timeout and the guarantee that nothing here can
 // fail configuration: a developer without access to the submodule, or a CI job that clones
 // without submodules, still has to be able to build.
@@ -11,7 +11,7 @@ import java.util.concurrent.TimeUnit
 // Opt out with -PskipAiResources or SKIP_AI_RESOURCES=1.
 
 def repoRoot = settings.rootDir
-def bootstrapScriptPath = '.github/scripts/ai-bootstrap.sh'
+def bootstrapScriptPath = '.claude/hooks/ai-bootstrap.sh'
 def bootstrap = new File(repoRoot, bootstrapScriptPath)
 
 def skip = settings.startParameter.projectProperties.containsKey('skipAiResources') ||

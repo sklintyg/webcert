@@ -1,0 +1,206 @@
+/*
+ * Copyright (C) 2026 Inera AB (http://www.inera.se)
+ *
+ * This file is part of sklintyg (https://github.com/sklintyg).
+ *
+ * sklintyg is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * sklintyg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package se.inera.intyg.webcert.application.certificate.signed.decorator;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.nullable;
+import static org.mockito.Mockito.when;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import se.inera.intyg.common.support.model.CertificateState;
+import se.inera.intyg.common.support.model.Status;
+import se.inera.intyg.common.support.model.UtkastStatus;
+import se.inera.intyg.common.support.model.common.internal.HoSPersonal;
+import se.inera.intyg.common.support.modules.support.api.dto.CertificateMetaData;
+import se.inera.intyg.common.support.modules.support.api.dto.CertificateResponse;
+import se.inera.intyg.webcert.infrastructure.persistence.utkast.model.Utkast;
+import se.inera.intyg.webcert.infrastructure.persistence.utkast.model.VardpersonReferens;
+import se.inera.intyg.webcert.infrastructure.persistence.utkast.repository.UtkastRepository;
+
+/** Created by eriklupander on 2015-06-23. */
+@ExtendWith(MockitoExtension.class)
+class UtkastIntygDecoratorTest {
+
+  private static final String INTYG_JSON = "A bit of text representing json";
+  private static final String INTYG_TYPE = "fk7263";
+
+  private static final String INTYG_ID = "123";
+
+  private Utkast signedUtkast;
+
+  @Mock private UtkastRepository utkastRepository;
+
+  @InjectMocks private UtkastIntygDecoratorImpl testee;
+
+  @BeforeEach
+  void setup() {
+    HoSPersonal person = buildHosPerson();
+    VardpersonReferens vardperson = buildVardpersonReferens(person);
+
+    signedUtkast = buildUtkast(INTYG_ID, INTYG_TYPE, UtkastStatus.SIGNED, INTYG_JSON, vardperson);
+  }
+
+  @Test
+  void testNotAWebcertIntygDoesNotAddAnyStatuses() {
+
+    CertificateResponse response = buildCertificateResponse();
+
+    testee.decorateWithUtkastStatus(response);
+    assertEquals(1, response.getMetaData().getStatus().size());
+  }
+
+  @Test
+  void testRevokedStatusOnIntygDoesNotAddAnyStatuses() {
+
+    CertificateResponse response = buildCertificateResponse();
+    response
+        .getMetaData()
+        .getStatus()
+        .add(new Status(CertificateState.CANCELLED, "FKASSA", LocalDateTime.now()));
+
+    testee.decorateWithUtkastStatus(response);
+    assertEquals(2, response.getMetaData().getStatus().size());
+  }
+
+  @Test
+  void testRevokedIntygDoesNotAddAnyStatuses() {
+
+    CertificateResponse response = buildCertificateResponse();
+    CertificateResponse revokedResponse =
+        new CertificateResponse(
+            response.getInternalModel(), response.getUtlatande(), response.getMetaData(), true);
+
+    testee.decorateWithUtkastStatus(revokedResponse);
+    assertEquals(1, response.getMetaData().getStatus().size());
+  }
+
+  @Test
+  void testSentIntygDoesNotAddAnySentStatus() {
+
+    CertificateResponse response = buildCertificateResponse();
+    response
+        .getMetaData()
+        .getStatus()
+        .add(new Status(CertificateState.SENT, "FKASSA", LocalDateTime.now()));
+
+    testee.decorateWithUtkastStatus(response);
+    assertEquals(2, response.getMetaData().getStatus().size());
+  }
+
+  @Test
+  void testSentIntygWithRevokedUtkastDoesAddsRevokedStatus() {
+    signedUtkast.setSkickadTillMottagareDatum(LocalDateTime.now());
+    signedUtkast.setAterkalladDatum(LocalDateTime.now());
+    when(utkastRepository.findById(nullable(String.class)))
+        .thenReturn(Optional.ofNullable(signedUtkast));
+
+    CertificateResponse response = buildCertificateResponse();
+    response
+        .getMetaData()
+        .getStatus()
+        .add(new Status(CertificateState.SENT, "FKASSA", LocalDateTime.now()));
+
+    testee.decorateWithUtkastStatus(response);
+    assertEquals(3, response.getMetaData().getStatus().size());
+  }
+
+  @Test
+  void testSentStatusIsAddedFromUtkast() {
+    signedUtkast.setSkickadTillMottagareDatum(LocalDateTime.now());
+    when(utkastRepository.findById(nullable(String.class)))
+        .thenReturn(Optional.ofNullable(signedUtkast));
+
+    CertificateResponse response = buildCertificateResponse();
+
+    testee.decorateWithUtkastStatus(response);
+
+    assertEquals(2, response.getMetaData().getStatus().size());
+    assertEquals(CertificateState.RECEIVED, response.getMetaData().getStatus().get(0).getType());
+    assertEquals(CertificateState.SENT, response.getMetaData().getStatus().get(1).getType());
+  }
+
+  @Test
+  void testRevokedStatusIsAddedFromUtkast() {
+    signedUtkast.setSkickadTillMottagareDatum(LocalDateTime.now());
+    signedUtkast.setAterkalladDatum(LocalDateTime.now());
+    when(utkastRepository.findById(nullable(String.class)))
+        .thenReturn(Optional.ofNullable(signedUtkast));
+
+    CertificateResponse response = buildCertificateResponse();
+
+    testee.decorateWithUtkastStatus(response);
+
+    assertEquals(3, response.getMetaData().getStatus().size());
+    assertEquals(CertificateState.RECEIVED, response.getMetaData().getStatus().get(0).getType());
+    assertEquals(CertificateState.SENT, response.getMetaData().getStatus().get(1).getType());
+    assertEquals(CertificateState.CANCELLED, response.getMetaData().getStatus().get(2).getType());
+  }
+
+  private CertificateResponse buildCertificateResponse() {
+    return new CertificateResponse("{}", null, buildCertificateMetaData(), false);
+  }
+
+  private CertificateMetaData buildCertificateMetaData() {
+    CertificateMetaData metaData = new CertificateMetaData();
+    metaData.setStatus(new ArrayList<>());
+    Status statusSigned = new Status(CertificateState.RECEIVED, "FKASSA", LocalDateTime.now());
+    metaData.getStatus().add(statusSigned);
+    return metaData;
+  }
+
+  private HoSPersonal buildHosPerson() {
+    HoSPersonal person = new HoSPersonal();
+    person.setPersonId("AAA");
+    person.setFullstandigtNamn("Dr Dengroth");
+    return person;
+  }
+
+  private Utkast buildUtkast(
+      String intygId,
+      String type,
+      UtkastStatus status,
+      String model,
+      VardpersonReferens vardperson) {
+
+    Utkast intyg = new Utkast();
+    intyg.setIntygsId(intygId);
+    intyg.setIntygsTyp(type);
+    intyg.setStatus(status);
+    intyg.setModel(model);
+    intyg.setSkapadAv(vardperson);
+    intyg.setSenastSparadAv(vardperson);
+
+    return intyg;
+  }
+
+  private VardpersonReferens buildVardpersonReferens(HoSPersonal person) {
+    VardpersonReferens vardperson = new VardpersonReferens();
+    vardperson.setHsaId(person.getPersonId());
+    vardperson.setNamn(person.getFullstandigtNamn());
+    return vardperson;
+  }
+}

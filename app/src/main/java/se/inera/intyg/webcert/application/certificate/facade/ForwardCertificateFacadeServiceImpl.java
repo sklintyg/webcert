@@ -1,0 +1,72 @@
+/*
+ * Copyright (C) 2026 Inera AB (http://www.inera.se)
+ *
+ * This file is part of sklintyg (https://github.com/sklintyg).
+ *
+ * sklintyg is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * sklintyg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package se.inera.intyg.webcert.application.certificate.facade;
+
+import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import se.inera.intyg.common.support.facade.model.Certificate;
+import se.inera.intyg.common.support.facade.model.CertificateStatus;
+import se.inera.intyg.webcert.application.certificate.draft.UtkastService;
+import se.inera.intyg.webcert.application.certificate.facade.util.UtkastToCertificateConverter;
+import se.inera.intyg.webcert.application.message.arende.ArendeService;
+
+@Service("forwardCertificateFromWC")
+@RequiredArgsConstructor
+public class ForwardCertificateFacadeServiceImpl implements ForwardCertificateFacadeService {
+
+  private static final Logger LOG =
+      LoggerFactory.getLogger(ForwardCertificateFacadeServiceImpl.class);
+
+  private final UtkastService utkastService;
+
+  private final GetCertificateFacadeService getCertificateFacadeService;
+
+  private final UtkastToCertificateConverter utkastToCertificateConverter;
+
+  private final ArendeService arendeService;
+
+  @Override
+  public Certificate forwardCertificate(String certificateId, boolean forwarded) {
+    final var certificate = getCertificateFacadeService.getCertificate(certificateId, false, true);
+
+    if (certificate.getMetadata().getStatus() != CertificateStatus.SIGNED) {
+      return forwardDraft(certificateId, certificate, forwarded);
+    } else {
+      arendeService.setForwarded(certificateId);
+      return certificate;
+    }
+  }
+
+  private Certificate forwardDraft(
+      String certificateId, Certificate certificate, boolean forwarded) {
+    LOG.debug(
+        "Set certificate '{}' with version '{}' as forwarded '{}'",
+        certificateId,
+        certificate.getMetadata().getVersion(),
+        forwarded);
+    final var draft =
+        utkastService.setNotifiedOnDraft(
+            certificateId, certificate.getMetadata().getVersion(), forwarded);
+
+    LOG.debug("Get the forwarded certificate '{}'", certificateId);
+    return utkastToCertificateConverter.convert(draft);
+  }
+}

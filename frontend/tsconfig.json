@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "lib": ["esnext", "dom"],
+    "jsx": "react-jsx",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "strict": true,
+    "strictNullChecks": true,
+    // Would require some refactoring to enable noUncheckedIndexedAccess
+    "noUncheckedIndexedAccess": false,
+    "resolveJsonModule": true,
+    "skipDefaultLibCheck": true,
+    "skipLibCheck": true,
+    "outDir": "./dist",
+    "declaration": false,
+    "inlineSourceMap": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "paths": {
+      "@frontend/utils": ["./packages/utils/src/index.ts"]
+    },
+    "types": ["vitest/globals"]
+  },
+  "exclude": ["dist", "coverage", "node_modules", "packages", "**/*stories*"]
+}

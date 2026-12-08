@@ -1,0 +1,103 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v2/healthcareunit",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-ALMC"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "healthCareUnit": {
+            "archivedHealthCareProvider": null,
+            "archivedHealthCareUnit": null,
+            "archivedHealthCareUnitMember": null,
+            "feignedHealthCareProvider": null,
+            "feignedHealthCareUnit": null,
+            "feignedHealthCareUnitMember": null,
+            "healthCareProviderEndDate": null,
+            "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+            "healthCareProviderName": null,
+            "healthCareProviderOrgNo": "2-orgnr-ALFAMC",
+            "healthCareProviderPublicName": null,
+            "healthCareProviderStartDate": null,
+            "healthCareUnitEndDate": null,
+            "healthCareUnitHsaId": "TSTNMT2321000156-ALMC",
+            "healthCareUnitMemberEndDate": null,
+            "healthCareUnitMemberHsaId": null,
+            "healthCareUnitMemberName": null,
+            "healthCareUnitMemberPublicName": null,
+            "healthCareUnitMemberStartDate": null,
+            "healthCareUnitName": "Alfa Medicincentrum",
+            "healthCareUnitPublicName": null,
+            "healthCareUnitStartDate": null,
+            "unitIsHealthCareUnit": true
+          }
+        },
+        "rawBytes": "eyJoZWFsdGhDYXJlVW5pdCI6eyJhcmNoaXZlZEhlYWx0aENhcmVQcm92aWRlciI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdE1lbWJlciI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVQcm92aWRlciI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVVbml0IjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVVuaXRNZW1iZXIiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckVuZERhdGUiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEZBIiwiaGVhbHRoQ2FyZVByb3ZpZGVyTmFtZSI6bnVsbCwiaGVhbHRoQ2FyZVByb3ZpZGVyT3JnTm8iOiIyLW9yZ25yLUFMRkFNQyIsImhlYWx0aENhcmVQcm92aWRlclB1YmxpY05hbWUiOm51bGwsImhlYWx0aENhcmVQcm92aWRlclN0YXJ0RGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdEhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTE1DIiwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlckhzYUlkIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlck5hbWUiOm51bGwsImhlYWx0aENhcmVVbml0TWVtYmVyUHVibGljTmFtZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJTdGFydERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0TmFtZSI6IkFsZmEgTWVkaWNpbmNlbnRydW0iLCJoZWFsdGhDYXJlVW5pdFB1YmxpY05hbWUiOm51bGwsImhlYWx0aENhcmVVbml0U3RhcnREYXRlIjpudWxsLCJ1bml0SXNIZWFsdGhDYXJlVW5pdCI6dHJ1ZX19"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/person",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "personId": "191212121212",
+          "queryCache": true
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "person": {
+            "avliden": false,
+            "efternamn": "Tolvansson",
+            "fornamn": "Tolvan",
+            "mellannamn": "TPU",
+            "personnummer": "191212121212",
+            "postadress": "Svensson, Storgatan 1, PL 1234",
+            "postnummer": "12345",
+            "postort": "Småmåla",
+            "sekretessmarkering": false,
+            "testIndicator": false
+          },
+          "status": "FOUND"
+        },
+        "rawBytes": "eyJwZXJzb24iOnsiYXZsaWRlbiI6ZmFsc2UsImVmdGVybmFtbiI6IlRvbHZhbnNzb24iLCJmb3JuYW1uIjoiVG9sdmFuIiwibWVsbGFubmFtbiI6IlRQVSIsInBlcnNvbm51bW1lciI6IjE5MTIxMjEyMTIxMiIsInBvc3RhZHJlc3MiOiJTdmVuc3NvbiwgU3RvcmdhdGFuIDEsIFBMIDEyMzQiLCJwb3N0bnVtbWVyIjoiMTIzNDUiLCJwb3N0b3J0IjoiU23DpW3DpWxhIiwic2VrcmV0ZXNzbWFya2VyaW5nIjpmYWxzZSwidGVzdEluZGljYXRvciI6ZmFsc2V9LCJzdGF0dXMiOiJGT1VORCJ9"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

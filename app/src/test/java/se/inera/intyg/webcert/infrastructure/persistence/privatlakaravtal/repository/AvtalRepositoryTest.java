@@ -1,0 +1,175 @@
+/*
+ * Copyright (C) 2026 Inera AB (http://www.inera.se)
+ *
+ * This file is part of sklintyg (https://github.com/sklintyg).
+ *
+ * sklintyg is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * sklintyg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package se.inera.intyg.webcert.infrastructure.persistence.privatlakaravtal.repository;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import java.time.LocalDateTime;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
+import org.springframework.transaction.annotation.Transactional;
+import se.inera.intyg.webcert.infrastructure.persistence.privatlakaravtal.model.Avtal;
+
+/** Created by eriklupander on 2015-08-05. */
+@DataJpaTest
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+@Transactional
+class AvtalRepositoryTest {
+
+  private static final String AVTAL_TEXT = "En väldigt lång avtalstext";
+  private static final String HSA_ID = "userId1234";
+
+  @Autowired private AvtalRepository avtalRepository;
+
+  @Autowired private GodkantAvtalRepository godkantAvtalRepository;
+
+  @PersistenceContext private EntityManager em;
+
+  @BeforeEach
+  void before() {
+    avtalRepository.deleteAll();
+  }
+
+  @Test
+  void testFindById() {
+    Avtal saved = buildAvtal(1, AVTAL_TEXT);
+    avtalRepository.save(saved);
+    Avtal read = avtalRepository.findById(saved.getAvtalVersion()).orElse(null);
+    assertNotNull(read);
+    assertEquals(read.getAvtalText(), AVTAL_TEXT);
+  }
+
+  @Test
+  void testGetLatestAvtalVersion() {
+    Avtal saved1 = buildAvtal(1, AVTAL_TEXT);
+    Avtal saved2 = buildAvtal(2, AVTAL_TEXT);
+    Avtal saved3 = buildAvtal(3, AVTAL_TEXT);
+    avtalRepository.save(saved2);
+    avtalRepository.save(saved3);
+    avtalRepository.save(saved1);
+
+    Integer latestAvtalVersion = avtalRepository.getLatestAvtalVersion();
+    assertEquals(3, latestAvtalVersion.intValue());
+  }
+
+  @Test
+  void testGetLatestAvtalVersionNoAvtalStored() {
+    Integer latestAvtalVersion = avtalRepository.getLatestAvtalVersion();
+    assertEquals(-1, latestAvtalVersion.intValue());
+  }
+
+  @Test
+  void testUserHasNotApprovedAvtal() {
+    Avtal saved1 = buildAvtal(1, AVTAL_TEXT);
+    avtalRepository.save(saved1);
+    Integer latestAvtalVersion = avtalRepository.getLatestAvtalVersion();
+    boolean approved = godkantAvtalRepository.userHasApprovedAvtal(HSA_ID, latestAvtalVersion);
+    assertFalse(approved);
+  }
+
+  @Test
+  void testUserHasApprovedOldAvtal() {
+    Avtal saved1 = buildAvtal(1, AVTAL_TEXT);
+    Avtal saved2 = buildAvtal(2, AVTAL_TEXT);
+
+    avtalRepository.save(saved1);
+    avtalRepository.save(saved2);
+
+    Integer latestAvtalVersion = avtalRepository.getLatestAvtalVersion();
+
+    godkantAvtalRepository.approveAvtal(HSA_ID, 1);
+
+    boolean approved = godkantAvtalRepository.userHasApprovedAvtal(HSA_ID, latestAvtalVersion);
+    assertFalse(approved);
+  }
+
+  @Test
+  void testApproveAvtal() {
+    Avtal saved1 = buildAvtal(1, AVTAL_TEXT);
+    avtalRepository.save(saved1);
+    Integer latestAvtalVersion = avtalRepository.getLatestAvtalVersion();
+
+    godkantAvtalRepository.approveAvtal(HSA_ID, latestAvtalVersion);
+
+    boolean approved = godkantAvtalRepository.userHasApprovedAvtal(HSA_ID, latestAvtalVersion);
+    assertTrue(approved);
+  }
+
+  @Test
+  void testApproveSameAvtalTwice() {
+    Avtal saved1 = buildAvtal(1, AVTAL_TEXT);
+    avtalRepository.save(saved1);
+    Integer latestAvtalVersion = avtalRepository.getLatestAvtalVersion();
+
+    godkantAvtalRepository.approveAvtal(HSA_ID, latestAvtalVersion);
+
+    // Applicaton code should stop this from triggering unique constraint
+    godkantAvtalRepository.approveAvtal(HSA_ID, latestAvtalVersion);
+
+    boolean approved = godkantAvtalRepository.userHasApprovedAvtal(HSA_ID, latestAvtalVersion);
+    assertTrue(approved);
+  }
+
+  @Test
+  void testRemoveApprovedAvtal() {
+    Avtal saved1 = buildAvtal(1, AVTAL_TEXT);
+    avtalRepository.save(saved1);
+    Integer latestAvtalVersion = avtalRepository.getLatestAvtalVersion();
+    godkantAvtalRepository.approveAvtal(HSA_ID, latestAvtalVersion);
+
+    godkantAvtalRepository.removeUserApprovement(HSA_ID, latestAvtalVersion);
+
+    boolean approved = godkantAvtalRepository.userHasApprovedAvtal(HSA_ID, latestAvtalVersion);
+    assertFalse(approved);
+  }
+
+  @Test
+  void testRemoveAllApprovedAvtalForUser() {
+    Avtal saved1 = buildAvtal(1, AVTAL_TEXT);
+    Avtal saved2 = buildAvtal(2, AVTAL_TEXT);
+    Avtal saved3 = buildAvtal(3, AVTAL_TEXT);
+    avtalRepository.save(saved1);
+    avtalRepository.save(saved2);
+    avtalRepository.save(saved3);
+
+    Integer latestAvtalVersion = avtalRepository.getLatestAvtalVersion();
+    godkantAvtalRepository.approveAvtal(HSA_ID, latestAvtalVersion);
+
+    godkantAvtalRepository.removeAllUserApprovments(HSA_ID);
+
+    boolean approved = godkantAvtalRepository.userHasApprovedAvtal(HSA_ID, latestAvtalVersion);
+    assertFalse(approved);
+  }
+
+  private Avtal buildAvtal(int version, String avtalText) {
+    Avtal avtal = new Avtal();
+    avtal.setAvtalVersion(version);
+    avtal.setAvtalText(avtalText);
+    avtal.setVersionDatum(LocalDateTime.now());
+    return avtal;
+  }
+}

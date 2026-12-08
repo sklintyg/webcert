@@ -1,0 +1,27 @@
+[
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/certificate/${certificateId}/exists"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "exists": false
+        },
+        "rawBytes": "eyJleGlzdHMiOmZhbHNlfQ=="
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

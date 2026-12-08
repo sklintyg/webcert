@@ -15,34 +15,24 @@ dependencyResolutionManagement {
 
 rootProject.name = 'webcert'
 
-include ':webcert-common'
-include ':webcert-persistence'
 include ':notification-sender'
-include ':fmb-integration'
+include ':integration-fmb'
 include ':mail-stub'
 include ':notification-stub'
-include ':webcert-web'
-include ':integration-api'
-include ':servicenow-integration'
-include ':webcert-logging'
+include ':app'
+include ':integration-servicenow'
 include ':integration-certificate-analytics-service'
 include ':integration-certificate-print-service'
 include ':integration-private-practitioner-service'
-include ':webcert-print'
-include ':infra'
+include ':integration-test'
 
-project(':webcert-common').projectDir = "$rootDir/common" as File
-project(':webcert-persistence').projectDir = "$rootDir/persistence" as File
 project(':notification-sender').projectDir = "$rootDir/notification-sender" as File
-project(':fmb-integration').projectDir = "$rootDir/integration/fmb-integration" as File
+project(':integration-fmb').projectDir = "$rootDir/integration-fmb" as File
 project(':mail-stub').projectDir = "$rootDir/stubs/mail-stub" as File
 project(':notification-stub').projectDir = "$rootDir/stubs/notification-stub" as File
-project(':webcert-web').projectDir = "$rootDir/web" as File
-project(':integration-api').projectDir = "$rootDir/integration/integration-api" as File
-project(':servicenow-integration').projectDir = "$rootDir/integration/servicenow-integration" as File
-project(':webcert-logging').projectDir = "$rootDir/logging" as File
+project(':app').projectDir = "$rootDir/app" as File
+project(':integration-servicenow').projectDir = "$rootDir/integration-servicenow" as File
 project(':integration-certificate-analytics-service').projectDir = "$rootDir/integration-certificate-analytics-service" as File
 project(':integration-certificate-print-service').projectDir = "$rootDir/integration-certificate-print-service" as File
 project(':integration-private-practitioner-service').projectDir = "$rootDir/integration-private-practitioner-service" as File
-project(':webcert-print').projectDir = "$rootDir/print" as File
-project(':infra').projectDir = "$rootDir/infra" as File
+project(':integration-test').projectDir = "$rootDir/integration-test" as File

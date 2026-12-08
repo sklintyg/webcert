@@ -1,0 +1,52 @@
+[
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/certificatetypeinfo/ts-diabetes/exists"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "certificateModelId": null
+        },
+        "rawBytes": "eyJjZXJ0aWZpY2F0ZU1vZGVsSWQiOm51bGx9"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/testability/certificate/types/ts-diabetes"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "certificateModelIds": []
+        },
+        "rawBytes": "eyJjZXJ0aWZpY2F0ZU1vZGVsSWRzIjpbXX0="
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

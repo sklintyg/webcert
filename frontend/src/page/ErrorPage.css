@@ -1,0 +1,53 @@
+/*
+ * The error page's message, Figma 197:8621's "Heading & text", on IDS 9.6.1 tokens. The 17 content files
+ * DisplayError renders give the title as a first <p><strong> and the text as the <p>s after it, and the lists'
+ * error alert renders them too, so the markup stays and only ErrorPage's wrapper, .wc-error-page, restyles
+ * them: the title takes .ids-heading-l's declarations, the text .ids-preamble's, scoped by mode as IDS scopes
+ * its own.
+ */
+
+.ids--light .wc-error-page > p:first-child,
+.ids--dark .wc-error-page > p:first-child {
+  font-style: normal;
+  color: var(--ids-color-heading-text-l);
+  font-family: var(--ids-font-family-heading);
+  font-size: var(--ids-font-size-heading-l);
+  line-height: var(--ids-font-line-height-heading-l);
+  letter-spacing: var(--ids-font-letter-spacing-heading-l);
+  font-weight: var(--ids-font-weight-heading-l);
+}
+
+.ids--light .wc-error-page > p:first-child strong,
+.ids--dark .wc-error-page > p:first-child strong {
+  font-weight: var(--ids-font-weight-heading-l);
+}
+
+.ids--light .wc-error-page > p:not(:first-child),
+.ids--dark .wc-error-page > p:not(:first-child) {
+  font-style: normal;
+  color: var(--ids-color-surface-text-on-default);
+  font-family: var(--ids-font-family-preamble);
+  font-size: var(--ids-font-size-preamble);
+  line-height: var(--ids-font-line-height-preamble);
+  font-weight: var(--ids-font-weight-preamble);
+  letter-spacing: 0;
+}
+
+/* Figma's 42 px warning glyph: IDS's largest icon size, .ids-icon--l, is 24 px. The icon is 1em square. */
+.ids--light .wc-error-page-icon,
+.ids--dark .wc-error-page-icon {
+  font-size: 2.625rem;
+}
+
+/* The text's link, "Inera Support", at the preamble's size: .ids-link alone sets body text's. */
+.ids--light .wc-error-page a,
+.ids--dark .wc-error-page a {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Figma's 8 px between the title and the text, and between the text's paragraphs. */
+.ids--light .wc-error-page > p + p,
+.ids--dark .wc-error-page > p + p {
+  margin-top: var(--ids-8);
+}

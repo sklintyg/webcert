@@ -1,0 +1,25 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/inera-certificate/list-certificates-for-care/v3.0"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "text/xml;charset=UTF-8"
+        ]
+      },
+      "body": {
+        "type": "XML",
+        "xml": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><ns4:ListCertificatesForCareResponse xmlns:ns8=\"urn:riv:itintegration:registry:1\" xmlns:ns7=\"urn:riv:clinicalprocess:healthcond:certificate:3.4\" xmlns:ns6=\"urn:riv:clinicalprocess:healthcond:certificate:3.2\" xmlns:ns5=\"urn:riv:clinicalprocess:healthcond:certificate:3\" xmlns:ns4=\"urn:riv:clinicalprocess:healthcond:certificate:ListCertificatesForCareResponder:3\" xmlns:ns3=\"urn:riv:clinicalprocess:healthcond:certificate:types:3\" xmlns:dsf=\"http://www.w3.org/2002/06/xmldsig-filter2\" xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\"><ns4:intygsLista/></ns4:ListCertificatesForCareResponse></soap:Body></soap:Envelope>",
+        "rawBytes": "PHNvYXA6RW52ZWxvcGUgeG1sbnM6c29hcD0iaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvc29hcC9lbnZlbG9wZS8iPjxzb2FwOkJvZHk+PG5zNDpMaXN0Q2VydGlmaWNhdGVzRm9yQ2FyZVJlc3BvbnNlIHhtbG5zOm5zOD0idXJuOnJpdjppdGludGVncmF0aW9uOnJlZ2lzdHJ5OjEiIHhtbG5zOm5zNz0idXJuOnJpdjpjbGluaWNhbHByb2Nlc3M6aGVhbHRoY29uZDpjZXJ0aWZpY2F0ZTozLjQiIHhtbG5zOm5zNj0idXJuOnJpdjpjbGluaWNhbHByb2Nlc3M6aGVhbHRoY29uZDpjZXJ0aWZpY2F0ZTozLjIiIHhtbG5zOm5zNT0idXJuOnJpdjpjbGluaWNhbHByb2Nlc3M6aGVhbHRoY29uZDpjZXJ0aWZpY2F0ZTozIiB4bWxuczpuczQ9InVybjpyaXY6Y2xpbmljYWxwcm9jZXNzOmhlYWx0aGNvbmQ6Y2VydGlmaWNhdGU6TGlzdENlcnRpZmljYXRlc0ZvckNhcmVSZXNwb25kZXI6MyIgeG1sbnM6bnMzPSJ1cm46cml2OmNsaW5pY2FscHJvY2VzczpoZWFsdGhjb25kOmNlcnRpZmljYXRlOnR5cGVzOjMiIHhtbG5zOmRzZj0iaHR0cDovL3d3dy53My5vcmcvMjAwMi8wNi94bWxkc2lnLWZpbHRlcjIiIHhtbG5zOmRzPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwLzA5L3htbGRzaWcjIj48bnM0OmludHlnc0xpc3RhLz48L25zNDpMaXN0Q2VydGlmaWNhdGVzRm9yQ2FyZVJlc3BvbnNlPjwvc29hcDpCb2R5Pjwvc29hcDpFbnZlbG9wZT4=",
+        "contentType": "text/xml; charset=utf-8"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

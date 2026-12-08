@@ -1,7 +1,5 @@
 dependencies {
-    implementation project(':webcert-common')
-    implementation project(':webcert-logging')
-    implementation project(':webcert-persistence')
+    compileOnly project(':app')
 
     implementation "ch.qos.logback:logback-classic"
     implementation "tools.jackson.core:jackson-core"
@@ -17,5 +15,8 @@ dependencies {
 
     annotationProcessor "org.projectlombok:lombok"
 
+    testImplementation(project(':app')) { exclude module: 'integration-certificate-analytics-service' }
+    testImplementation(testFixtures(project(':app'))) { exclude module: 'integration-certificate-analytics-service' }
     testImplementation "org.mockito:mockito-junit-jupiter"
+    testImplementation "com.tngtech.archunit:archunit-junit5:${archunitVersion}"
 }

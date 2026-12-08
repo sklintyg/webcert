@@ -1,0 +1,135 @@
+/*
+ * Webcert's element reset: the element-level declarations of inera-core-css 0.16.0
+ * (dist/inera-master.css, at the line number in the comment above each group) that took effect
+ * beside IDS 9.6.1's styles.css and index.css, copied verbatim, so that inera-core-css was
+ * removed without the screens' spacing, lists, buttons and headings moving. Tailwind's preflight
+ * is off, and IDS resets only some of these.
+ *
+ * App.tsx imports it first: IDS's rules, scoped by .ids--light and .ids--dark, and index.css beat
+ * it as they beat inera-core-css.
+ *
+ * Left out: what IDS or index.css already set (body's font, colour and size; links' and headings'
+ * colour and font; p + p, which IDS's p margin overrides; img's max-width and display; box-sizing),
+ * inera's rules on its own classes, and the a:focus, button:focus outline (2px solid #a1958a):
+ * a link or button focused by a click draws no ring, and IDS's :focus-visible ring stays.
+ */
+
+/* inera-master.css:103 */
+body {
+  background-color: #fff;
+  line-height: 1.64;
+  padding: 0;
+}
+
+/* :117 — IDS zeroes the margin of body, h1–h6, p, dl, dd, figure and picture only */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* :121 — its font is IDS's font: inherit */
+[type='button'] {
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+}
+
+/* :129 */
+button,
+[type='button'],
+[type='reset'],
+[type='submit'] {
+  -webkit-appearance: button;
+  user-select: none;
+  cursor: pointer;
+}
+
+/* :137 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+caption {
+  text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
+}
+
+/* :150 */
+dialog {
+  border: none;
+}
+
+/* :153 */
+img {
+  height: auto;
+}
+
+/* :158 */
+iframe {
+  max-width: 100%;
+}
+
+/* :161 */
+ol,
+ul,
+dl {
+  list-style: none;
+}
+
+/* :166 */
+th,
+dt {
+  font-weight: bold;
+}
+
+/* :173 */
+fieldset {
+  border: 0;
+}
+
+/* :181 */
+[hidden] {
+  display: none !important;
+}
+
+/* :184 */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* :2719 */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* :2996–3029 — their font and colour are index.css's */
+h1 {
+  font-weight: 700;
+  font-size: 2.5em;
+  line-height: 1.25;
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 1.75em;
+  line-height: 1.28;
+}
+
+h3 {
+  font-weight: 700;
+  font-size: 1.375em;
+  line-height: 1.27;
+}
+
+h4 {
+  font-weight: 700;
+  font-size: 1.125em;
+  line-height: 1.44;
+}
+
+/* :3310 */
+dd + dt {
+  margin-top: 0.625em;
+}

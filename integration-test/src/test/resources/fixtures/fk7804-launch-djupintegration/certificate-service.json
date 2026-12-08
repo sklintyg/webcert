@@ -1,0 +1,1431 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/message/216ef2da-96d3-4df9-9097-de58ed010b0b",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "careProvider": {
+            "id": "TSTNMT2321000156-ALFA",
+            "name": "Alfa Regionen"
+          },
+          "careUnit": {
+            "address": "Storgatan 1",
+            "city": "Småmåla",
+            "email": "AlfaPC@webcert.invalid.se",
+            "id": "TSTNMT2321000156-ALPC",
+            "inactive": false,
+            "name": "Alfa Psykiatricentrum",
+            "phoneNumber": "0101234567890",
+            "workplaceCode": "1234567890",
+            "zipCode": "12345"
+          },
+          "patient": {
+            "city": "Småmåla",
+            "deceased": false,
+            "firstName": "Tolvan",
+            "id": {
+              "id": "19121212-1212",
+              "type": "PERSONAL_IDENTITY_NUMBER"
+            },
+            "lastName": "Tolvansson",
+            "middleName": "TPU",
+            "protectedPerson": false,
+            "street": "Svensson, Storgatan 1, PL 1234",
+            "testIndicated": false,
+            "zipCode": "12345"
+          },
+          "unit": {
+            "address": "Storgatan 1",
+            "city": "Småmåla",
+            "email": "AlfaPC@webcert.invalid.se",
+            "id": "TSTNMT2321000156-ALPC",
+            "inactive": false,
+            "name": "Alfa Psykiatricentrum",
+            "phoneNumber": "0101234567890",
+            "workplaceCode": "1234567890",
+            "zipCode": "12345"
+          },
+          "user": {
+            "accessScope": "WITHIN_CARE_PROVIDER",
+            "agreement": true,
+            "allowCopy": true,
+            "blocked": false,
+            "firstName": "Ajla",
+            "fullName": "Ajla Doktor",
+            "healthCareProfessionalLicence": [],
+            "id": "TSTNMT2321000156-DRAA",
+            "lastName": "Doktor",
+            "paTitles": [
+              {
+                "code": "204010",
+                "description": "Läkare ej legitimerad, allmäntjänstgöring"
+              }
+            ],
+            "responsibleHospName": "",
+            "role": "DOCTOR",
+            "specialities": [],
+            "srsActive": false
+          }
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "questions": [
+            {
+              "answer": null,
+              "answeredByCertificate": null,
+              "author": "Försäkringskassan",
+              "certificateId": "216ef2da-96d3-4df9-9097-de58ed010b0b",
+              "complements": [],
+              "contactInfo": [],
+              "forwarded": false,
+              "handled": false,
+              "id": "bb691bbb-3ccf-4c9a-88d9-216ec526c7b5",
+              "isForwarded": false,
+              "isHandled": false,
+              "lastDateToReply": null,
+              "lastUpdate": "2026-10-23T10:48:39",
+              "links": [
+                {
+                  "body": null,
+                  "description": "Svara på fråga",
+                  "enabled": true,
+                  "name": "Skapa",
+                  "title": null,
+                  "type": "ANSWER_QUESTION"
+                },
+                {
+                  "body": null,
+                  "description": "Hantera fråga",
+                  "enabled": true,
+                  "name": "Hantera",
+                  "title": null,
+                  "type": "HANDLE_QUESTION"
+                }
+              ],
+              "message": "Hur har arbetsförmågan utvecklats sedan intyget skrevs?",
+              "reminders": [],
+              "sent": "2026-10-23T10:48:30",
+              "subject": "Övrigt - Övrigt",
+              "type": "OTHER"
+            }
+          ]
+        },
+        "rawBytes": "eyJxdWVzdGlvbnMiOlt7ImFuc3dlciI6bnVsbCwiYW5zd2VyZWRCeUNlcnRpZmljYXRlIjpudWxsLCJhdXRob3IiOiJGw7Zyc8Oka3Jpbmdza2Fzc2FuIiwiY2VydGlmaWNhdGVJZCI6IjIxNmVmMmRhLTk2ZDMtNGRmOS05MDk3LWRlNThlZDAxMGIwYiIsImNvbXBsZW1lbnRzIjpbXSwiY29udGFjdEluZm8iOltdLCJmb3J3YXJkZWQiOmZhbHNlLCJoYW5kbGVkIjpmYWxzZSwiaWQiOiJiYjY5MWJiYi0zY2NmLTRjOWEtODhkOS0yMTZlYzUyNmM3YjUiLCJpc0ZvcndhcmRlZCI6ZmFsc2UsImlzSGFuZGxlZCI6ZmFsc2UsImxhc3REYXRlVG9SZXBseSI6bnVsbCwibGFzdFVwZGF0ZSI6IjIwMjYtMTAtMjNUMTA6NDg6MzkiLCJsaW5rcyI6W3siYm9keSI6bnVsbCwiZGVzY3JpcHRpb24iOiJTdmFyYSBww6UgZnLDpWdhIiwiZW5hYmxlZCI6dHJ1ZSwibmFtZSI6IlNrYXBhIiwidGl0bGUiOm51bGwsInR5cGUiOiJBTlNXRVJfUVVFU1RJT04ifSx7ImJvZHkiOm51bGwsImRlc2NyaXB0aW9uIjoiSGFudGVyYSBmcsOlZ2EiLCJlbmFibGVkIjp0cnVlLCJuYW1lIjoiSGFudGVyYSIsInRpdGxlIjpudWxsLCJ0eXBlIjoiSEFORExFX1FVRVNUSU9OIn1dLCJtZXNzYWdlIjoiSHVyIGhhciBhcmJldHNmw7ZybcOlZ2FuIHV0dmVja2xhdHMgc2VkYW4gaW50eWdldCBza3JldnM/IiwicmVtaW5kZXJzIjpbXSwic2VudCI6IjIwMjYtMTAtMjNUMTA6NDg6MzAiLCJzdWJqZWN0Ijoiw5Z2cmlndCAtIMOWdnJpZ3QiLCJ0eXBlIjoiT1RIRVIifV19"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/certificate/216ef2da-96d3-4df9-9097-de58ed010b0b",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "careProvider": {
+            "id": "TSTNMT2321000156-ALFA",
+            "name": "Alfa Regionen"
+          },
+          "careUnit": {
+            "address": "Storgatan 1",
+            "city": "Småmåla",
+            "email": "AlfaPC@webcert.invalid.se",
+            "id": "TSTNMT2321000156-ALPC",
+            "inactive": false,
+            "name": "Alfa Psykiatricentrum",
+            "phoneNumber": "0101234567890",
+            "workplaceCode": "1234567890",
+            "zipCode": "12345"
+          },
+          "unit": {
+            "address": "Storgatan 1",
+            "city": "Småmåla",
+            "email": "AlfaPC@webcert.invalid.se",
+            "id": "TSTNMT2321000156-ALPC",
+            "inactive": false,
+            "name": "Alfa Psykiatricentrum",
+            "phoneNumber": "0101234567890",
+            "workplaceCode": "1234567890",
+            "zipCode": "12345"
+          },
+          "user": {
+            "accessScope": "WITHIN_CARE_PROVIDER",
+            "agreement": true,
+            "allowCopy": true,
+            "blocked": false,
+            "firstName": "Ajla",
+            "fullName": "Ajla Doktor",
+            "healthCareProfessionalLicence": [],
+            "id": "TSTNMT2321000156-DRAA",
+            "lastName": "Doktor",
+            "paTitles": [
+              {
+                "code": "204010",
+                "description": "Läkare ej legitimerad, allmäntjänstgöring"
+              }
+            ],
+            "responsibleHospName": "",
+            "role": "DOCTOR",
+            "specialities": [],
+            "srsActive": false
+          }
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "certificate": {
+            "data": {
+              "44": {
+                "config": {
+                  "type": "UE_TEXTAREA",
+                  "accordion": null,
+                  "description": "Åtgärderna kan exempelvis handla om att patienten har en regelbunden kontakt med arbetsplatsen. Det kan också vara arbetsanpassning, som anpassning av arbetstider, arbetsuppgifter eller arbetsplatsen.\n\nDu kan även föreslå att patienten får arbetsträna vilket innebär att vara på en arbetsplats och delta\ni verksamheten utan krav på produktivitet. \n\nTänk på att det är Försäkringskassan eller Arbetsförmedlingen som beslutar om arbetsträning. De föreslagna åtgärderna är exempel på möjliga åtgärder och det kan finnas flera åtgärder som är lämpliga.\n",
+                  "header": null,
+                  "icon": null,
+                  "id": "44.1",
+                  "label": "Beskriv gärna hur åtgärderna kan främja återgången i arbete eller annan aktuell sysselsättning.",
+                  "message": null,
+                  "text": "Här kan du beskriva andra åtgärder än åtgärder inom hälso- och sjukvården som kan främja återgången i arbete"
+                },
+                "id": "44",
+                "index": 25,
+                "parent": "KAT_10",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "TEXT",
+                  "id": "44.1",
+                  "text": "Arbetsanpassning med höj- och sänkbart skrivbord och flexibla arbetstider."
+                },
+                "visible": null
+              },
+              "25": {
+                "config": {
+                  "type": "UE_TEXTAREA",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "id": "25.1",
+                  "label": null,
+                  "message": null,
+                  "text": "Övriga upplysningar"
+                },
+                "id": "25",
+                "index": 27,
+                "parent": "KAT_11",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "TEXT",
+                  "id": "25.1",
+                  "text": "Patienten har svårt att ta sig till arbetsplatsen med kollektivtrafik."
+                },
+                "visible": null
+              },
+              "26": {
+                "config": {
+                  "type": "UE_CHECKBOX_BOOLEAN",
+                  "accordion": null,
+                  "description": "Försäkringskassans handläggare tar kontakt med dig när underlagen har kommit in och handläggningen kan påbörjas.",
+                  "header": null,
+                  "icon": null,
+                  "id": "26.1",
+                  "label": "Jag önskar att Försäkringskassan kontaktar mig",
+                  "message": null,
+                  "selectedText": "Ja",
+                  "text": "Kontakt med Försäkringskassan",
+                  "unselectedText": "Ej angivet"
+                },
+                "id": "26",
+                "index": 29,
+                "parent": "KAT_12",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "BOOLEAN",
+                  "id": "26.1",
+                  "selected": true
+                },
+                "visible": null
+              },
+              "28": {
+                "config": {
+                  "type": "UE_CHECKBOX_MULTIPLE_CODE",
+                  "accordion": null,
+                  "description": "Om du kryssar i flera val är det viktigt att du tydliggör under \"Övriga upplysningar\" om sjukskrivningens omfattning eller period skiljer sig åt mellan olika sysselsättningar.",
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "layout": "ROWS",
+                  "list": [
+                    {
+                      "id": "NUVARANDE_ARBETE",
+                      "label": "Nuvarande arbete"
+                    },
+                    {
+                      "id": "ARBETSSOKANDE",
+                      "label": "Arbetssökande - att utföra sådant arbete som är normalt förekommande på arbetsmarknaden"
+                    },
+                    {
+                      "id": "FORALDRALEDIG",
+                      "label": "Föräldraledighet"
+                    },
+                    {
+                      "id": "STUDIER",
+                      "label": "Studier"
+                    }
+                  ],
+                  "message": null,
+                  "text": "I relation till vilken sysselsättning bedömer du arbetsförmågan?"
+                },
+                "id": "28",
+                "index": 5,
+                "parent": "KAT_3",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "CODE_LIST",
+                  "id": "28.1",
+                  "list": [
+                    {
+                      "type": "CODE",
+                      "code": "NUVARANDE_ARBETE",
+                      "id": "NUVARANDE_ARBETE"
+                    }
+                  ]
+                },
+                "visible": null
+              },
+              "29": {
+                "config": {
+                  "type": "UE_TEXTAREA",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "id": "29.1",
+                  "label": null,
+                  "message": null,
+                  "text": "Ange yrke och arbetsuppgifter"
+                },
+                "id": "29",
+                "index": 6,
+                "parent": "28",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "TEXT",
+                  "id": "29.1",
+                  "text": "Butikssäljare, ansvarar för kassa och varuplock."
+                },
+                "visible": null
+              },
+              "KAT_9": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Prognos"
+                },
+                "id": "KAT_9",
+                "index": 21,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              },
+              "KAT_8": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Bedömning"
+                },
+                "id": "KAT_8",
+                "index": 15,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              },
+              "KAT_7": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": "Här beskriver du de medicinska behandlingar/åtgärder som kan påverka arbetsförmågan, vad de förväntas leda till, och en (preliminär) tidplan för åtgärderna.\n\nOm olika åtgärder behöver ske i viss ordning är det bra om du beskriver detta.\n",
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Medicinsk behandling"
+                },
+                "id": "KAT_7",
+                "index": 13,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              },
+              "KAT_6": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": "Beskriv aktivitetsbegränsningens svårighetsgrad, till exempel lätt, medelsvår, svår, total eller motsvarande.\n\nOm patienten är arbetssökande eller har varit sjukskriven en längre tid kan det vara svårt att beskriva aktivitetsbegränsningar enbart i relation till patientens nuvarande arbetsuppgifter. Då kan det vara bra att även beskriva hur aktivitetsbegränsningarna yttrar sig i andra situationer, t. ex vardagliga situationer. \n",
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Aktivitetsbegränsning"
+                },
+                "id": "KAT_6",
+                "index": 11,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              },
+              "KAT_5": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": "Funktionsnedsättning definieras enligt Internationell klassifikation av funktionstillstånd, funktionshinder och hälsa (ICF) som en betydande avvikelse eller förlust i kroppsfunktion och kan vara fysisk, psykisk eller kognitiv. Se även Socialstyrelsens försäkringsmedicinska kunskapsstöd.\n\nFörsäkringskassan efterfrågar utöver din bedömning av vilka funktionsnedsättningar sjukdomen eller sjukdomarna leder till, även de medicinska uppgifter som du baserar bedömningen på.\n\nOm din bedömning baseras på annat än dina egna observationer och undersökningsfynd, exempelvis testresultat och anamnesuppgifter, beskriv hur du bedömer uppgifterna.\n\nOm uppgifterna är hämtade från någon annan inom hälso- och sjukvården, beskriv från vem och när de noterats.\n",
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Funktionsnedsättning"
+                },
+                "id": "KAT_5",
+                "index": 9,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              },
+              "KAT_4": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Diagnos"
+                },
+                "id": "KAT_4",
+                "index": 7,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              },
+              "KAT_3": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Sysselsättning"
+                },
+                "id": "KAT_3",
+                "index": 4,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              },
+              "KAT_2": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Grund för medicinskt underlag"
+                },
+                "id": "KAT_2",
+                "index": 1,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              },
+              "32": {
+                "config": {
+                  "type": "UE_CHECKBOX_DATE_RANGE_LIST",
+                  "accordion": null,
+                  "description": "Utgångspunkten är att patientens arbetsförmåga ska bedömas i förhållande till patientens normala arbetstid.",
+                  "header": null,
+                  "hideWorkingHours": false,
+                  "icon": null,
+                  "label": null,
+                  "list": [
+                    {
+                      "id": "EN_FJARDEDEL",
+                      "label": "25 procent"
+                    },
+                    {
+                      "id": "HALFTEN",
+                      "label": "50 procent"
+                    },
+                    {
+                      "id": "TRE_FJARDEDEL",
+                      "label": "75 procent"
+                    },
+                    {
+                      "id": "HELT_NEDSATT",
+                      "label": "100 procent"
+                    }
+                  ],
+                  "max": null,
+                  "message": null,
+                  "min": null,
+                  "previousDateRangeText": null,
+                  "text": "Min bedömning av patientens nedsättning av arbetsförmågan"
+                },
+                "id": "32",
+                "index": 16,
+                "parent": "KAT_8",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "DATE_RANGE_LIST",
+                  "id": "32.1",
+                  "list": [
+                    {
+                      "type": "DATE_RANGE",
+                      "from": "2026-10-16",
+                      "id": "EN_FJARDEDEL",
+                      "to": "2026-11-22"
+                    }
+                  ]
+                },
+                "visible": null
+              },
+              "26.2": {
+                "config": {
+                  "type": "UE_TEXTAREA",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "id": "26.2",
+                  "label": null,
+                  "message": null,
+                  "text": "Ange gärna varför du vill ha kontakt"
+                },
+                "id": "26.2",
+                "index": 30,
+                "parent": "26",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "TEXT",
+                  "id": "26.2",
+                  "text": "Behöver diskutera kompletterande intyg med handläggare."
+                },
+                "visible": null
+              },
+              "33": {
+                "config": {
+                  "type": "UE_RADIO_BOOLEAN",
+                  "accordion": null,
+                  "description": "När du besvarar frågan ska du utgå från de uppgifter som du har om arbetstidens förläggning vid sjukskrivningstillfället, det vill säga den arbetstidsförläggning som du diskuterat med patienten.\n\nAtt förläggningen försämrar patientens möjligheter till återgång i arbete kan exempelvis vara att hälsotillståndet påverkas negativt eller att sjukdomen innebär att en annan förläggning av arbetstiden än jämn minskning varje dag skulle motverka rehabiliteringen.\n",
+                  "header": null,
+                  "icon": null,
+                  "id": "33.1",
+                  "label": null,
+                  "message": null,
+                  "selectedText": "Ja",
+                  "text": "Kommer möjligheterna till återgång i arbete försämras om arbetstiden förläggs ojämnt vid deltidssjukskrivning?",
+                  "unselectedText": "Nej"
+                },
+                "id": "33",
+                "index": 19,
+                "parent": "KAT_8",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "BOOLEAN",
+                  "id": "33.1",
+                  "selected": true
+                },
+                "visible": null
+              },
+              "34": {
+                "config": {
+                  "type": "UE_CHECKBOX_BOOLEAN",
+                  "accordion": null,
+                  "description": "Om patienten kan arbeta men inte kan ta sig till arbetet som vanligt kan Försäkringskassan ersätta kostnader för arbetsresor. Det innebär att patienten i stället för sjukpenning kan få ersättning för de merutgifter som uppstår för resor till och från arbetet.",
+                  "header": null,
+                  "icon": null,
+                  "id": "34.1",
+                  "label": "Patienten skulle kunna arbeta helt eller delvis vid hjälp med transport till och från arbetsplatsen",
+                  "message": null,
+                  "selectedText": "Ja",
+                  "text": "Transport till och från arbetsplatsen",
+                  "unselectedText": "Ej angivet"
+                },
+                "id": "34",
+                "index": 18,
+                "parent": "KAT_8",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "BOOLEAN",
+                  "id": "34.1",
+                  "selected": true
+                },
+                "visible": null
+              },
+              "35": {
+                "config": {
+                  "type": "UE_ICF",
+                  "accordion": null,
+                  "collectionsLabel": "Problem som påverkar patientens möjlighet att utföra sin sysselsättning:",
+                  "description": null,
+                  "header": null,
+                  "icfCodesPropertyName": "FUNKTIONSNEDSATTNINGAR",
+                  "icon": null,
+                  "id": "35.1",
+                  "label": null,
+                  "message": null,
+                  "modalLabel": "Välj enbart de problem som påverkar patienten.",
+                  "placeholder": "Vad grundar sig bedömningen på? På vilka sätt och i vilken utsträckning är patienten påverkad?",
+                  "text": "Ange vilken/vilka funktionsnedsättningar patienten har till följd av sjukdom och om möjligt svårighetsgrad. Ange även vad din bedömning av funktionsnedsättningar baseras på. Beskriv relevanta undersökningsfynd, testresultat, utredningssvar eller andra uppgifter (exempelvis anamnesuppgifter) och hur du bedömer dem."
+                },
+                "id": "35",
+                "index": 10,
+                "parent": "KAT_5",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "ICF",
+                  "icfCodes": [],
+                  "id": "35.1",
+                  "text": "Patienten har nedsatt rörlighet i höger arm och behöver hjälp med vissa rörelser."
+                },
+                "visible": null
+              },
+              "37": {
+                "config": {
+                  "type": "UE_TEXTAREA",
+                  "accordion": null,
+                  "description": "<ul><li>Om sjukdomen inte följer förväntat förlopp ska det framgå på vilket sätt.</li><li>Om det inträffar komplikationer som gör att det tar längre tid att återfå arbetsförmågan ska du beskriva detta.</li><li>Om sjukskrivningslängden påverkas av flera sjukdomar, så kallad samsjuklighet, ska du beskriva detta.</li></ul>\n",
+                  "header": null,
+                  "icon": null,
+                  "id": "37.1",
+                  "label": null,
+                  "message": null,
+                  "text": "Patientens arbetsförmåga bedöms nedsatt längre tid än den som Socialstyrelsens försäkringsmedicinska beslutsstöd anger, därför att"
+                },
+                "id": "37",
+                "index": 17,
+                "parent": "KAT_8",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "TEXT",
+                  "id": "37.1",
+                  "text": "Fysiskt krävande arbete."
+                },
+                "visible": null
+              },
+              "17": {
+                "config": {
+                  "type": "UE_ICF",
+                  "accordion": null,
+                  "collectionsLabel": "Svårigheter som påverkar patientens sysselsättning:",
+                  "description": null,
+                  "header": null,
+                  "icfCodesPropertyName": "AKTIVITETSBEGRANSNINGAR",
+                  "icon": null,
+                  "id": "17.1",
+                  "label": null,
+                  "message": null,
+                  "modalLabel": "Välj enbart de svårigheter som påverkar patientens sysselsättning.",
+                  "placeholder": "Hur begränsar ovanstående patientens sysselsättning och i vilken utsträckning?",
+                  "text": "Beskriv vad du bedömer att patienten har svårt att göra på grund av sin sjukdom. Ange exempel på sådana begränsningar relaterade till de arbetsuppgifter eller annan sysselsättning som du bedömer arbetsförmågan i förhållande till. Ange om möjligt svårighetsgrad."
+                },
+                "id": "17",
+                "index": 12,
+                "parent": "KAT_6",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "ICF",
+                  "icfCodes": [],
+                  "id": "17.1",
+                  "text": "Patienten har svårt att lyfta tunga föremål och behöver undvika långvarigt stående arbete."
+                },
+                "visible": null
+              },
+              "39": {
+                "config": {
+                  "type": "UE_RADIO_MULTIPLE_CODE",
+                  "accordion": null,
+                  "description": "En viktig information för att underlätta planeringen.",
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "layout": "ROWS",
+                  "list": [
+                    {
+                      "id": "STOR_SANNOLIKHET",
+                      "label": "Patienten förväntas kunna återgå helt i nuvarande sysselsättning efter detta intygs slutdatum"
+                    },
+                    {
+                      "id": "ATER_X_ANTAL_MANADER",
+                      "label": "Patienten förväntas kunna återgå helt i nuvarande sysselsättning efter angiven tid"
+                    },
+                    {
+                      "id": "SANNOLIKT_INTE",
+                      "label": "Patienten förväntas inte kunna återgå helt i nuvarande sysselsättning"
+                    },
+                    {
+                      "id": "PROGNOS_OKLAR",
+                      "label": "Prognosen för återgång i nuvarande sysselsättning är svårbedömd"
+                    }
+                  ],
+                  "message": null,
+                  "text": "Prognos för arbetsförmåga utifrån aktuellt undersökningstillfälle"
+                },
+                "id": "39",
+                "index": 22,
+                "parent": "KAT_9",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "CODE",
+                  "code": "ATER_X_ANTAL_MANADER",
+                  "id": "ATER_X_ANTAL_MANADER"
+                },
+                "visible": null
+              },
+              "19": {
+                "config": {
+                  "type": "UE_TEXTAREA",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "id": "19.1",
+                  "label": "Ange vad syftet är och om möjligt tidsplan samt ansvarig vårdenhet.",
+                  "message": null,
+                  "text": "Beskriv pågående och planerade medicinska behandlingar/åtgärder som kan påverka arbetsförmågan"
+                },
+                "id": "19",
+                "index": 14,
+                "parent": "KAT_7",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "TEXT",
+                  "id": "19.1",
+                  "text": "Rehabövningar under 10 dagar hemifrån."
+                },
+                "visible": null
+              },
+              "1": {
+                "config": {
+                  "type": "UE_CHECKBOX_MULTIPLE_DATE",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "list": [
+                    {
+                      "id": "FYSISKUNDERSOKNING",
+                      "label": "min undersökning vid fysiskt vårdmöte",
+                      "maxDate": "2026-10-23",
+                      "minDate": null
+                    },
+                    {
+                      "id": "DIGITALUNDERSOKNING",
+                      "label": "min undersökning vid digitalt vårdmöte",
+                      "maxDate": "2026-10-23",
+                      "minDate": null
+                    },
+                    {
+                      "id": "TELEFONKONTAKT",
+                      "label": "min telefonkontakt med patienten",
+                      "maxDate": "2026-10-23",
+                      "minDate": null
+                    },
+                    {
+                      "id": "JOURNALUPPGIFTER",
+                      "label": "journaluppgifter från den",
+                      "maxDate": "2026-10-23",
+                      "minDate": null
+                    },
+                    {
+                      "id": "ANNAT",
+                      "label": "annat",
+                      "maxDate": "2026-10-23",
+                      "minDate": null
+                    }
+                  ],
+                  "message": null,
+                  "text": "Intyget är baserat på"
+                },
+                "id": "1",
+                "index": 2,
+                "parent": "KAT_2",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "DATE_LIST",
+                  "id": "1.1",
+                  "list": [
+                    {
+                      "type": "DATE",
+                      "date": "2026-10-23",
+                      "id": "ANNAT"
+                    }
+                  ]
+                },
+                "visible": null
+              },
+              "33.2": {
+                "config": {
+                  "type": "UE_TEXTAREA",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "id": "33.2",
+                  "label": null,
+                  "message": null,
+                  "text": "Beskriv de medicinska skälen till att möjligheterna till återgång i arbete försämras"
+                },
+                "id": "33.2",
+                "index": 20,
+                "parent": "33",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "TEXT",
+                  "id": "33.2",
+                  "text": "Behöver regelbundna vilopauser och kan inte arbeta heltid."
+                },
+                "visible": null
+              },
+              "39.4": {
+                "config": {
+                  "type": "UE_INTEGER",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "id": "39.4",
+                  "label": null,
+                  "max": 99,
+                  "message": null,
+                  "min": 1,
+                  "text": "Ange antal månader",
+                  "unitOfMeasurement": null
+                },
+                "id": "39.4",
+                "index": 23,
+                "parent": "39",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "INTEGER",
+                  "id": "39.4",
+                  "unitOfMeasurement": null,
+                  "value": 10
+                },
+                "visible": null
+              },
+              "KAT_12": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Kontakt"
+                },
+                "id": "KAT_12",
+                "index": 28,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              },
+              "1.3": {
+                "config": {
+                  "type": "UE_TEXTFIELD",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "id": "1.3",
+                  "label": null,
+                  "message": null,
+                  "text": "Ange vad annat är"
+                },
+                "id": "1.3",
+                "index": 3,
+                "parent": "1",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "TEXT",
+                  "id": "1.3",
+                  "text": "Patienten har fått rådgivning via e-post."
+                },
+                "visible": null
+              },
+              "6": {
+                "config": {
+                  "type": "UE_DIAGNOSES",
+                  "accordion": null,
+                  "description": "Ange vilken eller vilka sjukdomar som orsakar nedsatt arbetsförmåga. Den sjukdom som påverkar arbetsförmågan mest anges först. Diagnoskoden anges alltid med så många positioner som möjligt.",
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "list": [
+                    {
+                      "id": "huvuddiagnos"
+                    },
+                    {
+                      "id": "diagnos2"
+                    },
+                    {
+                      "id": "diagnos3"
+                    }
+                  ],
+                  "message": null,
+                  "terminology": [
+                    {
+                      "id": "ICD_10_SE",
+                      "label": "ICD-10-SE"
+                    }
+                  ],
+                  "text": "Diagnos/diagnoser för sjukdom som orsakar nedsatt arbetsförmåga"
+                },
+                "id": "6",
+                "index": 8,
+                "parent": "KAT_4",
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": {
+                  "type": "DIAGNOSIS_LIST",
+                  "list": [
+                    {
+                      "type": "DIAGNOSIS",
+                      "code": "A78",
+                      "description": "Q-feber",
+                      "id": "huvuddiagnos",
+                      "terminology": "ICD_10_SE"
+                    }
+                  ]
+                },
+                "visible": null
+              },
+              "KAT_11": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Övrigt"
+                },
+                "id": "KAT_11",
+                "index": 26,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              },
+              "KAT_10": {
+                "config": {
+                  "type": "CATEGORY",
+                  "accordion": null,
+                  "description": null,
+                  "header": null,
+                  "icon": null,
+                  "label": null,
+                  "message": null,
+                  "text": "Åtgärder som kan främja återgången i arbete"
+                },
+                "id": "KAT_10",
+                "index": 24,
+                "parent": null,
+                "style": null,
+                "validation": [],
+                "validationError": null,
+                "value": null,
+                "visible": null
+              }
+            },
+            "links": [
+              {
+                "body": null,
+                "description": "Skapa ett intygsutkast.",
+                "enabled": false,
+                "name": "Skapa intyg",
+                "title": null,
+                "type": "CREATE_CERTIFICATE"
+              },
+              {
+                "body": null,
+                "description": null,
+                "enabled": true,
+                "name": null,
+                "title": null,
+                "type": "READ_CERTIFICATE"
+              },
+              {
+                "body": null,
+                "description": "Öppnar ett fönster där du kan välja att skriva ut eller spara intyget som PDF.",
+                "enabled": true,
+                "name": "Skriv ut",
+                "title": null,
+                "type": "PRINT_CERTIFICATE"
+              },
+              {
+                "body": null,
+                "description": "Öppnar ett fönster där du kan välja att makulera intyget.",
+                "enabled": true,
+                "name": "Makulera",
+                "title": null,
+                "type": "REVOKE_CERTIFICATE"
+              },
+              {
+                "body": null,
+                "description": "Skapar en kopia av detta intyg som du kan redigera.",
+                "enabled": true,
+                "name": "Ersätt",
+                "title": null,
+                "type": "REPLACE_CERTIFICATE"
+              },
+              {
+                "body": "Förnya intyg innebär att ett nytt intygsutkast skapas med delvis samma information som i det ursprungliga intyget.<br><br>\nUppgifterna i det nya intygsutkastet går att ändra innan det signeras.<br><br>\nI de fall patienten har ändrat namn eller adress så uppdateras den informationen.<br><br>\nEventuell kompletteringsbegäran kommer att klarmarkeras.\nDet nya utkastet skapas på den enhet du är inloggad på.\n",
+                "description": "Skapar en redigerbar kopia av intyget på den enhet som du är inloggad på.",
+                "enabled": true,
+                "name": "Förnya",
+                "title": null,
+                "type": "RENEW_CERTIFICATE"
+              },
+              {
+                "body": null,
+                "description": "Hantera kompletteringsbegäran, frågor och svar",
+                "enabled": true,
+                "name": "Ärendekommunikation",
+                "title": null,
+                "type": "QUESTIONS"
+              },
+              {
+                "body": null,
+                "description": null,
+                "enabled": true,
+                "name": "Administrativa frågor",
+                "title": null,
+                "type": "QUESTIONS_ADMINISTRATIVE"
+              },
+              {
+                "body": null,
+                "description": "Öppnar en dialogruta med mer information.",
+                "enabled": true,
+                "name": "Kan ej komplettera",
+                "title": null,
+                "type": "CANNOT_COMPLEMENT_CERTIFICATE_ONLY_MESSAGE"
+              },
+              {
+                "body": null,
+                "description": "Hantera komplettering.",
+                "enabled": true,
+                "name": "Hantera",
+                "title": null,
+                "type": "HANDLE_QUESTION"
+              },
+              {
+                "body": null,
+                "description": "Här kan du ställa en ny fråga till Försäkringskassan.",
+                "enabled": true,
+                "name": "Ny fråga",
+                "title": null,
+                "type": "CREATE_QUESTIONS"
+              },
+              {
+                "body": null,
+                "description": null,
+                "enabled": true,
+                "name": null,
+                "title": null,
+                "type": "ANSWER_QUESTION"
+              },
+              {
+                "body": null,
+                "description": "Hantera fråga",
+                "enabled": true,
+                "name": "Hantera",
+                "title": null,
+                "type": "HANDLE_QUESTION"
+              }
+            ],
+            "metadata": {
+              "availableForCitizen": true,
+              "careProvider": {
+                "address": null,
+                "city": null,
+                "email": null,
+                "isInactive": null,
+                "phoneNumber": null,
+                "unitId": "TSTNMT2321000156-ALFA",
+                "unitName": "Alfa Regionen",
+                "zipCode": null
+              },
+              "careUnit": {
+                "address": null,
+                "city": null,
+                "email": null,
+                "isInactive": null,
+                "phoneNumber": null,
+                "unitId": "TSTNMT2321000156-ALPC",
+                "unitName": "Alfa Psykiatricentrum",
+                "zipCode": null
+              },
+              "confirmationModal": null,
+              "created": "2026-10-23T10:47:49",
+              "createdBy": {
+                "firstName": "Ajla",
+                "fullName": "Ajla Doktor",
+                "lastName": "Doktor",
+                "middleName": null,
+                "personId": "TSTNMT2321000156-DRAA",
+                "prescriptionCode": null
+              },
+              "description": "<p>Om du inte känner patienten ska hen styrka sin identitet genom legitimation med foto (HSLF-FS 2018:54).</p><p><b>Vad är sjukpenning?</b><br/>Sjukpenning är en ersättning för personer som har en nedsatt arbetsförmåga på grund av sjukdom. Beroende på hur mycket arbetsförmågan är nedsatt kan man få en fjärdedels, halv, tre fjärdedels eller hel sjukpenning.</p><p><b>Förutsättningar för att få sjukpenning</b><br/>Arbetsförmågan bedöms i förhållande till personens sysselsättning som kan vara nuvarande arbete eller föräldraledighet för vård av barn. För personer som är arbetslösa bedöms arbetsförmågan i förhållandet till att utföra sådant arbete som är normalt förekommande på arbetsmarknaden.</p><p>För att få sjukpenning ska man, förutom att ha nedsatt arbetsförmåga, tillhöra svensk socialförsäkring och ha inkomst från arbete. Försäkringskassan beslutar om och hur mycket sjukpenning personen kan få.</p><p>Från den åttonde dagen i en sjukperiod måste det finnas ett läkarintyg. Läkarintyget ska tydligt beskriva hur patientens sjukdom påverkar patientens förmåga att utföra sin sysselsättning.</p><p><b>Studerande</b><br/>En person kan få behålla sitt studiemedel om förmågan att studera är helt eller halvt nedsatt på grund av sjukdom. Försäkringskassan bedömer om förmågan är nedsatt och om studieperioden ska godkännas till CSN.</p><p>Den som ansöker om att få behålla sitt studiemedel ska från och med den femtonde dagen i sjukperioden styrka sin nedsatta studieförmåga med ett läkarintyg.</p><p><b>Smittbärarpenning</b><br/>En person kan få ersättning om hen måste avstå från sin sysselsättning på grund av läkarens beslut om avstängning enligt smittskyddslagen eller läkarundersökning alternativt hälsokontroll som syftar till att klarlägga sjukdom, smitta, sår eller annan skada som gör att hen inte får hantera livsmedel.</p><p>Den som ansöker om smittbärarpenning ska skicka med ett läkarintyg.</p><p><b>Mer om hur Försäkringskassan bedömer arbetsförmågan</b><br/>Försäkringskassan bedömer arbetsförmågan enligt rehabiliteringskedjan, som innebär följande:</p><ul>  <li>Under de första 90 dagarna som personen är sjukskriven kan Försäkringskassan betala sjukpenning om personen inte kan utföra sitt vanliga arbete eller ett annat tillfälligt arbete hos sin arbetsgivare.</li>  <li>Efter 90 dagar kan Försäkringskassan betala sjukpenning om personen inte kan utföra något arbete alls hos sin arbetsgivare.</li>  <li>Efter 180 dagar kan Försäkringskassan betala ut sjukpenning om personen inte kan utföra sådant arbete som är normalt förekommande på arbetsmarknaden. Men detta gäller inte om Försäkringskassan bedömer att personen med stor sannolikhet kommer att kunna gå tillbaka till ett arbete hos sin arbetsgivare innan dag 366. I dessa fall bedöms arbetsförmågan i förhållande till ett arbete hos arbetsgivaren även efter dag 180. Regeln gäller inte heller om det kan anses oskäligt att bedöma personens arbetsförmåga i förhållande till arbete som är normalt förekommande på arbetsmarknaden.</li>  <li>Efter 365 dagar kan Försäkringskassan betala ut sjukpenning om personen inte kan utföra sådant arbete som är normalt förekommande på arbetsmarknaden. Undantag från detta kan göras om det kan anses oskäligt att bedöma personens arbetsförmåga i förhållande till sådant arbete som normalt förekommer på arbetsmarknaden.</li></ul><p>Rehabiliteringskedjan gäller fullt ut bara för den som har en anställning.</p><p>Egna företagares arbetsförmåga bedöms i förhållande till de vanliga arbetsuppgifterna fram till och med dag 180. Sedan bedöms arbetsförmågan i förhållande till sådant arbete som normalt förekommer på arbetsmarknaden.</p><p>För arbetslösa bedöms arbetsförmågan i förhållande till arbeten som normalt förekommer på arbetsmarknaden redan från första dagen i sjukperioden.</p>",
+              "externalReference": null,
+              "forwarded": false,
+              "id": "216ef2da-96d3-4df9-9097-de58ed010b0b",
+              "inactiveCertificateType": false,
+              "issuedBy": {
+                "firstName": "Ajla",
+                "fullName": "Ajla Doktor",
+                "lastName": "Doktor",
+                "middleName": null,
+                "personId": "TSTNMT2321000156-DRAA",
+                "prescriptionCode": null
+              },
+              "latestMajorVersion": true,
+              "messageTypes": [
+                {
+                  "subject": "Välj typ av fråga",
+                  "type": "MISSING"
+                },
+                {
+                  "subject": "Avstämningsmöte",
+                  "type": "COORDINATION"
+                },
+                {
+                  "subject": "Kontakt",
+                  "type": "CONTACT"
+                },
+                {
+                  "subject": "Övrigt",
+                  "type": "OTHER"
+                }
+              ],
+              "modified": "2026-10-23T10:48:28",
+              "name": "Läkarintyg för sjukpenning",
+              "patient": {
+                "addressFromPU": null,
+                "city": "Småmåla",
+                "coordinationNumber": null,
+                "deceased": false,
+                "differentNameFromEHR": null,
+                "firstName": "Tolvan",
+                "fullName": "Tolvan TPU Tolvansson",
+                "lastName": "Tolvansson",
+                "middleName": "TPU",
+                "personId": {
+                  "id": "19121212-1212",
+                  "type": "PERSONAL_IDENTITY_NUMBER"
+                },
+                "personIdChanged": null,
+                "previousPersonId": null,
+                "protectedPerson": false,
+                "reserveId": null,
+                "street": "Svensson, Storgatan 1, PL 1234",
+                "testIndicated": false,
+                "zipCode": "12345"
+              },
+              "readyForSign": null,
+              "recipient": {
+                "id": "FKASSA",
+                "name": "Försäkringskassan",
+                "sent": "2026-10-23T10:48:26"
+              },
+              "relations": {
+                "children": [],
+                "parent": null
+              },
+              "responsibleHospName": null,
+              "revokedAt": null,
+              "revokedBy": null,
+              "sent": true,
+              "sentTo": "Försäkringskassan",
+              "signed": "2026-10-23T10:47:52",
+              "status": "SIGNED",
+              "summary": {
+                "label": "Gäller period",
+                "value": "2026-10-16 - 2026-11-22"
+              },
+              "testCertificate": false,
+              "type": "fk7804",
+              "typeName": "FK7804",
+              "typeVersion": "2.0",
+              "unit": {
+                "address": "Storgatan 1",
+                "city": "Småmåla",
+                "email": "AlfaPC@webcert.invalid.se",
+                "isInactive": false,
+                "phoneNumber": "0101234567890",
+                "unitId": "TSTNMT2321000156-ALPC",
+                "unitName": "Alfa Psykiatricentrum",
+                "zipCode": "12345"
+              },
+              "validForSign": false,
+              "version": 2
+            }
+          }
+        },
+        "rawBytes": "eyJjZXJ0aWZpY2F0ZSI6eyJkYXRhIjp7IjQ0Ijp7ImNvbmZpZyI6eyJ0eXBlIjoiVUVfVEVYVEFSRUEiLCJhY2NvcmRpb24iOm51bGwsImRlc2NyaXB0aW9uIjoiw4V0Z8OkcmRlcm5hIGthbiBleGVtcGVsdmlzIGhhbmRsYSBvbSBhdHQgcGF0aWVudGVuIGhhciBlbiByZWdlbGJ1bmRlbiBrb250YWt0IG1lZCBhcmJldHNwbGF0c2VuLiBEZXQga2FuIG9ja3PDpSB2YXJhIGFyYmV0c2FucGFzc25pbmcsIHNvbSBhbnBhc3NuaW5nIGF2IGFyYmV0c3RpZGVyLCBhcmJldHN1cHBnaWZ0ZXIgZWxsZXIgYXJiZXRzcGxhdHNlbi5cblxuRHUga2FuIMOkdmVuIGbDtnJlc2zDpSBhdHQgcGF0aWVudGVuIGbDpXIgYXJiZXRzdHLDpG5hIHZpbGtldCBpbm5lYsOkciBhdHQgdmFyYSBww6UgZW4gYXJiZXRzcGxhdHMgb2NoIGRlbHRhXG5pIHZlcmtzYW1oZXRlbiB1dGFuIGtyYXYgcMOlIHByb2R1a3Rpdml0ZXQuIFxuXG5Uw6RuayBww6UgYXR0IGRldCDDpHIgRsO2cnPDpGtyaW5nc2thc3NhbiBlbGxlciBBcmJldHNmw7ZybWVkbGluZ2VuIHNvbSBiZXNsdXRhciBvbSBhcmJldHN0csOkbmluZy4gRGUgZsO2cmVzbGFnbmEgw6V0Z8OkcmRlcm5hIMOkciBleGVtcGVsIHDDpSBtw7ZqbGlnYSDDpXRnw6RyZGVyIG9jaCBkZXQga2FuIGZpbm5hcyBmbGVyYSDDpXRnw6RyZGVyIHNvbSDDpHIgbMOkbXBsaWdhLlxuIiwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJpZCI6IjQ0LjEiLCJsYWJlbCI6IkJlc2tyaXYgZ8Okcm5hIGh1ciDDpXRnw6RyZGVybmEga2FuIGZyw6RtamEgw6V0ZXJnw6VuZ2VuIGkgYXJiZXRlIGVsbGVyIGFubmFuIGFrdHVlbGwgc3lzc2Vsc8OkdHRuaW5nLiIsIm1lc3NhZ2UiOm51bGwsInRleHQiOiJIw6RyIGthbiBkdSBiZXNrcml2YSBhbmRyYSDDpXRnw6RyZGVyIMOkbiDDpXRnw6RyZGVyIGlub20gaMOkbHNvLSBvY2ggc2p1a3bDpXJkZW4gc29tIGthbiBmcsOkbWphIMOldGVyZ8OlbmdlbiBpIGFyYmV0ZSIsInR5cGUiOiJVRV9URVhUQVJFQSJ9LCJpZCI6IjQ0IiwiaW5kZXgiOjI1LCJwYXJlbnQiOiJLQVRfMTAiLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOnsidHlwZSI6IlRFWFQiLCJpZCI6IjQ0LjEiLCJ0ZXh0IjoiQXJiZXRzYW5wYXNzbmluZyBtZWQgaMO2ai0gb2NoIHPDpG5rYmFydCBza3JpdmJvcmQgb2NoIGZsZXhpYmxhIGFyYmV0c3RpZGVyLiIsInR5cGUiOiJURVhUIn0sInZpc2libGUiOm51bGx9LCIyNSI6eyJjb25maWciOnsidHlwZSI6IlVFX1RFWFRBUkVBIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJpZCI6IjI1LjEiLCJsYWJlbCI6bnVsbCwibWVzc2FnZSI6bnVsbCwidGV4dCI6IsOWdnJpZ2EgdXBwbHlzbmluZ2FyIiwidHlwZSI6IlVFX1RFWFRBUkVBIn0sImlkIjoiMjUiLCJpbmRleCI6MjcsInBhcmVudCI6IktBVF8xMSIsInN0eWxlIjpudWxsLCJ2YWxpZGF0aW9uIjpbXSwidmFsaWRhdGlvbkVycm9yIjpudWxsLCJ2YWx1ZSI6eyJ0eXBlIjoiVEVYVCIsImlkIjoiMjUuMSIsInRleHQiOiJQYXRpZW50ZW4gaGFyIHN2w6VydCBhdHQgdGEgc2lnIHRpbGwgYXJiZXRzcGxhdHNlbiBtZWQga29sbGVrdGl2dHJhZmlrLiIsInR5cGUiOiJURVhUIn0sInZpc2libGUiOm51bGx9LCIyNiI6eyJjb25maWciOnsidHlwZSI6IlVFX0NIRUNLQk9YX0JPT0xFQU4iLCJhY2NvcmRpb24iOm51bGwsImRlc2NyaXB0aW9uIjoiRsO2cnPDpGtyaW5nc2thc3NhbnMgaGFuZGzDpGdnYXJlIHRhciBrb250YWt0IG1lZCBkaWcgbsOkciB1bmRlcmxhZ2VuIGhhciBrb21taXQgaW4gb2NoIGhhbmRsw6RnZ25pbmdlbiBrYW4gcMOlYsO2cmphcy4iLCJoZWFkZXIiOm51bGwsImljb24iOm51bGwsImlkIjoiMjYuMSIsImxhYmVsIjoiSmFnIMO2bnNrYXIgYXR0IEbDtnJzw6RrcmluZ3NrYXNzYW4ga29udGFrdGFyIG1pZyIsIm1lc3NhZ2UiOm51bGwsInNlbGVjdGVkVGV4dCI6IkphIiwidGV4dCI6IktvbnRha3QgbWVkIEbDtnJzw6RrcmluZ3NrYXNzYW4iLCJ0eXBlIjoiVUVfQ0hFQ0tCT1hfQk9PTEVBTiIsInVuc2VsZWN0ZWRUZXh0IjoiRWogYW5naXZldCJ9LCJpZCI6IjI2IiwiaW5kZXgiOjI5LCJwYXJlbnQiOiJLQVRfMTIiLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOnsidHlwZSI6IkJPT0xFQU4iLCJpZCI6IjI2LjEiLCJzZWxlY3RlZCI6dHJ1ZSwidHlwZSI6IkJPT0xFQU4ifSwidmlzaWJsZSI6bnVsbH0sIjI4Ijp7ImNvbmZpZyI6eyJ0eXBlIjoiVUVfQ0hFQ0tCT1hfTVVMVElQTEVfQ09ERSIsImFjY29yZGlvbiI6bnVsbCwiZGVzY3JpcHRpb24iOiJPbSBkdSBrcnlzc2FyIGkgZmxlcmEgdmFsIMOkciBkZXQgdmlrdGlndCBhdHQgZHUgdHlkbGlnZ8O2ciB1bmRlciBcIsOWdnJpZ2EgdXBwbHlzbmluZ2FyXCIgb20gc2p1a3Nrcml2bmluZ2VucyBvbWZhdHRuaW5nIGVsbGVyIHBlcmlvZCBza2lsamVyIHNpZyDDpXQgbWVsbGFuIG9saWthIHN5c3NlbHPDpHR0bmluZ2FyLiIsImhlYWRlciI6bnVsbCwiaWNvbiI6bnVsbCwibGFiZWwiOm51bGwsImxheW91dCI6IlJPV1MiLCJsaXN0IjpbeyJpZCI6Ik5VVkFSQU5ERV9BUkJFVEUiLCJsYWJlbCI6Ik51dmFyYW5kZSBhcmJldGUifSx7ImlkIjoiQVJCRVRTU09LQU5ERSIsImxhYmVsIjoiQXJiZXRzc8O2a2FuZGUgLSBhdHQgdXRmw7ZyYSBzw6VkYW50IGFyYmV0ZSBzb20gw6RyIG5vcm1hbHQgZsO2cmVrb21tYW5kZSBww6UgYXJiZXRzbWFya25hZGVuIn0seyJpZCI6IkZPUkFMRFJBTEVESUciLCJsYWJlbCI6IkbDtnLDpGxkcmFsZWRpZ2hldCJ9LHsiaWQiOiJTVFVESUVSIiwibGFiZWwiOiJTdHVkaWVyIn1dLCJtZXNzYWdlIjpudWxsLCJ0ZXh0IjoiSSByZWxhdGlvbiB0aWxsIHZpbGtlbiBzeXNzZWxzw6R0dG5pbmcgYmVkw7ZtZXIgZHUgYXJiZXRzZsO2cm3DpWdhbj8iLCJ0eXBlIjoiVUVfQ0hFQ0tCT1hfTVVMVElQTEVfQ09ERSJ9LCJpZCI6IjI4IiwiaW5kZXgiOjUsInBhcmVudCI6IktBVF8zIiwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjp7InR5cGUiOiJDT0RFX0xJU1QiLCJpZCI6IjI4LjEiLCJsaXN0IjpbeyJ0eXBlIjoiQ09ERSIsImNvZGUiOiJOVVZBUkFOREVfQVJCRVRFIiwiaWQiOiJOVVZBUkFOREVfQVJCRVRFIiwidHlwZSI6IkNPREUifV0sInR5cGUiOiJDT0RFX0xJU1QifSwidmlzaWJsZSI6bnVsbH0sIjI5Ijp7ImNvbmZpZyI6eyJ0eXBlIjoiVUVfVEVYVEFSRUEiLCJhY2NvcmRpb24iOm51bGwsImRlc2NyaXB0aW9uIjpudWxsLCJoZWFkZXIiOm51bGwsImljb24iOm51bGwsImlkIjoiMjkuMSIsImxhYmVsIjpudWxsLCJtZXNzYWdlIjpudWxsLCJ0ZXh0IjoiQW5nZSB5cmtlIG9jaCBhcmJldHN1cHBnaWZ0ZXIiLCJ0eXBlIjoiVUVfVEVYVEFSRUEifSwiaWQiOiIyOSIsImluZGV4Ijo2LCJwYXJlbnQiOiIyOCIsInN0eWxlIjpudWxsLCJ2YWxpZGF0aW9uIjpbXSwidmFsaWRhdGlvbkVycm9yIjpudWxsLCJ2YWx1ZSI6eyJ0eXBlIjoiVEVYVCIsImlkIjoiMjkuMSIsInRleHQiOiJCdXRpa3Nzw6RsamFyZSwgYW5zdmFyYXIgZsO2ciBrYXNzYSBvY2ggdmFydXBsb2NrLiIsInR5cGUiOiJURVhUIn0sInZpc2libGUiOm51bGx9LCJLQVRfOSI6eyJjb25maWciOnsidHlwZSI6IkNBVEVHT1JZIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJsYWJlbCI6bnVsbCwibWVzc2FnZSI6bnVsbCwidGV4dCI6IlByb2dub3MiLCJ0eXBlIjoiQ0FURUdPUlkifSwiaWQiOiJLQVRfOSIsImluZGV4IjoyMSwicGFyZW50IjpudWxsLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOm51bGwsInZpc2libGUiOm51bGx9LCJLQVRfOCI6eyJjb25maWciOnsidHlwZSI6IkNBVEVHT1JZIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJsYWJlbCI6bnVsbCwibWVzc2FnZSI6bnVsbCwidGV4dCI6IkJlZMO2bW5pbmciLCJ0eXBlIjoiQ0FURUdPUlkifSwiaWQiOiJLQVRfOCIsImluZGV4IjoxNSwicGFyZW50IjpudWxsLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOm51bGwsInZpc2libGUiOm51bGx9LCJLQVRfNyI6eyJjb25maWciOnsidHlwZSI6IkNBVEVHT1JZIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6IkjDpHIgYmVza3JpdmVyIGR1IGRlIG1lZGljaW5za2EgYmVoYW5kbGluZ2FyL8OldGfDpHJkZXIgc29tIGthbiBww6V2ZXJrYSBhcmJldHNmw7ZybcOlZ2FuLCB2YWQgZGUgZsO2cnbDpG50YXMgbGVkYSB0aWxsLCBvY2ggZW4gKHByZWxpbWluw6RyKSB0aWRwbGFuIGbDtnIgw6V0Z8OkcmRlcm5hLlxuXG5PbSBvbGlrYSDDpXRnw6RyZGVyIGJlaMO2dmVyIHNrZSBpIHZpc3Mgb3JkbmluZyDDpHIgZGV0IGJyYSBvbSBkdSBiZXNrcml2ZXIgZGV0dGEuXG4iLCJoZWFkZXIiOm51bGwsImljb24iOm51bGwsImxhYmVsIjpudWxsLCJtZXNzYWdlIjpudWxsLCJ0ZXh0IjoiTWVkaWNpbnNrIGJlaGFuZGxpbmciLCJ0eXBlIjoiQ0FURUdPUlkifSwiaWQiOiJLQVRfNyIsImluZGV4IjoxMywicGFyZW50IjpudWxsLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOm51bGwsInZpc2libGUiOm51bGx9LCJLQVRfNiI6eyJjb25maWciOnsidHlwZSI6IkNBVEVHT1JZIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6IkJlc2tyaXYgYWt0aXZpdGV0c2JlZ3LDpG5zbmluZ2VucyBzdsOlcmlnaGV0c2dyYWQsIHRpbGwgZXhlbXBlbCBsw6R0dCwgbWVkZWxzdsOlciwgc3bDpXIsIHRvdGFsIGVsbGVyIG1vdHN2YXJhbmRlLlxuXG5PbSBwYXRpZW50ZW4gw6RyIGFyYmV0c3PDtmthbmRlIGVsbGVyIGhhciB2YXJpdCBzanVrc2tyaXZlbiBlbiBsw6RuZ3JlIHRpZCBrYW4gZGV0IHZhcmEgc3bDpXJ0IGF0dCBiZXNrcml2YSBha3Rpdml0ZXRzYmVncsOkbnNuaW5nYXIgZW5iYXJ0IGkgcmVsYXRpb24gdGlsbCBwYXRpZW50ZW5zIG51dmFyYW5kZSBhcmJldHN1cHBnaWZ0ZXIuIETDpSBrYW4gZGV0IHZhcmEgYnJhIGF0dCDDpHZlbiBiZXNrcml2YSBodXIgYWt0aXZpdGV0c2JlZ3LDpG5zbmluZ2FybmEgeXR0cmFyIHNpZyBpIGFuZHJhIHNpdHVhdGlvbmVyLCB0LiBleCB2YXJkYWdsaWdhIHNpdHVhdGlvbmVyLiBcbiIsImhlYWRlciI6bnVsbCwiaWNvbiI6bnVsbCwibGFiZWwiOm51bGwsIm1lc3NhZ2UiOm51bGwsInRleHQiOiJBa3Rpdml0ZXRzYmVncsOkbnNuaW5nIiwidHlwZSI6IkNBVEVHT1JZIn0sImlkIjoiS0FUXzYiLCJpbmRleCI6MTEsInBhcmVudCI6bnVsbCwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjpudWxsLCJ2aXNpYmxlIjpudWxsfSwiS0FUXzUiOnsiY29uZmlnIjp7InR5cGUiOiJDQVRFR09SWSIsImFjY29yZGlvbiI6bnVsbCwiZGVzY3JpcHRpb24iOiJGdW5rdGlvbnNuZWRzw6R0dG5pbmcgZGVmaW5pZXJhcyBlbmxpZ3QgSW50ZXJuYXRpb25lbGwga2xhc3NpZmlrYXRpb24gYXYgZnVua3Rpb25zdGlsbHN0w6VuZCwgZnVua3Rpb25zaGluZGVyIG9jaCBow6Rsc2EgKElDRikgc29tIGVuIGJldHlkYW5kZSBhdnZpa2Vsc2UgZWxsZXIgZsO2cmx1c3QgaSBrcm9wcHNmdW5rdGlvbiBvY2gga2FuIHZhcmEgZnlzaXNrLCBwc3lraXNrIGVsbGVyIGtvZ25pdGl2LiBTZSDDpHZlbiBTb2NpYWxzdHlyZWxzZW5zIGbDtnJzw6RrcmluZ3NtZWRpY2luc2thIGt1bnNrYXBzc3TDtmQuXG5cbkbDtnJzw6RrcmluZ3NrYXNzYW4gZWZ0ZXJmcsOlZ2FyIHV0w7Z2ZXIgZGluIGJlZMO2bW5pbmcgYXYgdmlsa2EgZnVua3Rpb25zbmVkc8OkdHRuaW5nYXIgc2p1a2RvbWVuIGVsbGVyIHNqdWtkb21hcm5hIGxlZGVyIHRpbGwsIMOkdmVuIGRlIG1lZGljaW5za2EgdXBwZ2lmdGVyIHNvbSBkdSBiYXNlcmFyIGJlZMO2bW5pbmdlbiBww6UuXG5cbk9tIGRpbiBiZWTDtm1uaW5nIGJhc2VyYXMgcMOlIGFubmF0IMOkbiBkaW5hIGVnbmEgb2JzZXJ2YXRpb25lciBvY2ggdW5kZXJzw7ZrbmluZ3NmeW5kLCBleGVtcGVsdmlzIHRlc3RyZXN1bHRhdCBvY2ggYW5hbW5lc3VwcGdpZnRlciwgYmVza3JpdiBodXIgZHUgYmVkw7ZtZXIgdXBwZ2lmdGVybmEuXG5cbk9tIHVwcGdpZnRlcm5hIMOkciBow6RtdGFkZSBmcsOlbiBuw6Vnb24gYW5uYW4gaW5vbSBow6Rsc28tIG9jaCBzanVrdsOlcmRlbiwgYmVza3JpdiBmcsOlbiB2ZW0gb2NoIG7DpHIgZGUgbm90ZXJhdHMuXG4iLCJoZWFkZXIiOm51bGwsImljb24iOm51bGwsImxhYmVsIjpudWxsLCJtZXNzYWdlIjpudWxsLCJ0ZXh0IjoiRnVua3Rpb25zbmVkc8OkdHRuaW5nIiwidHlwZSI6IkNBVEVHT1JZIn0sImlkIjoiS0FUXzUiLCJpbmRleCI6OSwicGFyZW50IjpudWxsLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOm51bGwsInZpc2libGUiOm51bGx9LCJLQVRfNCI6eyJjb25maWciOnsidHlwZSI6IkNBVEVHT1JZIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJsYWJlbCI6bnVsbCwibWVzc2FnZSI6bnVsbCwidGV4dCI6IkRpYWdub3MiLCJ0eXBlIjoiQ0FURUdPUlkifSwiaWQiOiJLQVRfNCIsImluZGV4Ijo3LCJwYXJlbnQiOm51bGwsInN0eWxlIjpudWxsLCJ2YWxpZGF0aW9uIjpbXSwidmFsaWRhdGlvbkVycm9yIjpudWxsLCJ2YWx1ZSI6bnVsbCwidmlzaWJsZSI6bnVsbH0sIktBVF8zIjp7ImNvbmZpZyI6eyJ0eXBlIjoiQ0FURUdPUlkiLCJhY2NvcmRpb24iOm51bGwsImRlc2NyaXB0aW9uIjpudWxsLCJoZWFkZXIiOm51bGwsImljb24iOm51bGwsImxhYmVsIjpudWxsLCJtZXNzYWdlIjpudWxsLCJ0ZXh0IjoiU3lzc2Vsc8OkdHRuaW5nIiwidHlwZSI6IkNBVEVHT1JZIn0sImlkIjoiS0FUXzMiLCJpbmRleCI6NCwicGFyZW50IjpudWxsLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOm51bGwsInZpc2libGUiOm51bGx9LCJLQVRfMiI6eyJjb25maWciOnsidHlwZSI6IkNBVEVHT1JZIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJsYWJlbCI6bnVsbCwibWVzc2FnZSI6bnVsbCwidGV4dCI6IkdydW5kIGbDtnIgbWVkaWNpbnNrdCB1bmRlcmxhZyIsInR5cGUiOiJDQVRFR09SWSJ9LCJpZCI6IktBVF8yIiwiaW5kZXgiOjEsInBhcmVudCI6bnVsbCwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjpudWxsLCJ2aXNpYmxlIjpudWxsfSwiMzIiOnsiY29uZmlnIjp7InR5cGUiOiJVRV9DSEVDS0JPWF9EQVRFX1JBTkdFX0xJU1QiLCJhY2NvcmRpb24iOm51bGwsImRlc2NyaXB0aW9uIjoiVXRnw6VuZ3NwdW5rdGVuIMOkciBhdHQgcGF0aWVudGVucyBhcmJldHNmw7ZybcOlZ2Egc2thIGJlZMO2bWFzIGkgZsO2cmjDpWxsYW5kZSB0aWxsIHBhdGllbnRlbnMgbm9ybWFsYSBhcmJldHN0aWQuIiwiaGVhZGVyIjpudWxsLCJoaWRlV29ya2luZ0hvdXJzIjpmYWxzZSwiaWNvbiI6bnVsbCwibGFiZWwiOm51bGwsImxpc3QiOlt7ImlkIjoiRU5fRkpBUkRFREVMIiwibGFiZWwiOiIyNSBwcm9jZW50In0seyJpZCI6IkhBTEZURU4iLCJsYWJlbCI6IjUwIHByb2NlbnQifSx7ImlkIjoiVFJFX0ZKQVJERURFTCIsImxhYmVsIjoiNzUgcHJvY2VudCJ9LHsiaWQiOiJIRUxUX05FRFNBVFQiLCJsYWJlbCI6IjEwMCBwcm9jZW50In1dLCJtYXgiOm51bGwsIm1lc3NhZ2UiOm51bGwsIm1pbiI6bnVsbCwicHJldmlvdXNEYXRlUmFuZ2VUZXh0IjpudWxsLCJ0ZXh0IjoiTWluIGJlZMO2bW5pbmcgYXYgcGF0aWVudGVucyBuZWRzw6R0dG5pbmcgYXYgYXJiZXRzZsO2cm3DpWdhbiIsInR5cGUiOiJVRV9DSEVDS0JPWF9EQVRFX1JBTkdFX0xJU1QifSwiaWQiOiIzMiIsImluZGV4IjoxNiwicGFyZW50IjoiS0FUXzgiLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOnsidHlwZSI6IkRBVEVfUkFOR0VfTElTVCIsImlkIjoiMzIuMSIsImxpc3QiOlt7InR5cGUiOiJEQVRFX1JBTkdFIiwiZnJvbSI6IjIwMjYtMTAtMTYiLCJpZCI6IkVOX0ZKQVJERURFTCIsInRvIjoiMjAyNi0xMS0yMiIsInR5cGUiOiJEQVRFX1JBTkdFIn1dLCJ0eXBlIjoiREFURV9SQU5HRV9MSVNUIn0sInZpc2libGUiOm51bGx9LCIyNi4yIjp7ImNvbmZpZyI6eyJ0eXBlIjoiVUVfVEVYVEFSRUEiLCJhY2NvcmRpb24iOm51bGwsImRlc2NyaXB0aW9uIjpudWxsLCJoZWFkZXIiOm51bGwsImljb24iOm51bGwsImlkIjoiMjYuMiIsImxhYmVsIjpudWxsLCJtZXNzYWdlIjpudWxsLCJ0ZXh0IjoiQW5nZSBnw6RybmEgdmFyZsO2ciBkdSB2aWxsIGhhIGtvbnRha3QiLCJ0eXBlIjoiVUVfVEVYVEFSRUEifSwiaWQiOiIyNi4yIiwiaW5kZXgiOjMwLCJwYXJlbnQiOiIyNiIsInN0eWxlIjpudWxsLCJ2YWxpZGF0aW9uIjpbXSwidmFsaWRhdGlvbkVycm9yIjpudWxsLCJ2YWx1ZSI6eyJ0eXBlIjoiVEVYVCIsImlkIjoiMjYuMiIsInRleHQiOiJCZWjDtnZlciBkaXNrdXRlcmEga29tcGxldHRlcmFuZGUgaW50eWcgbWVkIGhhbmRsw6RnZ2FyZS4iLCJ0eXBlIjoiVEVYVCJ9LCJ2aXNpYmxlIjpudWxsfSwiMzMiOnsiY29uZmlnIjp7InR5cGUiOiJVRV9SQURJT19CT09MRUFOIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6Ik7DpHIgZHUgYmVzdmFyYXIgZnLDpWdhbiBza2EgZHUgdXRnw6UgZnLDpW4gZGUgdXBwZ2lmdGVyIHNvbSBkdSBoYXIgb20gYXJiZXRzdGlkZW5zIGbDtnJsw6RnZ25pbmcgdmlkIHNqdWtza3Jpdm5pbmdzdGlsbGbDpGxsZXQsIGRldCB2aWxsIHPDpGdhIGRlbiBhcmJldHN0aWRzZsO2cmzDpGdnbmluZyBzb20gZHUgZGlza3V0ZXJhdCBtZWQgcGF0aWVudGVuLlxuXG5BdHQgZsO2cmzDpGdnbmluZ2VuIGbDtnJzw6RtcmFyIHBhdGllbnRlbnMgbcO2amxpZ2hldGVyIHRpbGwgw6V0ZXJnw6VuZyBpIGFyYmV0ZSBrYW4gZXhlbXBlbHZpcyB2YXJhIGF0dCBow6Rsc290aWxsc3TDpW5kZXQgcMOldmVya2FzIG5lZ2F0aXZ0IGVsbGVyIGF0dCBzanVrZG9tZW4gaW5uZWLDpHIgYXR0IGVuIGFubmFuIGbDtnJsw6RnZ25pbmcgYXYgYXJiZXRzdGlkZW4gw6RuIGrDpG1uIG1pbnNrbmluZyB2YXJqZSBkYWcgc2t1bGxlIG1vdHZlcmthIHJlaGFiaWxpdGVyaW5nZW4uXG4iLCJoZWFkZXIiOm51bGwsImljb24iOm51bGwsImlkIjoiMzMuMSIsImxhYmVsIjpudWxsLCJtZXNzYWdlIjpudWxsLCJzZWxlY3RlZFRleHQiOiJKYSIsInRleHQiOiJLb21tZXIgbcO2amxpZ2hldGVybmEgdGlsbCDDpXRlcmfDpW5nIGkgYXJiZXRlIGbDtnJzw6RtcmFzIG9tIGFyYmV0c3RpZGVuIGbDtnJsw6RnZ3Mgb2rDpG1udCB2aWQgZGVsdGlkc3NqdWtza3Jpdm5pbmc/IiwidHlwZSI6IlVFX1JBRElPX0JPT0xFQU4iLCJ1bnNlbGVjdGVkVGV4dCI6Ik5laiJ9LCJpZCI6IjMzIiwiaW5kZXgiOjE5LCJwYXJlbnQiOiJLQVRfOCIsInN0eWxlIjpudWxsLCJ2YWxpZGF0aW9uIjpbXSwidmFsaWRhdGlvbkVycm9yIjpudWxsLCJ2YWx1ZSI6eyJ0eXBlIjoiQk9PTEVBTiIsImlkIjoiMzMuMSIsInNlbGVjdGVkIjp0cnVlLCJ0eXBlIjoiQk9PTEVBTiJ9LCJ2aXNpYmxlIjpudWxsfSwiMzQiOnsiY29uZmlnIjp7InR5cGUiOiJVRV9DSEVDS0JPWF9CT09MRUFOIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6Ik9tIHBhdGllbnRlbiBrYW4gYXJiZXRhIG1lbiBpbnRlIGthbiB0YSBzaWcgdGlsbCBhcmJldGV0IHNvbSB2YW5saWd0IGthbiBGw7Zyc8Oka3Jpbmdza2Fzc2FuIGVyc8OkdHRhIGtvc3RuYWRlciBmw7ZyIGFyYmV0c3Jlc29yLiBEZXQgaW5uZWLDpHIgYXR0IHBhdGllbnRlbiBpIHN0w6RsbGV0IGbDtnIgc2p1a3Blbm5pbmcga2FuIGbDpSBlcnPDpHR0bmluZyBmw7ZyIGRlIG1lcnV0Z2lmdGVyIHNvbSB1cHBzdMOlciBmw7ZyIHJlc29yIHRpbGwgb2NoIGZyw6VuIGFyYmV0ZXQuIiwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJpZCI6IjM0LjEiLCJsYWJlbCI6IlBhdGllbnRlbiBza3VsbGUga3VubmEgYXJiZXRhIGhlbHQgZWxsZXIgZGVsdmlzIHZpZCBoasOkbHAgbWVkIHRyYW5zcG9ydCB0aWxsIG9jaCBmcsOlbiBhcmJldHNwbGF0c2VuIiwibWVzc2FnZSI6bnVsbCwic2VsZWN0ZWRUZXh0IjoiSmEiLCJ0ZXh0IjoiVHJhbnNwb3J0IHRpbGwgb2NoIGZyw6VuIGFyYmV0c3BsYXRzZW4iLCJ0eXBlIjoiVUVfQ0hFQ0tCT1hfQk9PTEVBTiIsInVuc2VsZWN0ZWRUZXh0IjoiRWogYW5naXZldCJ9LCJpZCI6IjM0IiwiaW5kZXgiOjE4LCJwYXJlbnQiOiJLQVRfOCIsInN0eWxlIjpudWxsLCJ2YWxpZGF0aW9uIjpbXSwidmFsaWRhdGlvbkVycm9yIjpudWxsLCJ2YWx1ZSI6eyJ0eXBlIjoiQk9PTEVBTiIsImlkIjoiMzQuMSIsInNlbGVjdGVkIjp0cnVlLCJ0eXBlIjoiQk9PTEVBTiJ9LCJ2aXNpYmxlIjpudWxsfSwiMzUiOnsiY29uZmlnIjp7InR5cGUiOiJVRV9JQ0YiLCJhY2NvcmRpb24iOm51bGwsImNvbGxlY3Rpb25zTGFiZWwiOiJQcm9ibGVtIHNvbSBww6V2ZXJrYXIgcGF0aWVudGVucyBtw7ZqbGlnaGV0IGF0dCB1dGbDtnJhIHNpbiBzeXNzZWxzw6R0dG5pbmc6IiwiZGVzY3JpcHRpb24iOm51bGwsImhlYWRlciI6bnVsbCwiaWNmQ29kZXNQcm9wZXJ0eU5hbWUiOiJGVU5LVElPTlNORURTQVRUTklOR0FSIiwiaWNvbiI6bnVsbCwiaWQiOiIzNS4xIiwibGFiZWwiOm51bGwsIm1lc3NhZ2UiOm51bGwsIm1vZGFsTGFiZWwiOiJWw6RsaiBlbmJhcnQgZGUgcHJvYmxlbSBzb20gcMOldmVya2FyIHBhdGllbnRlbi4iLCJwbGFjZWhvbGRlciI6IlZhZCBncnVuZGFyIHNpZyBiZWTDtm1uaW5nZW4gcMOlPyBQw6Ugdmlsa2Egc8OkdHQgb2NoIGkgdmlsa2VuIHV0c3Ryw6Rja25pbmcgw6RyIHBhdGllbnRlbiBww6V2ZXJrYWQ/IiwidGV4dCI6IkFuZ2Ugdmlsa2VuL3ZpbGthIGZ1bmt0aW9uc25lZHPDpHR0bmluZ2FyIHBhdGllbnRlbiBoYXIgdGlsbCBmw7ZsamQgYXYgc2p1a2RvbSBvY2ggb20gbcO2amxpZ3Qgc3bDpXJpZ2hldHNncmFkLiBBbmdlIMOkdmVuIHZhZCBkaW4gYmVkw7ZtbmluZyBhdiBmdW5rdGlvbnNuZWRzw6R0dG5pbmdhciBiYXNlcmFzIHDDpS4gQmVza3JpdiByZWxldmFudGEgdW5kZXJzw7ZrbmluZ3NmeW5kLCB0ZXN0cmVzdWx0YXQsIHV0cmVkbmluZ3NzdmFyIGVsbGVyIGFuZHJhIHVwcGdpZnRlciAoZXhlbXBlbHZpcyBhbmFtbmVzdXBwZ2lmdGVyKSBvY2ggaHVyIGR1IGJlZMO2bWVyIGRlbS4iLCJ0eXBlIjoiVUVfSUNGIn0sImlkIjoiMzUiLCJpbmRleCI6MTAsInBhcmVudCI6IktBVF81Iiwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjp7InR5cGUiOiJJQ0YiLCJpY2ZDb2RlcyI6W10sImlkIjoiMzUuMSIsInRleHQiOiJQYXRpZW50ZW4gaGFyIG5lZHNhdHQgcsO2cmxpZ2hldCBpIGjDtmdlciBhcm0gb2NoIGJlaMO2dmVyIGhqw6RscCBtZWQgdmlzc2EgcsO2cmVsc2VyLiIsInR5cGUiOiJJQ0YifSwidmlzaWJsZSI6bnVsbH0sIjM3Ijp7ImNvbmZpZyI6eyJ0eXBlIjoiVUVfVEVYVEFSRUEiLCJhY2NvcmRpb24iOm51bGwsImRlc2NyaXB0aW9uIjoiPHVsPjxsaT5PbSBzanVrZG9tZW4gaW50ZSBmw7ZsamVyIGbDtnJ2w6RudGF0IGbDtnJsb3BwIHNrYSBkZXQgZnJhbWfDpSBww6Ugdmlsa2V0IHPDpHR0LjwvbGk+PGxpPk9tIGRldCBpbnRyw6RmZmFyIGtvbXBsaWthdGlvbmVyIHNvbSBnw7ZyIGF0dCBkZXQgdGFyIGzDpG5ncmUgdGlkIGF0dCDDpXRlcmbDpSBhcmJldHNmw7ZybcOlZ2FuIHNrYSBkdSBiZXNrcml2YSBkZXR0YS48L2xpPjxsaT5PbSBzanVrc2tyaXZuaW5nc2zDpG5nZGVuIHDDpXZlcmthcyBhdiBmbGVyYSBzanVrZG9tYXIsIHPDpSBrYWxsYWQgc2Ftc2p1a2xpZ2hldCwgc2thIGR1IGJlc2tyaXZhIGRldHRhLjwvbGk+PC91bD5cbiIsImhlYWRlciI6bnVsbCwiaWNvbiI6bnVsbCwiaWQiOiIzNy4xIiwibGFiZWwiOm51bGwsIm1lc3NhZ2UiOm51bGwsInRleHQiOiJQYXRpZW50ZW5zIGFyYmV0c2bDtnJtw6VnYSBiZWTDtm1zIG5lZHNhdHQgbMOkbmdyZSB0aWQgw6RuIGRlbiBzb20gU29jaWFsc3R5cmVsc2VucyBmw7Zyc8Oka3JpbmdzbWVkaWNpbnNrYSBiZXNsdXRzc3TDtmQgYW5nZXIsIGTDpHJmw7ZyIGF0dCIsInR5cGUiOiJVRV9URVhUQVJFQSJ9LCJpZCI6IjM3IiwiaW5kZXgiOjE3LCJwYXJlbnQiOiJLQVRfOCIsInN0eWxlIjpudWxsLCJ2YWxpZGF0aW9uIjpbXSwidmFsaWRhdGlvbkVycm9yIjpudWxsLCJ2YWx1ZSI6eyJ0eXBlIjoiVEVYVCIsImlkIjoiMzcuMSIsInRleHQiOiJGeXNpc2t0IGtyw6R2YW5kZSBhcmJldGUuIiwidHlwZSI6IlRFWFQifSwidmlzaWJsZSI6bnVsbH0sIjE3Ijp7ImNvbmZpZyI6eyJ0eXBlIjoiVUVfSUNGIiwiYWNjb3JkaW9uIjpudWxsLCJjb2xsZWN0aW9uc0xhYmVsIjoiU3bDpXJpZ2hldGVyIHNvbSBww6V2ZXJrYXIgcGF0aWVudGVucyBzeXNzZWxzw6R0dG5pbmc6IiwiZGVzY3JpcHRpb24iOm51bGwsImhlYWRlciI6bnVsbCwiaWNmQ29kZXNQcm9wZXJ0eU5hbWUiOiJBS1RJVklURVRTQkVHUkFOU05JTkdBUiIsImljb24iOm51bGwsImlkIjoiMTcuMSIsImxhYmVsIjpudWxsLCJtZXNzYWdlIjpudWxsLCJtb2RhbExhYmVsIjoiVsOkbGogZW5iYXJ0IGRlIHN2w6VyaWdoZXRlciBzb20gcMOldmVya2FyIHBhdGllbnRlbnMgc3lzc2Vsc8OkdHRuaW5nLiIsInBsYWNlaG9sZGVyIjoiSHVyIGJlZ3LDpG5zYXIgb3ZhbnN0w6VlbmRlIHBhdGllbnRlbnMgc3lzc2Vsc8OkdHRuaW5nIG9jaCBpIHZpbGtlbiB1dHN0csOkY2tuaW5nPyIsInRleHQiOiJCZXNrcml2IHZhZCBkdSBiZWTDtm1lciBhdHQgcGF0aWVudGVuIGhhciBzdsOlcnQgYXR0IGfDtnJhIHDDpSBncnVuZCBhdiBzaW4gc2p1a2RvbS4gQW5nZSBleGVtcGVsIHDDpSBzw6VkYW5hIGJlZ3LDpG5zbmluZ2FyIHJlbGF0ZXJhZGUgdGlsbCBkZSBhcmJldHN1cHBnaWZ0ZXIgZWxsZXIgYW5uYW4gc3lzc2Vsc8OkdHRuaW5nIHNvbSBkdSBiZWTDtm1lciBhcmJldHNmw7ZybcOlZ2FuIGkgZsO2cmjDpWxsYW5kZSB0aWxsLiBBbmdlIG9tIG3DtmpsaWd0IHN2w6VyaWdoZXRzZ3JhZC4iLCJ0eXBlIjoiVUVfSUNGIn0sImlkIjoiMTciLCJpbmRleCI6MTIsInBhcmVudCI6IktBVF82Iiwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjp7InR5cGUiOiJJQ0YiLCJpY2ZDb2RlcyI6W10sImlkIjoiMTcuMSIsInRleHQiOiJQYXRpZW50ZW4gaGFyIHN2w6VydCBhdHQgbHlmdGEgdHVuZ2EgZsO2cmVtw6VsIG9jaCBiZWjDtnZlciB1bmR2aWthIGzDpW5ndmFyaWd0IHN0w6VlbmRlIGFyYmV0ZS4iLCJ0eXBlIjoiSUNGIn0sInZpc2libGUiOm51bGx9LCIzOSI6eyJjb25maWciOnsidHlwZSI6IlVFX1JBRElPX01VTFRJUExFX0NPREUiLCJhY2NvcmRpb24iOm51bGwsImRlc2NyaXB0aW9uIjoiRW4gdmlrdGlnIGluZm9ybWF0aW9uIGbDtnIgYXR0IHVuZGVybMOkdHRhIHBsYW5lcmluZ2VuLiIsImhlYWRlciI6bnVsbCwiaWNvbiI6bnVsbCwibGFiZWwiOm51bGwsImxheW91dCI6IlJPV1MiLCJsaXN0IjpbeyJpZCI6IlNUT1JfU0FOTk9MSUtIRVQiLCJsYWJlbCI6IlBhdGllbnRlbiBmw7ZydsOkbnRhcyBrdW5uYSDDpXRlcmfDpSBoZWx0IGkgbnV2YXJhbmRlIHN5c3NlbHPDpHR0bmluZyBlZnRlciBkZXR0YSBpbnR5Z3Mgc2x1dGRhdHVtIn0seyJpZCI6IkFURVJfWF9BTlRBTF9NQU5BREVSIiwibGFiZWwiOiJQYXRpZW50ZW4gZsO2cnbDpG50YXMga3VubmEgw6V0ZXJnw6UgaGVsdCBpIG51dmFyYW5kZSBzeXNzZWxzw6R0dG5pbmcgZWZ0ZXIgYW5naXZlbiB0aWQifSx7ImlkIjoiU0FOTk9MSUtUX0lOVEUiLCJsYWJlbCI6IlBhdGllbnRlbiBmw7ZydsOkbnRhcyBpbnRlIGt1bm5hIMOldGVyZ8OlIGhlbHQgaSBudXZhcmFuZGUgc3lzc2Vsc8OkdHRuaW5nIn0seyJpZCI6IlBST0dOT1NfT0tMQVIiLCJsYWJlbCI6IlByb2dub3NlbiBmw7ZyIMOldGVyZ8OlbmcgaSBudXZhcmFuZGUgc3lzc2Vsc8OkdHRuaW5nIMOkciBzdsOlcmJlZMO2bWQifV0sIm1lc3NhZ2UiOm51bGwsInRleHQiOiJQcm9nbm9zIGbDtnIgYXJiZXRzZsO2cm3DpWdhIHV0aWZyw6VuIGFrdHVlbGx0IHVuZGVyc8O2a25pbmdzdGlsbGbDpGxsZSIsInR5cGUiOiJVRV9SQURJT19NVUxUSVBMRV9DT0RFIn0sImlkIjoiMzkiLCJpbmRleCI6MjIsInBhcmVudCI6IktBVF85Iiwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjp7InR5cGUiOiJDT0RFIiwiY29kZSI6IkFURVJfWF9BTlRBTF9NQU5BREVSIiwiaWQiOiJBVEVSX1hfQU5UQUxfTUFOQURFUiIsInR5cGUiOiJDT0RFIn0sInZpc2libGUiOm51bGx9LCIxOSI6eyJjb25maWciOnsidHlwZSI6IlVFX1RFWFRBUkVBIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJpZCI6IjE5LjEiLCJsYWJlbCI6IkFuZ2UgdmFkIHN5ZnRldCDDpHIgb2NoIG9tIG3DtmpsaWd0IHRpZHNwbGFuIHNhbXQgYW5zdmFyaWcgdsOlcmRlbmhldC4iLCJtZXNzYWdlIjpudWxsLCJ0ZXh0IjoiQmVza3JpdiBww6Vnw6VlbmRlIG9jaCBwbGFuZXJhZGUgbWVkaWNpbnNrYSBiZWhhbmRsaW5nYXIvw6V0Z8OkcmRlciBzb20ga2FuIHDDpXZlcmthIGFyYmV0c2bDtnJtw6VnYW4iLCJ0eXBlIjoiVUVfVEVYVEFSRUEifSwiaWQiOiIxOSIsImluZGV4IjoxNCwicGFyZW50IjoiS0FUXzciLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOnsidHlwZSI6IlRFWFQiLCJpZCI6IjE5LjEiLCJ0ZXh0IjoiUmVoYWLDtnZuaW5nYXIgdW5kZXIgMTAgZGFnYXIgaGVtaWZyw6VuLiIsInR5cGUiOiJURVhUIn0sInZpc2libGUiOm51bGx9LCIxIjp7ImNvbmZpZyI6eyJ0eXBlIjoiVUVfQ0hFQ0tCT1hfTVVMVElQTEVfREFURSIsImFjY29yZGlvbiI6bnVsbCwiZGVzY3JpcHRpb24iOm51bGwsImhlYWRlciI6bnVsbCwiaWNvbiI6bnVsbCwibGFiZWwiOm51bGwsImxpc3QiOlt7ImlkIjoiRllTSVNLVU5ERVJTT0tOSU5HIiwibGFiZWwiOiJtaW4gdW5kZXJzw7ZrbmluZyB2aWQgZnlzaXNrdCB2w6VyZG3DtnRlIiwibWF4RGF0ZSI6IjIwMjYtMTAtMjMiLCJtaW5EYXRlIjpudWxsfSx7ImlkIjoiRElHSVRBTFVOREVSU09LTklORyIsImxhYmVsIjoibWluIHVuZGVyc8O2a25pbmcgdmlkIGRpZ2l0YWx0IHbDpXJkbcO2dGUiLCJtYXhEYXRlIjoiMjAyNi0xMC0yMyIsIm1pbkRhdGUiOm51bGx9LHsiaWQiOiJURUxFRk9OS09OVEFLVCIsImxhYmVsIjoibWluIHRlbGVmb25rb250YWt0IG1lZCBwYXRpZW50ZW4iLCJtYXhEYXRlIjoiMjAyNi0xMC0yMyIsIm1pbkRhdGUiOm51bGx9LHsiaWQiOiJKT1VSTkFMVVBQR0lGVEVSIiwibGFiZWwiOiJqb3VybmFsdXBwZ2lmdGVyIGZyw6VuIGRlbiIsIm1heERhdGUiOiIyMDI2LTEwLTIzIiwibWluRGF0ZSI6bnVsbH0seyJpZCI6IkFOTkFUIiwibGFiZWwiOiJhbm5hdCIsIm1heERhdGUiOiIyMDI2LTEwLTIzIiwibWluRGF0ZSI6bnVsbH1dLCJtZXNzYWdlIjpudWxsLCJ0ZXh0IjoiSW50eWdldCDDpHIgYmFzZXJhdCBww6UiLCJ0eXBlIjoiVUVfQ0hFQ0tCT1hfTVVMVElQTEVfREFURSJ9LCJpZCI6IjEiLCJpbmRleCI6MiwicGFyZW50IjoiS0FUXzIiLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOnsidHlwZSI6IkRBVEVfTElTVCIsImlkIjoiMS4xIiwibGlzdCI6W3sidHlwZSI6IkRBVEUiLCJkYXRlIjoiMjAyNi0xMC0yMyIsImlkIjoiQU5OQVQiLCJ0eXBlIjoiREFURSJ9XSwidHlwZSI6IkRBVEVfTElTVCJ9LCJ2aXNpYmxlIjpudWxsfSwiMzMuMiI6eyJjb25maWciOnsidHlwZSI6IlVFX1RFWFRBUkVBIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJpZCI6IjMzLjIiLCJsYWJlbCI6bnVsbCwibWVzc2FnZSI6bnVsbCwidGV4dCI6IkJlc2tyaXYgZGUgbWVkaWNpbnNrYSBza8OkbGVuIHRpbGwgYXR0IG3DtmpsaWdoZXRlcm5hIHRpbGwgw6V0ZXJnw6VuZyBpIGFyYmV0ZSBmw7Zyc8OkbXJhcyIsInR5cGUiOiJVRV9URVhUQVJFQSJ9LCJpZCI6IjMzLjIiLCJpbmRleCI6MjAsInBhcmVudCI6IjMzIiwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjp7InR5cGUiOiJURVhUIiwiaWQiOiIzMy4yIiwidGV4dCI6IkJlaMO2dmVyIHJlZ2VsYnVuZG5hIHZpbG9wYXVzZXIgb2NoIGthbiBpbnRlIGFyYmV0YSBoZWx0aWQuIiwidHlwZSI6IlRFWFQifSwidmlzaWJsZSI6bnVsbH0sIjM5LjQiOnsiY29uZmlnIjp7InR5cGUiOiJVRV9JTlRFR0VSIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJpZCI6IjM5LjQiLCJsYWJlbCI6bnVsbCwibWF4Ijo5OSwibWVzc2FnZSI6bnVsbCwibWluIjoxLCJ0ZXh0IjoiQW5nZSBhbnRhbCBtw6VuYWRlciIsInR5cGUiOiJVRV9JTlRFR0VSIiwidW5pdE9mTWVhc3VyZW1lbnQiOm51bGx9LCJpZCI6IjM5LjQiLCJpbmRleCI6MjMsInBhcmVudCI6IjM5Iiwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjp7InR5cGUiOiJJTlRFR0VSIiwiaWQiOiIzOS40IiwidHlwZSI6IklOVEVHRVIiLCJ1bml0T2ZNZWFzdXJlbWVudCI6bnVsbCwidmFsdWUiOjEwfSwidmlzaWJsZSI6bnVsbH0sIktBVF8xMiI6eyJjb25maWciOnsidHlwZSI6IkNBVEVHT1JZIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJsYWJlbCI6bnVsbCwibWVzc2FnZSI6bnVsbCwidGV4dCI6IktvbnRha3QiLCJ0eXBlIjoiQ0FURUdPUlkifSwiaWQiOiJLQVRfMTIiLCJpbmRleCI6MjgsInBhcmVudCI6bnVsbCwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjpudWxsLCJ2aXNpYmxlIjpudWxsfSwiMS4zIjp7ImNvbmZpZyI6eyJ0eXBlIjoiVUVfVEVYVEZJRUxEIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiaGVhZGVyIjpudWxsLCJpY29uIjpudWxsLCJpZCI6IjEuMyIsImxhYmVsIjpudWxsLCJtZXNzYWdlIjpudWxsLCJ0ZXh0IjoiQW5nZSB2YWQgYW5uYXQgw6RyIiwidHlwZSI6IlVFX1RFWFRGSUVMRCJ9LCJpZCI6IjEuMyIsImluZGV4IjozLCJwYXJlbnQiOiIxIiwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjp7InR5cGUiOiJURVhUIiwiaWQiOiIxLjMiLCJ0ZXh0IjoiUGF0aWVudGVuIGhhciBmw6V0dCByw6VkZ2l2bmluZyB2aWEgZS1wb3N0LiIsInR5cGUiOiJURVhUIn0sInZpc2libGUiOm51bGx9LCI2Ijp7ImNvbmZpZyI6eyJ0eXBlIjoiVUVfRElBR05PU0VTIiwiYWNjb3JkaW9uIjpudWxsLCJkZXNjcmlwdGlvbiI6IkFuZ2Ugdmlsa2VuIGVsbGVyIHZpbGthIHNqdWtkb21hciBzb20gb3JzYWthciBuZWRzYXR0IGFyYmV0c2bDtnJtw6VnYS4gRGVuIHNqdWtkb20gc29tIHDDpXZlcmthciBhcmJldHNmw7ZybcOlZ2FuIG1lc3QgYW5nZXMgZsO2cnN0LiBEaWFnbm9za29kZW4gYW5nZXMgYWxsdGlkIG1lZCBzw6UgbcOlbmdhIHBvc2l0aW9uZXIgc29tIG3DtmpsaWd0LiIsImhlYWRlciI6bnVsbCwiaWNvbiI6bnVsbCwibGFiZWwiOm51bGwsImxpc3QiOlt7ImlkIjoiaHV2dWRkaWFnbm9zIn0seyJpZCI6ImRpYWdub3MyIn0seyJpZCI6ImRpYWdub3MzIn1dLCJtZXNzYWdlIjpudWxsLCJ0ZXJtaW5vbG9neSI6W3siaWQiOiJJQ0RfMTBfU0UiLCJsYWJlbCI6IklDRC0xMC1TRSJ9XSwidGV4dCI6IkRpYWdub3MvZGlhZ25vc2VyIGbDtnIgc2p1a2RvbSBzb20gb3JzYWthciBuZWRzYXR0IGFyYmV0c2bDtnJtw6VnYSIsInR5cGUiOiJVRV9ESUFHTk9TRVMifSwiaWQiOiI2IiwiaW5kZXgiOjgsInBhcmVudCI6IktBVF80Iiwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjp7InR5cGUiOiJESUFHTk9TSVNfTElTVCIsImxpc3QiOlt7InR5cGUiOiJESUFHTk9TSVMiLCJjb2RlIjoiQTc4IiwiZGVzY3JpcHRpb24iOiJRLWZlYmVyIiwiaWQiOiJodXZ1ZGRpYWdub3MiLCJ0ZXJtaW5vbG9neSI6IklDRF8xMF9TRSIsInR5cGUiOiJESUFHTk9TSVMifV0sInR5cGUiOiJESUFHTk9TSVNfTElTVCJ9LCJ2aXNpYmxlIjpudWxsfSwiS0FUXzExIjp7ImNvbmZpZyI6eyJ0eXBlIjoiQ0FURUdPUlkiLCJhY2NvcmRpb24iOm51bGwsImRlc2NyaXB0aW9uIjpudWxsLCJoZWFkZXIiOm51bGwsImljb24iOm51bGwsImxhYmVsIjpudWxsLCJtZXNzYWdlIjpudWxsLCJ0ZXh0Ijoiw5Z2cmlndCIsInR5cGUiOiJDQVRFR09SWSJ9LCJpZCI6IktBVF8xMSIsImluZGV4IjoyNiwicGFyZW50IjpudWxsLCJzdHlsZSI6bnVsbCwidmFsaWRhdGlvbiI6W10sInZhbGlkYXRpb25FcnJvciI6bnVsbCwidmFsdWUiOm51bGwsInZpc2libGUiOm51bGx9LCJLQVRfMTAiOnsiY29uZmlnIjp7InR5cGUiOiJDQVRFR09SWSIsImFjY29yZGlvbiI6bnVsbCwiZGVzY3JpcHRpb24iOm51bGwsImhlYWRlciI6bnVsbCwiaWNvbiI6bnVsbCwibGFiZWwiOm51bGwsIm1lc3NhZ2UiOm51bGwsInRleHQiOiLDhXRnw6RyZGVyIHNvbSBrYW4gZnLDpG1qYSDDpXRlcmfDpW5nZW4gaSBhcmJldGUiLCJ0eXBlIjoiQ0FURUdPUlkifSwiaWQiOiJLQVRfMTAiLCJpbmRleCI6MjQsInBhcmVudCI6bnVsbCwic3R5bGUiOm51bGwsInZhbGlkYXRpb24iOltdLCJ2YWxpZGF0aW9uRXJyb3IiOm51bGwsInZhbHVlIjpudWxsLCJ2aXNpYmxlIjpudWxsfX0sImxpbmtzIjpbeyJib2R5IjpudWxsLCJkZXNjcmlwdGlvbiI6IlNrYXBhIGV0dCBpbnR5Z3N1dGthc3QuIiwiZW5hYmxlZCI6ZmFsc2UsIm5hbWUiOiJTa2FwYSBpbnR5ZyIsInRpdGxlIjpudWxsLCJ0eXBlIjoiQ1JFQVRFX0NFUlRJRklDQVRFIn0seyJib2R5IjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiZW5hYmxlZCI6dHJ1ZSwibmFtZSI6bnVsbCwidGl0bGUiOm51bGwsInR5cGUiOiJSRUFEX0NFUlRJRklDQVRFIn0seyJib2R5IjpudWxsLCJkZXNjcmlwdGlvbiI6IsOWcHBuYXIgZXR0IGbDtm5zdGVyIGTDpHIgZHUga2FuIHbDpGxqYSBhdHQgc2tyaXZhIHV0IGVsbGVyIHNwYXJhIGludHlnZXQgc29tIFBERi4iLCJlbmFibGVkIjp0cnVlLCJuYW1lIjoiU2tyaXYgdXQiLCJ0aXRsZSI6bnVsbCwidHlwZSI6IlBSSU5UX0NFUlRJRklDQVRFIn0seyJib2R5IjpudWxsLCJkZXNjcmlwdGlvbiI6IsOWcHBuYXIgZXR0IGbDtm5zdGVyIGTDpHIgZHUga2FuIHbDpGxqYSBhdHQgbWFrdWxlcmEgaW50eWdldC4iLCJlbmFibGVkIjp0cnVlLCJuYW1lIjoiTWFrdWxlcmEiLCJ0aXRsZSI6bnVsbCwidHlwZSI6IlJFVk9LRV9DRVJUSUZJQ0FURSJ9LHsiYm9keSI6bnVsbCwiZGVzY3JpcHRpb24iOiJTa2FwYXIgZW4ga29waWEgYXYgZGV0dGEgaW50eWcgc29tIGR1IGthbiByZWRpZ2VyYS4iLCJlbmFibGVkIjp0cnVlLCJuYW1lIjoiRXJzw6R0dCIsInRpdGxlIjpudWxsLCJ0eXBlIjoiUkVQTEFDRV9DRVJUSUZJQ0FURSJ9LHsiYm9keSI6IkbDtnJueWEgaW50eWcgaW5uZWLDpHIgYXR0IGV0dCBueXR0IGludHlnc3V0a2FzdCBza2FwYXMgbWVkIGRlbHZpcyBzYW1tYSBpbmZvcm1hdGlvbiBzb20gaSBkZXQgdXJzcHJ1bmdsaWdhIGludHlnZXQuPGJyPjxicj5cblVwcGdpZnRlcm5hIGkgZGV0IG55YSBpbnR5Z3N1dGthc3RldCBnw6VyIGF0dCDDpG5kcmEgaW5uYW4gZGV0IHNpZ25lcmFzLjxicj48YnI+XG5JIGRlIGZhbGwgcGF0aWVudGVuIGhhciDDpG5kcmF0IG5hbW4gZWxsZXIgYWRyZXNzIHPDpSB1cHBkYXRlcmFzIGRlbiBpbmZvcm1hdGlvbmVuLjxicj48YnI+XG5FdmVudHVlbGwga29tcGxldHRlcmluZ3NiZWfDpHJhbiBrb21tZXIgYXR0IGtsYXJtYXJrZXJhcy5cbkRldCBueWEgdXRrYXN0ZXQgc2thcGFzIHDDpSBkZW4gZW5oZXQgZHUgw6RyIGlubG9nZ2FkIHDDpS5cbiIsImRlc2NyaXB0aW9uIjoiU2thcGFyIGVuIHJlZGlnZXJiYXIga29waWEgYXYgaW50eWdldCBww6UgZGVuIGVuaGV0IHNvbSBkdSDDpHIgaW5sb2dnYWQgcMOlLiIsImVuYWJsZWQiOnRydWUsIm5hbWUiOiJGw7ZybnlhIiwidGl0bGUiOm51bGwsInR5cGUiOiJSRU5FV19DRVJUSUZJQ0FURSJ9LHsiYm9keSI6bnVsbCwiZGVzY3JpcHRpb24iOiJIYW50ZXJhIGtvbXBsZXR0ZXJpbmdzYmVnw6RyYW4sIGZyw6Vnb3Igb2NoIHN2YXIiLCJlbmFibGVkIjp0cnVlLCJuYW1lIjoiw4RyZW5kZWtvbW11bmlrYXRpb24iLCJ0aXRsZSI6bnVsbCwidHlwZSI6IlFVRVNUSU9OUyJ9LHsiYm9keSI6bnVsbCwiZGVzY3JpcHRpb24iOm51bGwsImVuYWJsZWQiOnRydWUsIm5hbWUiOiJBZG1pbmlzdHJhdGl2YSBmcsOlZ29yIiwidGl0bGUiOm51bGwsInR5cGUiOiJRVUVTVElPTlNfQURNSU5JU1RSQVRJVkUifSx7ImJvZHkiOm51bGwsImRlc2NyaXB0aW9uIjoiw5ZwcG5hciBlbiBkaWFsb2dydXRhIG1lZCBtZXIgaW5mb3JtYXRpb24uIiwiZW5hYmxlZCI6dHJ1ZSwibmFtZSI6IkthbiBlaiBrb21wbGV0dGVyYSIsInRpdGxlIjpudWxsLCJ0eXBlIjoiQ0FOTk9UX0NPTVBMRU1FTlRfQ0VSVElGSUNBVEVfT05MWV9NRVNTQUdFIn0seyJib2R5IjpudWxsLCJkZXNjcmlwdGlvbiI6IkhhbnRlcmEga29tcGxldHRlcmluZy4iLCJlbmFibGVkIjp0cnVlLCJuYW1lIjoiSGFudGVyYSIsInRpdGxlIjpudWxsLCJ0eXBlIjoiSEFORExFX1FVRVNUSU9OIn0seyJib2R5IjpudWxsLCJkZXNjcmlwdGlvbiI6IkjDpHIga2FuIGR1IHN0w6RsbGEgZW4gbnkgZnLDpWdhIHRpbGwgRsO2cnPDpGtyaW5nc2thc3Nhbi4iLCJlbmFibGVkIjp0cnVlLCJuYW1lIjoiTnkgZnLDpWdhIiwidGl0bGUiOm51bGwsInR5cGUiOiJDUkVBVEVfUVVFU1RJT05TIn0seyJib2R5IjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwiZW5hYmxlZCI6dHJ1ZSwibmFtZSI6bnVsbCwidGl0bGUiOm51bGwsInR5cGUiOiJBTlNXRVJfUVVFU1RJT04ifSx7ImJvZHkiOm51bGwsImRlc2NyaXB0aW9uIjoiSGFudGVyYSBmcsOlZ2EiLCJlbmFibGVkIjp0cnVlLCJuYW1lIjoiSGFudGVyYSIsInRpdGxlIjpudWxsLCJ0eXBlIjoiSEFORExFX1FVRVNUSU9OIn1dLCJtZXRhZGF0YSI6eyJhdmFpbGFibGVGb3JDaXRpemVuIjp0cnVlLCJjYXJlUHJvdmlkZXIiOnsiYWRkcmVzcyI6bnVsbCwiY2l0eSI6bnVsbCwiZW1haWwiOm51bGwsImlzSW5hY3RpdmUiOm51bGwsInBob25lTnVtYmVyIjpudWxsLCJ1bml0SWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMRkEiLCJ1bml0TmFtZSI6IkFsZmEgUmVnaW9uZW4iLCJ6aXBDb2RlIjpudWxsfSwiY2FyZVVuaXQiOnsiYWRkcmVzcyI6bnVsbCwiY2l0eSI6bnVsbCwiZW1haWwiOm51bGwsImlzSW5hY3RpdmUiOm51bGwsInBob25lTnVtYmVyIjpudWxsLCJ1bml0SWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMUEMiLCJ1bml0TmFtZSI6IkFsZmEgUHN5a2lhdHJpY2VudHJ1bSIsInppcENvZGUiOm51bGx9LCJjb25maXJtYXRpb25Nb2RhbCI6bnVsbCwiY3JlYXRlZCI6IjIwMjYtMTAtMjNUMTA6NDc6NDkiLCJjcmVhdGVkQnkiOnsiZmlyc3ROYW1lIjoiQWpsYSIsImZ1bGxOYW1lIjoiQWpsYSBEb2t0b3IiLCJsYXN0TmFtZSI6IkRva3RvciIsIm1pZGRsZU5hbWUiOm51bGwsInBlcnNvbklkIjoiVFNUTk1UMjMyMTAwMDE1Ni1EUkFBIiwicHJlc2NyaXB0aW9uQ29kZSI6bnVsbH0sImRlc2NyaXB0aW9uIjoiPHA+T20gZHUgaW50ZSBrw6RubmVyIHBhdGllbnRlbiBza2EgaGVuIHN0eXJrYSBzaW4gaWRlbnRpdGV0IGdlbm9tIGxlZ2l0aW1hdGlvbiBtZWQgZm90byAoSFNMRi1GUyAyMDE4OjU0KS48L3A+PHA+PGI+VmFkIMOkciBzanVrcGVubmluZz88L2I+PGJyLz5TanVrcGVubmluZyDDpHIgZW4gZXJzw6R0dG5pbmcgZsO2ciBwZXJzb25lciBzb20gaGFyIGVuIG5lZHNhdHQgYXJiZXRzZsO2cm3DpWdhIHDDpSBncnVuZCBhdiBzanVrZG9tLiBCZXJvZW5kZSBww6UgaHVyIG15Y2tldCBhcmJldHNmw7ZybcOlZ2FuIMOkciBuZWRzYXR0IGthbiBtYW4gZsOlIGVuIGZqw6RyZGVkZWxzLCBoYWx2LCB0cmUgZmrDpHJkZWRlbHMgZWxsZXIgaGVsIHNqdWtwZW5uaW5nLjwvcD48cD48Yj5Gw7ZydXRzw6R0dG5pbmdhciBmw7ZyIGF0dCBmw6Ugc2p1a3Blbm5pbmc8L2I+PGJyLz5BcmJldHNmw7ZybcOlZ2FuIGJlZMO2bXMgaSBmw7ZyaMOlbGxhbmRlIHRpbGwgcGVyc29uZW5zIHN5c3NlbHPDpHR0bmluZyBzb20ga2FuIHZhcmEgbnV2YXJhbmRlIGFyYmV0ZSBlbGxlciBmw7Zyw6RsZHJhbGVkaWdoZXQgZsO2ciB2w6VyZCBhdiBiYXJuLiBGw7ZyIHBlcnNvbmVyIHNvbSDDpHIgYXJiZXRzbMO2c2EgYmVkw7ZtcyBhcmJldHNmw7ZybcOlZ2FuIGkgZsO2cmjDpWxsYW5kZXQgdGlsbCBhdHQgdXRmw7ZyYSBzw6VkYW50IGFyYmV0ZSBzb20gw6RyIG5vcm1hbHQgZsO2cmVrb21tYW5kZSBww6UgYXJiZXRzbWFya25hZGVuLjwvcD48cD5Gw7ZyIGF0dCBmw6Ugc2p1a3Blbm5pbmcgc2thIG1hbiwgZsO2cnV0b20gYXR0IGhhIG5lZHNhdHQgYXJiZXRzZsO2cm3DpWdhLCB0aWxsaMO2cmEgc3ZlbnNrIHNvY2lhbGbDtnJzw6RrcmluZyBvY2ggaGEgaW5rb21zdCBmcsOlbiBhcmJldGUuIEbDtnJzw6RrcmluZ3NrYXNzYW4gYmVzbHV0YXIgb20gb2NoIGh1ciBteWNrZXQgc2p1a3Blbm5pbmcgcGVyc29uZW4ga2FuIGbDpS48L3A+PHA+RnLDpW4gZGVuIMOldHRvbmRlIGRhZ2VuIGkgZW4gc2p1a3BlcmlvZCBtw6VzdGUgZGV0IGZpbm5hcyBldHQgbMOka2FyaW50eWcuIEzDpGthcmludHlnZXQgc2thIHR5ZGxpZ3QgYmVza3JpdmEgaHVyIHBhdGllbnRlbnMgc2p1a2RvbSBww6V2ZXJrYXIgcGF0aWVudGVucyBmw7ZybcOlZ2EgYXR0IHV0ZsO2cmEgc2luIHN5c3NlbHPDpHR0bmluZy48L3A+PHA+PGI+U3R1ZGVyYW5kZTwvYj48YnIvPkVuIHBlcnNvbiBrYW4gZsOlIGJlaMOlbGxhIHNpdHQgc3R1ZGllbWVkZWwgb20gZsO2cm3DpWdhbiBhdHQgc3R1ZGVyYSDDpHIgaGVsdCBlbGxlciBoYWx2dCBuZWRzYXR0IHDDpSBncnVuZCBhdiBzanVrZG9tLiBGw7Zyc8Oka3Jpbmdza2Fzc2FuIGJlZMO2bWVyIG9tIGbDtnJtw6VnYW4gw6RyIG5lZHNhdHQgb2NoIG9tIHN0dWRpZXBlcmlvZGVuIHNrYSBnb2Rrw6RubmFzIHRpbGwgQ1NOLjwvcD48cD5EZW4gc29tIGFuc8O2a2VyIG9tIGF0dCBmw6UgYmVow6VsbGEgc2l0dCBzdHVkaWVtZWRlbCBza2EgZnLDpW4gb2NoIG1lZCBkZW4gZmVtdG9uZGUgZGFnZW4gaSBzanVrcGVyaW9kZW4gc3R5cmthIHNpbiBuZWRzYXR0YSBzdHVkaWVmw7ZybcOlZ2EgbWVkIGV0dCBsw6RrYXJpbnR5Zy48L3A+PHA+PGI+U21pdHRiw6RyYXJwZW5uaW5nPC9iPjxici8+RW4gcGVyc29uIGthbiBmw6UgZXJzw6R0dG5pbmcgb20gaGVuIG3DpXN0ZSBhdnN0w6UgZnLDpW4gc2luIHN5c3NlbHPDpHR0bmluZyBww6UgZ3J1bmQgYXYgbMOka2FyZW5zIGJlc2x1dCBvbSBhdnN0w6RuZ25pbmcgZW5saWd0IHNtaXR0c2t5ZGRzbGFnZW4gZWxsZXIgbMOka2FydW5kZXJzw7ZrbmluZyBhbHRlcm5hdGl2dCBow6Rsc29rb250cm9sbCBzb20gc3lmdGFyIHRpbGwgYXR0IGtsYXJsw6RnZ2Egc2p1a2RvbSwgc21pdHRhLCBzw6VyIGVsbGVyIGFubmFuIHNrYWRhIHNvbSBnw7ZyIGF0dCBoZW4gaW50ZSBmw6VyIGhhbnRlcmEgbGl2c21lZGVsLjwvcD48cD5EZW4gc29tIGFuc8O2a2VyIG9tIHNtaXR0YsOkcmFycGVubmluZyBza2Egc2tpY2thIG1lZCBldHQgbMOka2FyaW50eWcuPC9wPjxwPjxiPk1lciBvbSBodXIgRsO2cnPDpGtyaW5nc2thc3NhbiBiZWTDtm1lciBhcmJldHNmw7ZybcOlZ2FuPC9iPjxici8+RsO2cnPDpGtyaW5nc2thc3NhbiBiZWTDtm1lciBhcmJldHNmw7ZybcOlZ2FuIGVubGlndCByZWhhYmlsaXRlcmluZ3NrZWRqYW4sIHNvbSBpbm5lYsOkciBmw7ZsamFuZGU6PC9wPjx1bD4gIDxsaT5VbmRlciBkZSBmw7Zyc3RhIDkwIGRhZ2FybmEgc29tIHBlcnNvbmVuIMOkciBzanVrc2tyaXZlbiBrYW4gRsO2cnPDpGtyaW5nc2thc3NhbiBiZXRhbGEgc2p1a3Blbm5pbmcgb20gcGVyc29uZW4gaW50ZSBrYW4gdXRmw7ZyYSBzaXR0IHZhbmxpZ2EgYXJiZXRlIGVsbGVyIGV0dCBhbm5hdCB0aWxsZsOkbGxpZ3QgYXJiZXRlIGhvcyBzaW4gYXJiZXRzZ2l2YXJlLjwvbGk+ICA8bGk+RWZ0ZXIgOTAgZGFnYXIga2FuIEbDtnJzw6RrcmluZ3NrYXNzYW4gYmV0YWxhIHNqdWtwZW5uaW5nIG9tIHBlcnNvbmVuIGludGUga2FuIHV0ZsO2cmEgbsOlZ290IGFyYmV0ZSBhbGxzIGhvcyBzaW4gYXJiZXRzZ2l2YXJlLjwvbGk+ICA8bGk+RWZ0ZXIgMTgwIGRhZ2FyIGthbiBGw7Zyc8Oka3Jpbmdza2Fzc2FuIGJldGFsYSB1dCBzanVrcGVubmluZyBvbSBwZXJzb25lbiBpbnRlIGthbiB1dGbDtnJhIHPDpWRhbnQgYXJiZXRlIHNvbSDDpHIgbm9ybWFsdCBmw7ZyZWtvbW1hbmRlIHDDpSBhcmJldHNtYXJrbmFkZW4uIE1lbiBkZXR0YSBnw6RsbGVyIGludGUgb20gRsO2cnPDpGtyaW5nc2thc3NhbiBiZWTDtm1lciBhdHQgcGVyc29uZW4gbWVkIHN0b3Igc2Fubm9saWtoZXQga29tbWVyIGF0dCBrdW5uYSBnw6UgdGlsbGJha2EgdGlsbCBldHQgYXJiZXRlIGhvcyBzaW4gYXJiZXRzZ2l2YXJlIGlubmFuIGRhZyAzNjYuIEkgZGVzc2EgZmFsbCBiZWTDtm1zIGFyYmV0c2bDtnJtw6VnYW4gaSBmw7ZyaMOlbGxhbmRlIHRpbGwgZXR0IGFyYmV0ZSBob3MgYXJiZXRzZ2l2YXJlbiDDpHZlbiBlZnRlciBkYWcgMTgwLiBSZWdlbG4gZ8OkbGxlciBpbnRlIGhlbGxlciBvbSBkZXQga2FuIGFuc2VzIG9za8OkbGlndCBhdHQgYmVkw7ZtYSBwZXJzb25lbnMgYXJiZXRzZsO2cm3DpWdhIGkgZsO2cmjDpWxsYW5kZSB0aWxsIGFyYmV0ZSBzb20gw6RyIG5vcm1hbHQgZsO2cmVrb21tYW5kZSBww6UgYXJiZXRzbWFya25hZGVuLjwvbGk+ICA8bGk+RWZ0ZXIgMzY1IGRhZ2FyIGthbiBGw7Zyc8Oka3Jpbmdza2Fzc2FuIGJldGFsYSB1dCBzanVrcGVubmluZyBvbSBwZXJzb25lbiBpbnRlIGthbiB1dGbDtnJhIHPDpWRhbnQgYXJiZXRlIHNvbSDDpHIgbm9ybWFsdCBmw7ZyZWtvbW1hbmRlIHDDpSBhcmJldHNtYXJrbmFkZW4uIFVuZGFudGFnIGZyw6VuIGRldHRhIGthbiBnw7ZyYXMgb20gZGV0IGthbiBhbnNlcyBvc2vDpGxpZ3QgYXR0IGJlZMO2bWEgcGVyc29uZW5zIGFyYmV0c2bDtnJtw6VnYSBpIGbDtnJow6VsbGFuZGUgdGlsbCBzw6VkYW50IGFyYmV0ZSBzb20gbm9ybWFsdCBmw7ZyZWtvbW1lciBww6UgYXJiZXRzbWFya25hZGVuLjwvbGk+PC91bD48cD5SZWhhYmlsaXRlcmluZ3NrZWRqYW4gZ8OkbGxlciBmdWxsdCB1dCBiYXJhIGbDtnIgZGVuIHNvbSBoYXIgZW4gYW5zdMOkbGxuaW5nLjwvcD48cD5FZ25hIGbDtnJldGFnYXJlcyBhcmJldHNmw7ZybcOlZ2EgYmVkw7ZtcyBpIGbDtnJow6VsbGFuZGUgdGlsbCBkZSB2YW5saWdhIGFyYmV0c3VwcGdpZnRlcm5hIGZyYW0gdGlsbCBvY2ggbWVkIGRhZyAxODAuIFNlZGFuIGJlZMO2bXMgYXJiZXRzZsO2cm3DpWdhbiBpIGbDtnJow6VsbGFuZGUgdGlsbCBzw6VkYW50IGFyYmV0ZSBzb20gbm9ybWFsdCBmw7ZyZWtvbW1lciBww6UgYXJiZXRzbWFya25hZGVuLjwvcD48cD5Gw7ZyIGFyYmV0c2zDtnNhIGJlZMO2bXMgYXJiZXRzZsO2cm3DpWdhbiBpIGbDtnJow6VsbGFuZGUgdGlsbCBhcmJldGVuIHNvbSBub3JtYWx0IGbDtnJla29tbWVyIHDDpSBhcmJldHNtYXJrbmFkZW4gcmVkYW4gZnLDpW4gZsO2cnN0YSBkYWdlbiBpIHNqdWtwZXJpb2Rlbi48L3A+IiwiZXh0ZXJuYWxSZWZlcmVuY2UiOm51bGwsImZvcndhcmRlZCI6ZmFsc2UsImlkIjoiMjE2ZWYyZGEtOTZkMy00ZGY5LTkwOTctZGU1OGVkMDEwYjBiIiwiaW5hY3RpdmVDZXJ0aWZpY2F0ZVR5cGUiOmZhbHNlLCJpc3N1ZWRCeSI6eyJmaXJzdE5hbWUiOiJBamxhIiwiZnVsbE5hbWUiOiJBamxhIERva3RvciIsImxhc3ROYW1lIjoiRG9rdG9yIiwibWlkZGxlTmFtZSI6bnVsbCwicGVyc29uSWQiOiJUU1ROTVQyMzIxMDAwMTU2LURSQUEiLCJwcmVzY3JpcHRpb25Db2RlIjpudWxsfSwibGF0ZXN0TWFqb3JWZXJzaW9uIjp0cnVlLCJtZXNzYWdlVHlwZXMiOlt7InN1YmplY3QiOiJWw6RsaiB0eXAgYXYgZnLDpWdhIiwidHlwZSI6Ik1JU1NJTkcifSx7InN1YmplY3QiOiJBdnN0w6RtbmluZ3Ntw7Z0ZSIsInR5cGUiOiJDT09SRElOQVRJT04ifSx7InN1YmplY3QiOiJLb250YWt0IiwidHlwZSI6IkNPTlRBQ1QifSx7InN1YmplY3QiOiLDlnZyaWd0IiwidHlwZSI6Ik9USEVSIn1dLCJtb2RpZmllZCI6IjIwMjYtMTAtMjNUMTA6NDg6MjgiLCJuYW1lIjoiTMOka2FyaW50eWcgZsO2ciBzanVrcGVubmluZyIsInBhdGllbnQiOnsiYWRkcmVzc0Zyb21QVSI6bnVsbCwiY2l0eSI6IlNtw6Vtw6VsYSIsImNvb3JkaW5hdGlvbk51bWJlciI6bnVsbCwiZGVjZWFzZWQiOmZhbHNlLCJkaWZmZXJlbnROYW1lRnJvbUVIUiI6bnVsbCwiZmlyc3ROYW1lIjoiVG9sdmFuIiwiZnVsbE5hbWUiOiJUb2x2YW4gVFBVIFRvbHZhbnNzb24iLCJsYXN0TmFtZSI6IlRvbHZhbnNzb24iLCJtaWRkbGVOYW1lIjoiVFBVIiwicGVyc29uSWQiOnsiaWQiOiIxOTEyMTIxMi0xMjEyIiwidHlwZSI6IlBFUlNPTkFMX0lERU5USVRZX05VTUJFUiJ9LCJwZXJzb25JZENoYW5nZWQiOm51bGwsInByZXZpb3VzUGVyc29uSWQiOm51bGwsInByb3RlY3RlZFBlcnNvbiI6ZmFsc2UsInJlc2VydmVJZCI6bnVsbCwic3RyZWV0IjoiU3ZlbnNzb24sIFN0b3JnYXRhbiAxLCBQTCAxMjM0IiwidGVzdEluZGljYXRlZCI6ZmFsc2UsInppcENvZGUiOiIxMjM0NSJ9LCJyZWFkeUZvclNpZ24iOm51bGwsInJlY2lwaWVudCI6eyJpZCI6IkZLQVNTQSIsIm5hbWUiOiJGw7Zyc8Oka3Jpbmdza2Fzc2FuIiwic2VudCI6IjIwMjYtMTAtMjNUMTA6NDg6MjYifSwicmVsYXRpb25zIjp7ImNoaWxkcmVuIjpbXSwicGFyZW50IjpudWxsfSwicmVzcG9uc2libGVIb3NwTmFtZSI6bnVsbCwicmV2b2tlZEF0IjpudWxsLCJyZXZva2VkQnkiOm51bGwsInNlbnQiOnRydWUsInNlbnRUbyI6IkbDtnJzw6RrcmluZ3NrYXNzYW4iLCJzaWduZWQiOiIyMDI2LTEwLTIzVDEwOjQ3OjUyIiwic3RhdHVzIjoiU0lHTkVEIiwic3VtbWFyeSI6eyJsYWJlbCI6IkfDpGxsZXIgcGVyaW9kIiwidmFsdWUiOiIyMDI2LTEwLTE2IC0gMjAyNi0xMS0yMiJ9LCJ0ZXN0Q2VydGlmaWNhdGUiOmZhbHNlLCJ0eXBlIjoiZms3ODA0IiwidHlwZU5hbWUiOiJGSzc4MDQiLCJ0eXBlVmVyc2lvbiI6IjIuMCIsInVuaXQiOnsiYWRkcmVzcyI6IlN0b3JnYXRhbiAxIiwiY2l0eSI6IlNtw6Vtw6VsYSIsImVtYWlsIjoiQWxmYVBDQHdlYmNlcnQuaW52YWxpZC5zZSIsImlzSW5hY3RpdmUiOmZhbHNlLCJwaG9uZU51bWJlciI6IjAxMDEyMzQ1Njc4OTAiLCJ1bml0SWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMUEMiLCJ1bml0TmFtZSI6IkFsZmEgUHN5a2lhdHJpY2VudHJ1bSIsInppcENvZGUiOiIxMjM0NSJ9LCJ2YWxpZEZvclNpZ24iOmZhbHNlLCJ2ZXJzaW9uIjoyfX19"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/certificate/216ef2da-96d3-4df9-9097-de58ed010b0b/events",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "careProvider": {
+            "id": "TSTNMT2321000156-ALFA",
+            "name": "Alfa Regionen"
+          },
+          "careUnit": {
+            "address": "Storgatan 1",
+            "city": "Småmåla",
+            "email": "AlfaPC@webcert.invalid.se",
+            "id": "TSTNMT2321000156-ALPC",
+            "inactive": false,
+            "name": "Alfa Psykiatricentrum",
+            "phoneNumber": "0101234567890",
+            "workplaceCode": "1234567890",
+            "zipCode": "12345"
+          },
+          "unit": {
+            "address": "Storgatan 1",
+            "city": "Småmåla",
+            "email": "AlfaPC@webcert.invalid.se",
+            "id": "TSTNMT2321000156-ALPC",
+            "inactive": false,
+            "name": "Alfa Psykiatricentrum",
+            "phoneNumber": "0101234567890",
+            "workplaceCode": "1234567890",
+            "zipCode": "12345"
+          },
+          "user": {
+            "accessScope": "WITHIN_CARE_PROVIDER",
+            "agreement": true,
+            "allowCopy": true,
+            "blocked": false,
+            "firstName": "Ajla",
+            "fullName": "Ajla Doktor",
+            "healthCareProfessionalLicence": [],
+            "id": "TSTNMT2321000156-DRAA",
+            "lastName": "Doktor",
+            "paTitles": [
+              {
+                "code": "204010",
+                "description": "Läkare ej legitimerad, allmäntjänstgöring"
+              }
+            ],
+            "responsibleHospName": "",
+            "role": "DOCTOR",
+            "specialities": [],
+            "srsActive": false
+          }
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "events": [
+            {
+              "certificateId": "216ef2da-96d3-4df9-9097-de58ed010b0b",
+              "relatedCertificateId": null,
+              "relatedCertificateStatus": null,
+              "timestamp": "2026-10-23T10:47:49",
+              "type": "CREATED"
+            },
+            {
+              "certificateId": "216ef2da-96d3-4df9-9097-de58ed010b0b",
+              "relatedCertificateId": null,
+              "relatedCertificateStatus": null,
+              "timestamp": "2026-10-23T10:47:52",
+              "type": "SIGNED"
+            },
+            {
+              "certificateId": "216ef2da-96d3-4df9-9097-de58ed010b0b",
+              "relatedCertificateId": null,
+              "relatedCertificateStatus": null,
+              "timestamp": "2026-10-23T10:47:52",
+              "type": "AVAILABLE_FOR_PATIENT"
+            },
+            {
+              "certificateId": "216ef2da-96d3-4df9-9097-de58ed010b0b",
+              "relatedCertificateId": null,
+              "relatedCertificateStatus": null,
+              "timestamp": "2026-10-23T10:48:26",
+              "type": "SENT"
+            },
+            {
+              "certificateId": "216ef2da-96d3-4df9-9097-de58ed010b0b",
+              "relatedCertificateId": null,
+              "relatedCertificateStatus": null,
+              "timestamp": "2026-10-23T10:48:30",
+              "type": "INCOMING_MESSAGE"
+            }
+          ]
+        },
+        "rawBytes": "eyJldmVudHMiOlt7ImNlcnRpZmljYXRlSWQiOiIyMTZlZjJkYS05NmQzLTRkZjktOTA5Ny1kZTU4ZWQwMTBiMGIiLCJyZWxhdGVkQ2VydGlmaWNhdGVJZCI6bnVsbCwicmVsYXRlZENlcnRpZmljYXRlU3RhdHVzIjpudWxsLCJ0aW1lc3RhbXAiOiIyMDI2LTEwLTIzVDEwOjQ3OjQ5IiwidHlwZSI6IkNSRUFURUQifSx7ImNlcnRpZmljYXRlSWQiOiIyMTZlZjJkYS05NmQzLTRkZjktOTA5Ny1kZTU4ZWQwMTBiMGIiLCJyZWxhdGVkQ2VydGlmaWNhdGVJZCI6bnVsbCwicmVsYXRlZENlcnRpZmljYXRlU3RhdHVzIjpudWxsLCJ0aW1lc3RhbXAiOiIyMDI2LTEwLTIzVDEwOjQ3OjUyIiwidHlwZSI6IlNJR05FRCJ9LHsiY2VydGlmaWNhdGVJZCI6IjIxNmVmMmRhLTk2ZDMtNGRmOS05MDk3LWRlNThlZDAxMGIwYiIsInJlbGF0ZWRDZXJ0aWZpY2F0ZUlkIjpudWxsLCJyZWxhdGVkQ2VydGlmaWNhdGVTdGF0dXMiOm51bGwsInRpbWVzdGFtcCI6IjIwMjYtMTAtMjNUMTA6NDc6NTIiLCJ0eXBlIjoiQVZBSUxBQkxFX0ZPUl9QQVRJRU5UIn0seyJjZXJ0aWZpY2F0ZUlkIjoiMjE2ZWYyZGEtOTZkMy00ZGY5LTkwOTctZGU1OGVkMDEwYjBiIiwicmVsYXRlZENlcnRpZmljYXRlSWQiOm51bGwsInJlbGF0ZWRDZXJ0aWZpY2F0ZVN0YXR1cyI6bnVsbCwidGltZXN0YW1wIjoiMjAyNi0xMC0yM1QxMDo0ODoyNiIsInR5cGUiOiJTRU5UIn0seyJjZXJ0aWZpY2F0ZUlkIjoiMjE2ZWYyZGEtOTZkMy00ZGY5LTkwOTctZGU1OGVkMDEwYjBiIiwicmVsYXRlZENlcnRpZmljYXRlSWQiOm51bGwsInJlbGF0ZWRDZXJ0aWZpY2F0ZVN0YXR1cyI6bnVsbCwidGltZXN0YW1wIjoiMjAyNi0xMC0yM1QxMDo0ODozMCIsInR5cGUiOiJJTkNPTUlOR19NRVNTQUdFIn1dfQ=="
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/certificate/216ef2da-96d3-4df9-9097-de58ed010b0b/exists"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "exists": true
+        },
+        "rawBytes": "eyJleGlzdHMiOnRydWV9"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

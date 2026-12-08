@@ -1,0 +1,20 @@
+dependencies {
+    compileOnly project(':app')
+
+    implementation "ch.qos.logback:logback-classic"
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "jakarta.ws.rs:jakarta.ws.rs-api"
+    implementation "org.apache.cxf:cxf-rt-frontend-jaxrs"
+    implementation "org.apache.httpcomponents.client5:httpclient5"
+    implementation "org.springframework.boot:spring-boot-starter-restclient"
+    implementation "org.springframework:spring-context-support"
+    implementation "tools.jackson.jakarta.rs:jackson-jakarta-rs-json-provider"
+
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testImplementation(project(':app')) { exclude module: 'integration-servicenow' }
+    testImplementation(testFixtures(project(':app'))) { exclude module: 'integration-servicenow' }
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "org.springframework:spring-test"
+    testImplementation "com.tngtech.archunit:archunit-junit5:${archunitVersion}"
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/inera-certificate/internalapi/intygInfo/${certificateId}"
+    },
+    "httpResponse": {
+      "statusCode": 404
+    },
+    "times": {
+      "remainingTimes": 1
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/inera-certificate/internalapi/intygInfo/${certificateId}"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "careGiverHsaId": "TSTNMT2321000156-ALFA",
+          "careGiverName": "Alfa Regionen",
+          "careUnitHsaId": "TSTNMT2321000156-ALMC",
+          "careUnitName": "Alfa Medicincentrum",
+          "events": [
+            {
+              "data": {
+                "name": "Ajla Doktor",
+                "hsaId": "TSTNMT2321000156-DRAA"
+              },
+              "date": "2026-10-15T21:00:07.000",
+              "source": "INTYGSTJANSTEN",
+              "type": "IS004"
+            },
+            {
+              "date": "2026-10-15T21:00:08.000",
+              "source": "INTYGSTJANSTEN",
+              "type": "IS005"
+            }
+          ],
+          "intygId": "${certificateId}",
+          "intygType": "ts-diabetes",
+          "intygVersion": "4.2",
+          "numberOfRecipients": 1,
+          "receivedDate": "2026-10-15T21:00:08.000",
+          "signedByHsaId": "TSTNMT2321000156-DRAA",
+          "signedByName": "Ajla Doktor",
+          "signedDate": "2026-10-15T21:00:07.000",
+          "testCertificate": false
+        }
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/inera-certificate/list-approved-receivers/v1.0"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "text/xml;charset=UTF-8"
+        ]
+      },
+      "body": {
+        "type": "XML",
+        "xml": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><ns4:ListApprovedReceiversResponse xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:dsf=\"http://www.w3.org/2002/06/xmldsig-filter2\" xmlns:ns3=\"urn:riv:clinicalprocess:healthcond:certificate:types:3\" xmlns:ns4=\"urn:riv:clinicalprocess:healthcond:certificate:ListApprovedReceivers:1\" xmlns:ns5=\"urn:riv:clinicalprocess:healthcond:certificate:receiver:types:1\" xmlns:ns6=\"urn:riv:itintegration:registry:1\"/></soap:Body></soap:Envelope>",
+        "rawBytes": "PHNvYXA6RW52ZWxvcGUgeG1sbnM6c29hcD0iaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvc29hcC9lbnZlbG9wZS8iPjxzb2FwOkJvZHk+PG5zNDpMaXN0QXBwcm92ZWRSZWNlaXZlcnNSZXNwb25zZSB4bWxuczpkcz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC8wOS94bWxkc2lnIyIgeG1sbnM6ZHNmPSJodHRwOi8vd3d3LnczLm9yZy8yMDAyLzA2L3htbGRzaWctZmlsdGVyMiIgeG1sbnM6bnMzPSJ1cm46cml2OmNsaW5pY2FscHJvY2VzczpoZWFsdGhjb25kOmNlcnRpZmljYXRlOnR5cGVzOjMiIHhtbG5zOm5zND0idXJuOnJpdjpjbGluaWNhbHByb2Nlc3M6aGVhbHRoY29uZDpjZXJ0aWZpY2F0ZTpMaXN0QXBwcm92ZWRSZWNlaXZlcnM6MSIgeG1sbnM6bnM1PSJ1cm46cml2OmNsaW5pY2FscHJvY2VzczpoZWFsdGhjb25kOmNlcnRpZmljYXRlOnJlY2VpdmVyOnR5cGVzOjEiIHhtbG5zOm5zNj0idXJuOnJpdjppdGludGVncmF0aW9uOnJlZ2lzdHJ5OjEiLz48L3NvYXA6Qm9keT48L3NvYXA6RW52ZWxvcGU+",
+        "contentType": "text/xml; charset=utf-8"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/inera-certificate/list-possible-receivers/v1.0"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "text/xml;charset=UTF-8"
+        ]
+      },
+      "body": {
+        "type": "XML",
+        "xml": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><ns4:ListPossibleReceiversResponse xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\" xmlns:dsf=\"http://www.w3.org/2002/06/xmldsig-filter2\" xmlns:ns3=\"urn:riv:clinicalprocess:healthcond:certificate:types:3\" xmlns:ns4=\"urn:riv:clinicalprocess:healthcond:certificate:ListPossibleReceivers:1\" xmlns:ns5=\"urn:riv:clinicalprocess:healthcond:certificate:receiver:types:1\" xmlns:ns6=\"urn:riv:itintegration:registry:1\"><ns4:receiverList><ns5:receiverId>TRANSP</ns5:receiverId><ns5:receiverName>Transportstyrelsen</ns5:receiverName><ns5:receiverType>HUVUDMOTTAGARE</ns5:receiverType><ns5:trusted>true</ns5:trusted></ns4:receiverList></ns4:ListPossibleReceiversResponse></soap:Body></soap:Envelope>",
+        "rawBytes": "PHNvYXA6RW52ZWxvcGUgeG1sbnM6c29hcD0iaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvc29hcC9lbnZlbG9wZS8iPjxzb2FwOkJvZHk+PG5zNDpMaXN0UG9zc2libGVSZWNlaXZlcnNSZXNwb25zZSB4bWxuczpkcz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC8wOS94bWxkc2lnIyIgeG1sbnM6ZHNmPSJodHRwOi8vd3d3LnczLm9yZy8yMDAyLzA2L3htbGRzaWctZmlsdGVyMiIgeG1sbnM6bnMzPSJ1cm46cml2OmNsaW5pY2FscHJvY2VzczpoZWFsdGhjb25kOmNlcnRpZmljYXRlOnR5cGVzOjMiIHhtbG5zOm5zND0idXJuOnJpdjpjbGluaWNhbHByb2Nlc3M6aGVhbHRoY29uZDpjZXJ0aWZpY2F0ZTpMaXN0UG9zc2libGVSZWNlaXZlcnM6MSIgeG1sbnM6bnM1PSJ1cm46cml2OmNsaW5pY2FscHJvY2VzczpoZWFsdGhjb25kOmNlcnRpZmljYXRlOnJlY2VpdmVyOnR5cGVzOjEiIHhtbG5zOm5zNj0idXJuOnJpdjppdGludGVncmF0aW9uOnJlZ2lzdHJ5OjEiPjxuczQ6cmVjZWl2ZXJMaXN0PjxuczU6cmVjZWl2ZXJJZD5UUkFOU1A8L25zNTpyZWNlaXZlcklkPjxuczU6cmVjZWl2ZXJOYW1lPlRyYW5zcG9ydHN0eXJlbHNlbjwvbnM1OnJlY2VpdmVyTmFtZT48bnM1OnJlY2VpdmVyVHlwZT5IVVZVRE1PVFRBR0FSRTwvbnM1OnJlY2VpdmVyVHlwZT48bnM1OnRydXN0ZWQ+dHJ1ZTwvbnM1OnRydXN0ZWQ+PC9uczQ6cmVjZWl2ZXJMaXN0PjwvbnM0Okxpc3RQb3NzaWJsZVJlY2VpdmVyc1Jlc3BvbnNlPjwvc29hcDpCb2R5Pjwvc29hcDpFbnZlbG9wZT4=",
+        "contentType": "text/xml; charset=utf-8"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/inera-certificate/register-certificate-se/v3.0"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "text/xml;charset=UTF-8"
+        ]
+      },
+      "body": {
+        "type": "XML",
+        "xml": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><ns4:RegisterCertificateResponse xmlns:ns8=\"urn:riv:itintegration:registry:1\" xmlns:ns7=\"urn:riv:clinicalprocess:healthcond:certificate:3.4\" xmlns:ns6=\"urn:riv:clinicalprocess:healthcond:certificate:3.2\" xmlns:ns5=\"urn:riv:clinicalprocess:healthcond:certificate:types:3\" xmlns:ns4=\"urn:riv:clinicalprocess:healthcond:certificate:RegisterCertificateResponder:3\" xmlns:ns3=\"urn:riv:clinicalprocess:healthcond:certificate:3\" xmlns:dsf=\"http://www.w3.org/2002/06/xmldsig-filter2\" xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\"><ns4:result><ns3:resultCode>OK</ns3:resultCode></ns4:result></ns4:RegisterCertificateResponse></soap:Body></soap:Envelope>",
+        "rawBytes": "PHNvYXA6RW52ZWxvcGUgeG1sbnM6c29hcD0iaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvc29hcC9lbnZlbG9wZS8iPjxzb2FwOkJvZHk+PG5zNDpSZWdpc3RlckNlcnRpZmljYXRlUmVzcG9uc2UgeG1sbnM6bnM4PSJ1cm46cml2Oml0aW50ZWdyYXRpb246cmVnaXN0cnk6MSIgeG1sbnM6bnM3PSJ1cm46cml2OmNsaW5pY2FscHJvY2VzczpoZWFsdGhjb25kOmNlcnRpZmljYXRlOjMuNCIgeG1sbnM6bnM2PSJ1cm46cml2OmNsaW5pY2FscHJvY2VzczpoZWFsdGhjb25kOmNlcnRpZmljYXRlOjMuMiIgeG1sbnM6bnM1PSJ1cm46cml2OmNsaW5pY2FscHJvY2VzczpoZWFsdGhjb25kOmNlcnRpZmljYXRlOnR5cGVzOjMiIHhtbG5zOm5zND0idXJuOnJpdjpjbGluaWNhbHByb2Nlc3M6aGVhbHRoY29uZDpjZXJ0aWZpY2F0ZTpSZWdpc3RlckNlcnRpZmljYXRlUmVzcG9uZGVyOjMiIHhtbG5zOm5zMz0idXJuOnJpdjpjbGluaWNhbHByb2Nlc3M6aGVhbHRoY29uZDpjZXJ0aWZpY2F0ZTozIiB4bWxuczpkc2Y9Imh0dHA6Ly93d3cudzMub3JnLzIwMDIvMDYveG1sZHNpZy1maWx0ZXIyIiB4bWxuczpkcz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC8wOS94bWxkc2lnIyI+PG5zNDpyZXN1bHQ+PG5zMzpyZXN1bHRDb2RlPk9LPC9uczM6cmVzdWx0Q29kZT48L25zNDpyZXN1bHQ+PC9uczQ6UmVnaXN0ZXJDZXJ0aWZpY2F0ZVJlc3BvbnNlPjwvc29hcDpCb2R5Pjwvc29hcDpFbnZlbG9wZT4=",
+        "contentType": "text/xml; charset=utf-8"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

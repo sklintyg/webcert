@@ -34,9 +34,7 @@
 
   <logger name="org.apache.xbean" level="warn"/>
 
-  <logger name="se.inera.intyg.webcert.notification_sender.notifications" level="debug"/>
-
-  <logger name="se.inera.intyg.webcert.notification_sender.notifications.resend" level="error"/>
+  <logger name="se.inera.intyg.webcert.application.notification.sender" level="debug"/>
 
   <root>
     <level value="debug"/>

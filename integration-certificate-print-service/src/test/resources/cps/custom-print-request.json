@@ -1,0 +1,42 @@
+{
+  "template": "fk7802",
+  "metadata": {
+    "customTexts": [
+      {
+        "value": "Utskriven",
+        "x": 10.5,
+        "y": 20.0,
+        "appearance": {
+          "fontSize": 8.0,
+          "style": "BOLD"
+        },
+        "pageIndex": 0,
+        "tagIndex": 1
+      }
+    ],
+    "accessibilityMetadata": {
+      "title": "Läkarintyg"
+    },
+    "rightMarginText": "Intyget är utskrivet från Webcert",
+    "watermark": {
+      "text": "UTKAST"
+    },
+    "overflowPageIndex": 2,
+    "personId": {
+      "fieldId": "personnummer",
+      "value": "19121212-1212"
+    }
+  },
+  "fields": {
+    "diagnos": {
+      "value": "J20",
+      "offset": 3,
+      "appearance": "/Helv 9 Tf 0 g",
+      "overflow": {
+        "overflowFieldId": "overflow",
+        "overflowLabel": "Diagnos"
+      },
+      "skipTextFitting": false
+    }
+  }
+}

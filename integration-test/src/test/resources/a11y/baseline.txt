@@ -1,0 +1,33 @@
+# axe-core 4.11.0 — the violations AxeScanIT accepts, one fingerprint a line: page | rule id | anchor.
+# The plan's Rule 7 (docs/browser-tests/plan-browser-tests.md, phase 5): a line is removed by the
+# change that fixes it, and added only by a reviewed change, with its reason, in the commit that
+# makes the violation. Sorted: AxeScanIT fails on a line out of order or repeated. The anchor is
+# the node's data-testid, name, aria-label or fixed id, else its tag and text (digit runs as #, 40
+# characters), else its tag and src scheme. A fingerprint that n nodes give, n above 1, ends | x<n>.
+# Each group is accepted because it was in the build on the scan's first day, as intyg-test-axe
+# finds in the deployed one; its comment names the frontend fix that removes it, each an a11y
+# backlog item of the plan's Open items. The IDS rework removed the rest of the first day's lines:
+# the start page's, the side panel's tab list, the external-link icon, the signature box and the
+# lists' captions.
+#
+# The FK7804 draft, the empty one: the form's text areas and working-hours input with no label (the
+# FK7804 fields of intyg-test-axe's "Utkast" row, evidence.md § 7.1). Waits for: a label tied to
+# each field.
+/certificate/{fk7804 draft} | label | [data-testid=textarea-19]
+/certificate/{fk7804 draft} | label | [data-testid=textarea-25]
+/certificate/{fk7804 draft} | label | [data-testid=textarea-37]
+/certificate/{fk7804 draft} | label | [data-testid=textarea-44]
+/certificate/{fk7804 draft} | label | [data-testid=workingHours]
+/certificate/{fk7804 draft} | label | [name=17.1]
+/certificate/{fk7804 draft} | label | [name=35.1]
+# The signed ts-diabetes: the questions panel that scrolls and takes no focus. Waits for: a
+# focusable questions panel.
+/certificate/{signed ts-diabetes} | scrollable-region-focusable | [id=questions-container]
+# The ts-diabetes draft: the filled form's free-text fields with no label (the spike's six label
+# nodes, evidence.md § 7.2). Waits for: a label tied to each field.
+/certificate/{ts-diabetes draft} | label | [data-testid=textarea-206.2]
+/certificate/{ts-diabetes draft} | label | [data-testid=textarea-32]
+/certificate/{ts-diabetes draft} | label | [data-testid=textarea-34]
+/certificate/{ts-diabetes draft} | label | [data-testid=textfield-18.2]
+/certificate/{ts-diabetes draft} | label | [data-testid=textfield-200.2]
+/certificate/{ts-diabetes draft} | label | [data-testid=textfield-209.4]

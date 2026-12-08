@@ -13,7 +13,7 @@ tasks.register('camelTest', Test) {
 camelTest.mustRunAfter test
 
 tasks.register('copyResources', Copy) {
-    from "${projectDir}/../web/src/main/resources/security"
+    from "${projectDir}/../app/src/main/resources/security"
     include "*.yaml"
     into "${project.layout.buildDirectory.get().asFile}/resources/test/security"
 }
@@ -21,10 +21,7 @@ tasks.register('copyResources', Copy) {
 compileJava.dependsOn copyResources
 
 dependencies {
-    implementation project(':infra')
-    implementation project(':webcert-common')
-    implementation project(':webcert-logging')
-    implementation project(':webcert-persistence')
+    compileOnly project(':app')
 
     implementation "tools.jackson.core:jackson-core"
     implementation "tools.jackson.core:jackson-databind"
@@ -64,7 +61,10 @@ dependencies {
     annotationProcessor 'org.projectlombok:lombok'
     compileOnly 'org.projectlombok:lombok'
 
+    testImplementation(project(':app')) { exclude module: 'notification-sender' }
+    testImplementation(testFixtures(project(':app'))) { exclude module: 'notification-sender' }
     testImplementation project(':notification-stub')
+    testImplementation "com.tngtech.archunit:archunit-junit5:${archunitVersion}"
     testImplementation "org.mockito:mockito-junit-jupiter"
     testImplementation "org.apache.activemq:activemq-spring"
     testImplementation "org.apache.camel:camel-test-spring-junit5"

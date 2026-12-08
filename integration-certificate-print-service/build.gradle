@@ -1,0 +1,20 @@
+dependencies {
+    compileOnly project(':app')
+
+    implementation "org.springframework.boot:spring-boot"
+    implementation "org.springframework:spring-context"
+    implementation "org.springframework:spring-web"
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "org.slf4j:slf4j-api"
+
+    annotationProcessor "org.projectlombok:lombok"
+
+    testImplementation(project(':app')) { exclude module: 'integration-certificate-print-service' }
+    testImplementation(testFixtures(project(':app'))) { exclude module: 'integration-certificate-print-service' }
+    testImplementation "tools.jackson.core:jackson-databind"
+    testImplementation "org.mockito:mockito-junit-jupiter"
+    testImplementation "org.springframework:spring-test"
+    testImplementation "org.hamcrest:hamcrest"
+    testImplementation "org.skyscreamer:jsonassert"
+    testImplementation "com.tngtech.archunit:archunit-junit5:${archunitVersion}"
+}

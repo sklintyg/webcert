@@ -1,0 +1,21 @@
+dependencies {
+    compileOnly project(':app')
+
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "tools.jackson.core:jackson-databind"
+    implementation "com.google.guava:guava"
+    implementation "io.vavr:vavr"
+    implementation 'jakarta.persistence:jakarta.persistence-api'
+    implementation "net.javacrumbs.shedlock:shedlock-spring"
+    implementation "org.apache.commons:commons-lang3"
+    implementation "org.springframework.data:spring-data-jpa"
+    implementation "org.springframework:spring-web"
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testImplementation(project(':app')) { exclude module: 'integration-fmb' }
+    testImplementation(testFixtures(project(':app'))) { exclude module: 'integration-fmb' }
+    testImplementation "org.mockito:mockito-junit-jupiter"
+    testImplementation "com.tngtech.archunit:archunit-junit5:${archunitVersion}"
+}

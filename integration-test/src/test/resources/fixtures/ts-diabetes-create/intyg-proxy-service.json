@@ -1,0 +1,207 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/credentialinformation",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "personHsaId": "TSTNMT2321000156-DRAA"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "credentialInformation": [
+            {
+              "commission": [
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-DRAA",
+                  "commissionName": "Ajla",
+                  "commissionPurpose": "Vård och behandling",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFA",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALVC",
+                  "healthCareUnitName": "Alfa Vårdcentral",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                },
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-DRAA",
+                  "commissionName": "Ajla",
+                  "commissionPurpose": "STATISTIK",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFA",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALVC",
+                  "healthCareUnitName": "Alfa Vårdcentral",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                },
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-DRAA",
+                  "commissionName": "Ajla",
+                  "commissionPurpose": "Vård och behandling",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFAPC",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALPC",
+                  "healthCareUnitName": "Alfa Psykiatricentrum",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                },
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-DRAA",
+                  "commissionName": "Ajla",
+                  "commissionPurpose": "Vård och behandling",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFAMC",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALMC",
+                  "healthCareUnitName": "Alfa Medicincentrum",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                },
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-DRAA",
+                  "commissionName": "Ajla",
+                  "commissionPurpose": "Vård och behandling",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFAHC",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALHC",
+                  "healthCareUnitName": "Alfa Hjärtcentrum",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                }
+              ],
+              "feignedPerson": null,
+              "givenName": null,
+              "groupPrescriptionCode": [],
+              "healthCareProfessionalLicence": [],
+              "healthCareProfessionalLicenceCode": [],
+              "healthCareProfessionalLicenceSpeciality": [],
+              "healthcareProfessionalLicenseIdentityNumber": null,
+              "hsaSystemRole": [],
+              "middleAndSurName": null,
+              "nursePrescriptionRight": [],
+              "occupationalCode": [],
+              "paTitleCode": [
+                "204010"
+              ],
+              "personHsaId": "TSTNMT2321000156-DRAA",
+              "personalIdentity": null,
+              "personalPrescriptionCode": null,
+              "protectedPerson": null
+            }
+          ]
+        },
+        "rawBytes": "eyJjcmVkZW50aWFsSW5mb3JtYXRpb24iOlt7ImNvbW1pc3Npb24iOlt7ImFyY2hpdmVkSGVhbHRoQ2FyZVByb3ZpZGVyIjpudWxsLCJhcmNoaXZlZEhlYWx0aENhcmVVbml0IjpudWxsLCJjb21taXNzaW9uSHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LURSQUEiLCJjb21taXNzaW9uTmFtZSI6IkFqbGEiLCJjb21taXNzaW9uUHVycG9zZSI6IlbDpXJkIG9jaCBiZWhhbmRsaW5nIiwiY29tbWlzc2lvblJpZ2h0IjpbXSwiZmVpZ25lZENvbW1pc3Npb24iOm51bGwsImZlaWduZWRIZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImZlaWduZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiaGVhbHRoQ2FyZVByb3ZpZGVyRW5kRGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVByb3ZpZGVySHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMRkEiLCJoZWFsdGhDYXJlUHJvdmlkZXJOYW1lIjoiQWxmYSBSZWdpb25lbiIsImhlYWx0aENhcmVQcm92aWRlck9yZ05vIjoiMi1vcmduci1BTEZBIiwiaGVhbHRoQ2FyZVByb3ZpZGVyU3RhcnREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdEVuZERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0SHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMVkMiLCJoZWFsdGhDYXJlVW5pdE5hbWUiOiJBbGZhIFbDpXJkY2VudHJhbCIsImhlYWx0aENhcmVVbml0U3RhcnREYXRlIjpudWxsLCJwaGFybWFjeUlkZW50aWZpZXIiOm51bGx9LHsiYXJjaGl2ZWRIZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImFyY2hpdmVkSGVhbHRoQ2FyZVVuaXQiOm51bGwsImNvbW1pc3Npb25Ic2FJZCI6IlRTVE5NVDIzMjEwMDAxNTYtRFJBQSIsImNvbW1pc3Npb25OYW1lIjoiQWpsYSIsImNvbW1pc3Npb25QdXJwb3NlIjoiU1RBVElTVElLIiwiY29tbWlzc2lvblJpZ2h0IjpbXSwiZmVpZ25lZENvbW1pc3Npb24iOm51bGwsImZlaWduZWRIZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImZlaWduZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiaGVhbHRoQ2FyZVByb3ZpZGVyRW5kRGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVByb3ZpZGVySHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMRkEiLCJoZWFsdGhDYXJlUHJvdmlkZXJOYW1lIjoiQWxmYSBSZWdpb25lbiIsImhlYWx0aENhcmVQcm92aWRlck9yZ05vIjoiMi1vcmduci1BTEZBIiwiaGVhbHRoQ2FyZVByb3ZpZGVyU3RhcnREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdEVuZERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0SHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMVkMiLCJoZWFsdGhDYXJlVW5pdE5hbWUiOiJBbGZhIFbDpXJkY2VudHJhbCIsImhlYWx0aENhcmVVbml0U3RhcnREYXRlIjpudWxsLCJwaGFybWFjeUlkZW50aWZpZXIiOm51bGx9LHsiYXJjaGl2ZWRIZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImFyY2hpdmVkSGVhbHRoQ2FyZVVuaXQiOm51bGwsImNvbW1pc3Npb25Ic2FJZCI6IlRTVE5NVDIzMjEwMDAxNTYtRFJBQSIsImNvbW1pc3Npb25OYW1lIjoiQWpsYSIsImNvbW1pc3Npb25QdXJwb3NlIjoiVsOlcmQgb2NoIGJlaGFuZGxpbmciLCJjb21taXNzaW9uUmlnaHQiOltdLCJmZWlnbmVkQ29tbWlzc2lvbiI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVQcm92aWRlciI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVVbml0IjpudWxsLCJoZWFsdGhDYXJlUHJvdmlkZXJFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlUHJvdmlkZXJIc2FJZCI6IlRTVE5NVDIzMjEwMDAxNTYtQUxGQSIsImhlYWx0aENhcmVQcm92aWRlck5hbWUiOiJBbGZhIFJlZ2lvbmVuIiwiaGVhbHRoQ2FyZVByb3ZpZGVyT3JnTm8iOiIyLW9yZ25yLUFMRkFQQyIsImhlYWx0aENhcmVQcm92aWRlclN0YXJ0RGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdEhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTFBDIiwiaGVhbHRoQ2FyZVVuaXROYW1lIjoiQWxmYSBQc3lraWF0cmljZW50cnVtIiwiaGVhbHRoQ2FyZVVuaXRTdGFydERhdGUiOm51bGwsInBoYXJtYWN5SWRlbnRpZmllciI6bnVsbH0seyJhcmNoaXZlZEhlYWx0aENhcmVQcm92aWRlciI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiY29tbWlzc2lvbkhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1EUkFBIiwiY29tbWlzc2lvbk5hbWUiOiJBamxhIiwiY29tbWlzc2lvblB1cnBvc2UiOiJWw6VyZCBvY2ggYmVoYW5kbGluZyIsImNvbW1pc3Npb25SaWdodCI6W10sImZlaWduZWRDb21taXNzaW9uIjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVByb3ZpZGVyIjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVVuaXQiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckVuZERhdGUiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEZBIiwiaGVhbHRoQ2FyZVByb3ZpZGVyTmFtZSI6IkFsZmEgUmVnaW9uZW4iLCJoZWFsdGhDYXJlUHJvdmlkZXJPcmdObyI6IjItb3JnbnItQUxGQU1DIiwiaGVhbHRoQ2FyZVByb3ZpZGVyU3RhcnREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdEVuZERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0SHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMTUMiLCJoZWFsdGhDYXJlVW5pdE5hbWUiOiJBbGZhIE1lZGljaW5jZW50cnVtIiwiaGVhbHRoQ2FyZVVuaXRTdGFydERhdGUiOm51bGwsInBoYXJtYWN5SWRlbnRpZmllciI6bnVsbH0seyJhcmNoaXZlZEhlYWx0aENhcmVQcm92aWRlciI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiY29tbWlzc2lvbkhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1EUkFBIiwiY29tbWlzc2lvbk5hbWUiOiJBamxhIiwiY29tbWlzc2lvblB1cnBvc2UiOiJWw6VyZCBvY2ggYmVoYW5kbGluZyIsImNvbW1pc3Npb25SaWdodCI6W10sImZlaWduZWRDb21taXNzaW9uIjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVByb3ZpZGVyIjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVVuaXQiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckVuZERhdGUiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEZBIiwiaGVhbHRoQ2FyZVByb3ZpZGVyTmFtZSI6IkFsZmEgUmVnaW9uZW4iLCJoZWFsdGhDYXJlUHJvdmlkZXJPcmdObyI6IjItb3JnbnItQUxGQUhDIiwiaGVhbHRoQ2FyZVByb3ZpZGVyU3RhcnREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdEVuZERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0SHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMSEMiLCJoZWFsdGhDYXJlVW5pdE5hbWUiOiJBbGZhIEhqw6RydGNlbnRydW0iLCJoZWFsdGhDYXJlVW5pdFN0YXJ0RGF0ZSI6bnVsbCwicGhhcm1hY3lJZGVudGlmaWVyIjpudWxsfV0sImZlaWduZWRQZXJzb24iOm51bGwsImdpdmVuTmFtZSI6bnVsbCwiZ3JvdXBQcmVzY3JpcHRpb25Db2RlIjpbXSwiaGVhbHRoQ2FyZVByb2Zlc3Npb25hbExpY2VuY2UiOltdLCJoZWFsdGhDYXJlUHJvZmVzc2lvbmFsTGljZW5jZUNvZGUiOltdLCJoZWFsdGhDYXJlUHJvZmVzc2lvbmFsTGljZW5jZVNwZWNpYWxpdHkiOltdLCJoZWFsdGhjYXJlUHJvZmVzc2lvbmFsTGljZW5zZUlkZW50aXR5TnVtYmVyIjpudWxsLCJoc2FTeXN0ZW1Sb2xlIjpbXSwibWlkZGxlQW5kU3VyTmFtZSI6bnVsbCwibnVyc2VQcmVzY3JpcHRpb25SaWdodCI6W10sIm9jY3VwYXRpb25hbENvZGUiOltdLCJwYVRpdGxlQ29kZSI6WyIyMDQwMTAiXSwicGVyc29uSHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LURSQUEiLCJwZXJzb25hbElkZW50aXR5IjpudWxsLCJwZXJzb25hbFByZXNjcmlwdGlvbkNvZGUiOm51bGwsInByb3RlY3RlZFBlcnNvbiI6bnVsbH1dfQ=="
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/person",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "personId": "191212121212",
+          "queryCache": true
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "person": {
+            "avliden": false,
+            "efternamn": "Tolvansson",
+            "fornamn": "Tolvan",
+            "mellannamn": "TPU",
+            "personnummer": "191212121212",
+            "postadress": "Svensson, Storgatan 1, PL 1234",
+            "postnummer": "12345",
+            "postort": "Småmåla",
+            "sekretessmarkering": false,
+            "testIndicator": false
+          },
+          "status": "FOUND"
+        },
+        "rawBytes": "eyJwZXJzb24iOnsiYXZsaWRlbiI6ZmFsc2UsImVmdGVybmFtbiI6IlRvbHZhbnNzb24iLCJmb3JuYW1uIjoiVG9sdmFuIiwibWVsbGFubmFtbiI6IlRQVSIsInBlcnNvbm51bW1lciI6IjE5MTIxMjEyMTIxMiIsInBvc3RhZHJlc3MiOiJTdmVuc3NvbiwgU3RvcmdhdGFuIDEsIFBMIDEyMzQiLCJwb3N0bnVtbWVyIjoiMTIzNDUiLCJwb3N0b3J0IjoiU23DpW3DpWxhIiwic2VrcmV0ZXNzbWFya2VyaW5nIjpmYWxzZSwidGVzdEluZGljYXRvciI6ZmFsc2V9LCJzdGF0dXMiOiJGT1VORCJ9"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

@@ -1,0 +1,221 @@
+/*
+ * The calendar of DatePickerCustom: react-datepicker 4's popup, restyled to Figma 7:3377's date
+ * picker on IDS 9.6.1 tokens. IDS styles only react-day-picker's calendar (.rdp-*), so nothing of
+ * its own applies here; the rules read the tokens IDS's datepicker reads. What Figma does not draw
+ * (week numbers, the year picker, today, hover, focus) takes IDS's datepicker tokens for the same
+ * state. The keyboard cursor has no look of its own: react-datepicker moves its cursor class to the
+ * same day of each month browsed to, chosen or not, so the cursor shows only as the focus ring,
+ * while a day has focus.
+ *
+ * Every rule starts .wc-datepicker.react-datepicker, the calendarClassName and react-datepicker's
+ * own class on the calendar's root, so no other react-datepicker is touched, and each outranks
+ * react-datepicker's rule for the same element, whichever stylesheet loads first. A state rule is
+ * as specific as the base rule it follows, so the later one wins. The popper's z-index and its
+ * hidden-reference rule stay in index.css; the anchor's wrappers are styled in DatePickerCustom.tsx.
+ */
+
+.wc-datepicker.react-datepicker {
+  padding: 1rem;
+  border: 0.0625rem solid var(--IDS-DATEPICKER-CALENDAR__BORDER-COLOR);
+  border-radius: var(--IDS-DATEPICKER-CALENDAR__BORDER-RADIUS);
+  box-shadow: var(--IDS-BOX-SHADOW-ELEVATED-2);
+  background-color: var(--IDS-DATEPICKER-CALENDAR__BACKGROUND-COLOR);
+  color: var(--IDS-DATEPICKER__BUTTON-COLOR);
+  font-family: var(--IDS-FONT-FAMILY-BASE);
+  font-size: 1rem;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__triangle {
+  display: none;
+}
+
+/* The header: month and year on the left, the two chevrons on the right, no band. */
+
+.wc-datepicker.react-datepicker .react-datepicker__header {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__current-month,
+.wc-datepicker.react-datepicker .react-datepicker-year-header {
+  margin: 0 0 0.5rem;
+  color: var(--IDS-DATEPICKER__MONTH-BUTTON-COLOR);
+  font-family: var(--IDS-FONT-FAMILY-HEADING);
+  font-size: 1rem;
+  font-weight: var(--IDS-DATEPICKER__MONTH-BUTTON-FONT-WEIGHT);
+  line-height: 1.5rem;
+  text-transform: capitalize;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__navigation {
+  top: 1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--IDS-BORDER-RADIUS-SMALL);
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__navigation--previous {
+  right: 3rem;
+  left: auto;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__navigation--next {
+  right: 1rem;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__navigation:hover {
+  background-color: var(--IDS-CONTROL-BUTTON__HOVER-BACKGROUND-COLOR);
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__navigation:focus-visible {
+  outline: 0.125rem solid var(--IDS-FOCUS__OUTLINE-COLOR);
+  outline-offset: 0.0625rem;
+}
+
+/* The arrows are IDS's chevron glyphs, as its datepicker's: chevron-left-small and -right-small. */
+.wc-datepicker.react-datepicker .react-datepicker__navigation-icon {
+  position: static;
+  width: auto;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__navigation-icon::before {
+  top: 50%;
+  right: auto;
+  left: 50%;
+  width: auto;
+  height: auto;
+  border: 0;
+  transform: translate(-50%, -50%);
+  color: var(--IDS-CONTROL-BUTTON__COLOR);
+  content: '\e937';
+  font-family: 'Inera-Design-Icons', sans-serif;
+  font-size: 1.25rem;
+  line-height: 1;
+  text-indent: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__navigation-icon--next::before {
+  content: '\e938';
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__navigation:hover .react-datepicker__navigation-icon::before {
+  color: var(--IDS-CONTROL-BUTTON__HOVER-COLOR);
+}
+
+/* The weekdays, and the week numbers Figma does not draw, as IDS's datepicker sets them. */
+
+.wc-datepicker.react-datepicker .react-datepicker__day-names {
+  margin: 0;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__day-name {
+  width: 2.5rem;
+  margin: 0;
+  color: var(--ids-color-surface-text-subtle-on-elevated-1);
+  font-family: var(--IDS-FONT-FAMILY-HEADING);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-transform: uppercase;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__day-names > .react-datepicker__day-name:first-child,
+.wc-datepicker.react-datepicker .react-datepicker__week-number {
+  width: 2rem;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__week-number {
+  margin: 0;
+  color: var(--IDS-FORM-PLACEHOLDER__COLOR);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 2.5rem;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__month,
+.wc-datepicker.react-datepicker .react-datepicker__year {
+  margin: 0;
+}
+
+/* The days and the years: a 40 px circle, a 2 px ring for today, the hover's look for the selected
+   one so the two differ, IDS's states for the rest. The ring is an inset shadow, so no border takes
+   or leaves room. react-datepicker's keyboard cursor takes no state rule; the header says why. */
+
+.wc-datepicker.react-datepicker .react-datepicker__day,
+.wc-datepicker.react-datepicker .react-datepicker__year .react-datepicker__year-text {
+  box-sizing: border-box;
+  height: 2.5rem;
+  margin: 0;
+  border-radius: var(--IDS-BORDER-RADIUS-100);
+  background-color: var(--IDS-DATEPICKER__DATE-BUTTON-BACKGROUND-COLOR);
+  color: var(--IDS-DATEPICKER__BUTTON-COLOR);
+  font-weight: 700;
+  line-height: 2.5rem;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__day {
+  width: 2.5rem;
+}
+
+/* Outside the month before the states, so a hover or a selection still shows on it. */
+.wc-datepicker.react-datepicker .react-datepicker__day--outside-month {
+  color: var(--IDS-DATEPICKER__BUTTON-DISABLED-COLOR);
+  font-weight: 400;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__year-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 4.5rem);
+  gap: 0.5rem;
+  max-width: none;
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__year .react-datepicker__year-text {
+  width: auto;
+  border-radius: var(--IDS-BORDER-RADIUS-SMALL);
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__day--today,
+.wc-datepicker.react-datepicker .react-datepicker__year .react-datepicker__year-text--today {
+  box-shadow: inset 0 0 0 0.125rem var(--IDS-DATEPICKER__BUTTON-TODAY-BORDER-COLOR);
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__day--selected,
+.wc-datepicker.react-datepicker .react-datepicker__year .react-datepicker__year-text--selected,
+.wc-datepicker.react-datepicker .react-datepicker__day:hover,
+.wc-datepicker.react-datepicker .react-datepicker__year .react-datepicker__year-text:hover {
+  box-shadow: inset 0 0 0 0.125rem var(--IDS-DATEPICKER__BUTTON-HOVER-BORDER-COLOR);
+  background-color: var(--IDS-DATEPICKER__BUTTON-HOVER-BACKGROUND-COLOR);
+  color: var(--IDS-DATEPICKER__BUTTON-HOVER-COLOR);
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__day:active,
+.wc-datepicker.react-datepicker .react-datepicker__year .react-datepicker__year-text:active {
+  box-shadow: inset 0 0 0 0.125rem var(--IDS-DATEPICKER__BUTTON-ACTIVE-BORDER-COLOR);
+  background-color: var(--IDS-DATEPICKER__BUTTON-ACTIVE-BACKGROUND-COLOR);
+  color: var(--IDS-DATEPICKER__BUTTON-ACTIVE-COLOR);
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__day:focus-visible,
+.wc-datepicker.react-datepicker .react-datepicker__year .react-datepicker__year-text:focus-visible {
+  outline: 0.125rem solid var(--IDS-FOCUS__OUTLINE-COLOR);
+  outline-offset: var(--IDS-FOCUS__OUTLINE-OFFSET);
+}
+
+.wc-datepicker.react-datepicker .react-datepicker__day--disabled,
+.wc-datepicker.react-datepicker .react-datepicker__day--disabled:hover,
+.wc-datepicker.react-datepicker .react-datepicker__day--disabled:active,
+.wc-datepicker.react-datepicker .react-datepicker__year .react-datepicker__year-text--disabled,
+.wc-datepicker.react-datepicker .react-datepicker__year .react-datepicker__year-text--disabled:hover,
+.wc-datepicker.react-datepicker .react-datepicker__year .react-datepicker__year-text--disabled:active {
+  box-shadow: none;
+  background-color: var(--IDS-DATEPICKER__BUTTON-DISABLED-BACKGROUND-COLOR);
+  color: var(--IDS-DATEPICKER__BUTTON-DISABLED-COLOR);
+  font-weight: 400;
+  cursor: default;
+}

@@ -1,0 +1,813 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/unit",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-ALHC"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "unit": {
+            "address": {
+              "address": "Storgatan 1",
+              "zipCode": "12345",
+              "city": "Småmåla"
+            },
+            "businessClassification": [],
+            "businessType": [],
+            "careType": [],
+            "countyCode": null,
+            "countyName": null,
+            "feignedUnit": null,
+            "geographicalCoordinatesRt90": null,
+            "geographicalCoordinatesSweref99": null,
+            "location": null,
+            "mail": "AlfaHC@webcert.invalid.se",
+            "management": [],
+            "municipalityCode": null,
+            "municipalityName": null,
+            "postalAddress": [
+              "Storgatan 1",
+              "Småmåla"
+            ],
+            "postalCode": "12345",
+            "telephoneNumber": [
+              "0101234567890"
+            ],
+            "unitEndDate": null,
+            "unitHsaId": "TSTNMT2321000156-ALHC",
+            "unitName": "Alfa Hjärtcentrum",
+            "unitStartDate": null
+          }
+        },
+        "rawBytes": "eyJ1bml0Ijp7ImFkZHJlc3MiOnsiYWRkcmVzcyI6IlN0b3JnYXRhbiAxIiwiemlwQ29kZSI6IjEyMzQ1IiwiY2l0eSI6IlNtw6Vtw6VsYSJ9LCJidXNpbmVzc0NsYXNzaWZpY2F0aW9uIjpbXSwiYnVzaW5lc3NUeXBlIjpbXSwiY2FyZVR5cGUiOltdLCJjb3VudHlDb2RlIjpudWxsLCJjb3VudHlOYW1lIjpudWxsLCJmZWlnbmVkVW5pdCI6bnVsbCwiZ2VvZ3JhcGhpY2FsQ29vcmRpbmF0ZXNSdDkwIjpudWxsLCJnZW9ncmFwaGljYWxDb29yZGluYXRlc1N3ZXJlZjk5IjpudWxsLCJsb2NhdGlvbiI6bnVsbCwibWFpbCI6IkFsZmFIQ0B3ZWJjZXJ0LmludmFsaWQuc2UiLCJtYW5hZ2VtZW50IjpbXSwibXVuaWNpcGFsaXR5Q29kZSI6bnVsbCwibXVuaWNpcGFsaXR5TmFtZSI6bnVsbCwicG9zdGFsQWRkcmVzcyI6WyJTdG9yZ2F0YW4gMSIsIlNtw6Vtw6VsYSJdLCJwb3N0YWxDb2RlIjoiMTIzNDUiLCJ0ZWxlcGhvbmVOdW1iZXIiOlsiMDEwMTIzNDU2Nzg5MCJdLCJ1bml0RW5kRGF0ZSI6bnVsbCwidW5pdEhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEhDIiwidW5pdE5hbWUiOiJBbGZhIEhqw6RydGNlbnRydW0iLCJ1bml0U3RhcnREYXRlIjpudWxsfX0="
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v2/healthcareunitmembers",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-ALHC"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "healthCareUnitMembers": {
+            "address": null,
+            "archivedHealthCareUnit": null,
+            "feignedHealthCareUnit": null,
+            "healthCareProvider": null,
+            "healthCareUnitEndDate": null,
+            "healthCareUnitHsaId": null,
+            "healthCareUnitMember": [
+              {
+                "address": null,
+                "archivedHealthCareUnitMember": null,
+                "feignedHealthCareUnitMember": null,
+                "healthCareUnitMemberEndDate": null,
+                "healthCareUnitMemberHsaId": "TSTNMT2321000156-ALFM",
+                "healthCareUnitMemberName": "Alfa Fysiologiskamottagningen",
+                "healthCareUnitMemberPrescriptionCode": [
+                  "1234567890"
+                ],
+                "healthCareUnitMemberPublicName": null,
+                "healthCareUnitMemberStartDate": null,
+                "healthCareUnitMemberTelephoneNumber": [],
+                "healthCareUnitMemberpostalAddress": [
+                  "Storgatan 1"
+                ],
+                "healthCareUnitMemberpostalCode": "12345"
+              }
+            ],
+            "healthCareUnitName": null,
+            "healthCareUnitPrescriptionCode": [
+              "1234567890"
+            ],
+            "healthCareUnitPublicName": null,
+            "healthCareUnitStartDate": null,
+            "postalAddress": [],
+            "postalCode": null,
+            "telephoneNumber": []
+          }
+        },
+        "rawBytes": "eyJoZWFsdGhDYXJlVW5pdE1lbWJlcnMiOnsiYWRkcmVzcyI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVVbml0IjpudWxsLCJoZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImhlYWx0aENhcmVVbml0RW5kRGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRIc2FJZCI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXIiOlt7ImFkZHJlc3MiOm51bGwsImFyY2hpdmVkSGVhbHRoQ2FyZVVuaXRNZW1iZXIiOm51bGwsImZlaWduZWRIZWFsdGhDYXJlVW5pdE1lbWJlciI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEZNIiwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJOYW1lIjoiQWxmYSBGeXNpb2xvZ2lza2Ftb3R0YWduaW5nZW4iLCJoZWFsdGhDYXJlVW5pdE1lbWJlclByZXNjcmlwdGlvbkNvZGUiOlsiMTIzNDU2Nzg5MCJdLCJoZWFsdGhDYXJlVW5pdE1lbWJlclB1YmxpY05hbWUiOm51bGwsImhlYWx0aENhcmVVbml0TWVtYmVyU3RhcnREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlclRlbGVwaG9uZU51bWJlciI6W10sImhlYWx0aENhcmVVbml0TWVtYmVycG9zdGFsQWRkcmVzcyI6WyJTdG9yZ2F0YW4gMSJdLCJoZWFsdGhDYXJlVW5pdE1lbWJlcnBvc3RhbENvZGUiOiIxMjM0NSJ9XSwiaGVhbHRoQ2FyZVVuaXROYW1lIjpudWxsLCJoZWFsdGhDYXJlVW5pdFByZXNjcmlwdGlvbkNvZGUiOlsiMTIzNDU2Nzg5MCJdLCJoZWFsdGhDYXJlVW5pdFB1YmxpY05hbWUiOm51bGwsImhlYWx0aENhcmVVbml0U3RhcnREYXRlIjpudWxsLCJwb3N0YWxBZGRyZXNzIjpbXSwicG9zdGFsQ29kZSI6bnVsbCwidGVsZXBob25lTnVtYmVyIjpbXX19"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/unit",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-ALMC"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "unit": {
+            "address": {
+              "address": "Storgatan 1",
+              "zipCode": "12345",
+              "city": "Småmåla"
+            },
+            "businessClassification": [],
+            "businessType": [],
+            "careType": [],
+            "countyCode": null,
+            "countyName": null,
+            "feignedUnit": null,
+            "geographicalCoordinatesRt90": null,
+            "geographicalCoordinatesSweref99": null,
+            "location": null,
+            "mail": "AlfaMC@webcert.invalid.se",
+            "management": [],
+            "municipalityCode": null,
+            "municipalityName": null,
+            "postalAddress": [
+              "Storgatan 1",
+              "Småmåla"
+            ],
+            "postalCode": "12345",
+            "telephoneNumber": [
+              "0101234567890"
+            ],
+            "unitEndDate": null,
+            "unitHsaId": "TSTNMT2321000156-ALMC",
+            "unitName": "Alfa Medicincentrum",
+            "unitStartDate": null
+          }
+        },
+        "rawBytes": "eyJ1bml0Ijp7ImFkZHJlc3MiOnsiYWRkcmVzcyI6IlN0b3JnYXRhbiAxIiwiemlwQ29kZSI6IjEyMzQ1IiwiY2l0eSI6IlNtw6Vtw6VsYSJ9LCJidXNpbmVzc0NsYXNzaWZpY2F0aW9uIjpbXSwiYnVzaW5lc3NUeXBlIjpbXSwiY2FyZVR5cGUiOltdLCJjb3VudHlDb2RlIjpudWxsLCJjb3VudHlOYW1lIjpudWxsLCJmZWlnbmVkVW5pdCI6bnVsbCwiZ2VvZ3JhcGhpY2FsQ29vcmRpbmF0ZXNSdDkwIjpudWxsLCJnZW9ncmFwaGljYWxDb29yZGluYXRlc1N3ZXJlZjk5IjpudWxsLCJsb2NhdGlvbiI6bnVsbCwibWFpbCI6IkFsZmFNQ0B3ZWJjZXJ0LmludmFsaWQuc2UiLCJtYW5hZ2VtZW50IjpbXSwibXVuaWNpcGFsaXR5Q29kZSI6bnVsbCwibXVuaWNpcGFsaXR5TmFtZSI6bnVsbCwicG9zdGFsQWRkcmVzcyI6WyJTdG9yZ2F0YW4gMSIsIlNtw6Vtw6VsYSJdLCJwb3N0YWxDb2RlIjoiMTIzNDUiLCJ0ZWxlcGhvbmVOdW1iZXIiOlsiMDEwMTIzNDU2Nzg5MCJdLCJ1bml0RW5kRGF0ZSI6bnVsbCwidW5pdEhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTE1DIiwidW5pdE5hbWUiOiJBbGZhIE1lZGljaW5jZW50cnVtIiwidW5pdFN0YXJ0RGF0ZSI6bnVsbH19"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v2/healthcareunitmembers",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-ALMC"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "healthCareUnitMembers": {
+            "address": null,
+            "archivedHealthCareUnit": null,
+            "feignedHealthCareUnit": null,
+            "healthCareProvider": null,
+            "healthCareUnitEndDate": null,
+            "healthCareUnitHsaId": null,
+            "healthCareUnitMember": [
+              {
+                "address": null,
+                "archivedHealthCareUnitMember": null,
+                "feignedHealthCareUnitMember": null,
+                "healthCareUnitMemberEndDate": null,
+                "healthCareUnitMemberHsaId": "TSTNMT2321000156-ALAM",
+                "healthCareUnitMemberName": "Alfa Allergimottagningen",
+                "healthCareUnitMemberPrescriptionCode": [
+                  "1234567890"
+                ],
+                "healthCareUnitMemberPublicName": null,
+                "healthCareUnitMemberStartDate": null,
+                "healthCareUnitMemberTelephoneNumber": [],
+                "healthCareUnitMemberpostalAddress": [
+                  "Storgatan 1"
+                ],
+                "healthCareUnitMemberpostalCode": "12345"
+              },
+              {
+                "address": null,
+                "archivedHealthCareUnitMember": null,
+                "feignedHealthCareUnitMember": null,
+                "healthCareUnitMemberEndDate": null,
+                "healthCareUnitMemberHsaId": "TSTNMT2321000156-ALHM",
+                "healthCareUnitMemberName": "Alfa Hudmottagningen",
+                "healthCareUnitMemberPrescriptionCode": [
+                  "1234567890"
+                ],
+                "healthCareUnitMemberPublicName": null,
+                "healthCareUnitMemberStartDate": null,
+                "healthCareUnitMemberTelephoneNumber": [],
+                "healthCareUnitMemberpostalAddress": [
+                  "Storgatan 1"
+                ],
+                "healthCareUnitMemberpostalCode": "12345"
+              },
+              {
+                "address": null,
+                "archivedHealthCareUnitMember": null,
+                "feignedHealthCareUnitMember": null,
+                "healthCareUnitMemberEndDate": null,
+                "healthCareUnitMemberHsaId": "TSTNMT2321000156-ALIM",
+                "healthCareUnitMemberName": "Alfa Infektionsmottagningen",
+                "healthCareUnitMemberPrescriptionCode": [
+                  "1234567890"
+                ],
+                "healthCareUnitMemberPublicName": null,
+                "healthCareUnitMemberStartDate": null,
+                "healthCareUnitMemberTelephoneNumber": [],
+                "healthCareUnitMemberpostalAddress": [
+                  "Storgatan 1"
+                ],
+                "healthCareUnitMemberpostalCode": "12345"
+              }
+            ],
+            "healthCareUnitName": null,
+            "healthCareUnitPrescriptionCode": [
+              "1234567890"
+            ],
+            "healthCareUnitPublicName": null,
+            "healthCareUnitStartDate": null,
+            "postalAddress": [],
+            "postalCode": null,
+            "telephoneNumber": []
+          }
+        },
+        "rawBytes": "eyJoZWFsdGhDYXJlVW5pdE1lbWJlcnMiOnsiYWRkcmVzcyI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVVbml0IjpudWxsLCJoZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImhlYWx0aENhcmVVbml0RW5kRGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRIc2FJZCI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXIiOlt7ImFkZHJlc3MiOm51bGwsImFyY2hpdmVkSGVhbHRoQ2FyZVVuaXRNZW1iZXIiOm51bGwsImZlaWduZWRIZWFsdGhDYXJlVW5pdE1lbWJlciI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEFNIiwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJOYW1lIjoiQWxmYSBBbGxlcmdpbW90dGFnbmluZ2VuIiwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJQcmVzY3JpcHRpb25Db2RlIjpbIjEyMzQ1Njc4OTAiXSwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJQdWJsaWNOYW1lIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlclN0YXJ0RGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJUZWxlcGhvbmVOdW1iZXIiOltdLCJoZWFsdGhDYXJlVW5pdE1lbWJlcnBvc3RhbEFkZHJlc3MiOlsiU3RvcmdhdGFuIDEiXSwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJwb3N0YWxDb2RlIjoiMTIzNDUifSx7ImFkZHJlc3MiOm51bGwsImFyY2hpdmVkSGVhbHRoQ2FyZVVuaXRNZW1iZXIiOm51bGwsImZlaWduZWRIZWFsdGhDYXJlVW5pdE1lbWJlciI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEhNIiwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJOYW1lIjoiQWxmYSBIdWRtb3R0YWduaW5nZW4iLCJoZWFsdGhDYXJlVW5pdE1lbWJlclByZXNjcmlwdGlvbkNvZGUiOlsiMTIzNDU2Nzg5MCJdLCJoZWFsdGhDYXJlVW5pdE1lbWJlclB1YmxpY05hbWUiOm51bGwsImhlYWx0aENhcmVVbml0TWVtYmVyU3RhcnREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlclRlbGVwaG9uZU51bWJlciI6W10sImhlYWx0aENhcmVVbml0TWVtYmVycG9zdGFsQWRkcmVzcyI6WyJTdG9yZ2F0YW4gMSJdLCJoZWFsdGhDYXJlVW5pdE1lbWJlcnBvc3RhbENvZGUiOiIxMjM0NSJ9LHsiYWRkcmVzcyI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdE1lbWJlciI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVVbml0TWVtYmVyIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlckVuZERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0TWVtYmVySHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMSU0iLCJoZWFsdGhDYXJlVW5pdE1lbWJlck5hbWUiOiJBbGZhIEluZmVrdGlvbnNtb3R0YWduaW5nZW4iLCJoZWFsdGhDYXJlVW5pdE1lbWJlclByZXNjcmlwdGlvbkNvZGUiOlsiMTIzNDU2Nzg5MCJdLCJoZWFsdGhDYXJlVW5pdE1lbWJlclB1YmxpY05hbWUiOm51bGwsImhlYWx0aENhcmVVbml0TWVtYmVyU3RhcnREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlclRlbGVwaG9uZU51bWJlciI6W10sImhlYWx0aENhcmVVbml0TWVtYmVycG9zdGFsQWRkcmVzcyI6WyJTdG9yZ2F0YW4gMSJdLCJoZWFsdGhDYXJlVW5pdE1lbWJlcnBvc3RhbENvZGUiOiIxMjM0NSJ9XSwiaGVhbHRoQ2FyZVVuaXROYW1lIjpudWxsLCJoZWFsdGhDYXJlVW5pdFByZXNjcmlwdGlvbkNvZGUiOlsiMTIzNDU2Nzg5MCJdLCJoZWFsdGhDYXJlVW5pdFB1YmxpY05hbWUiOm51bGwsImhlYWx0aENhcmVVbml0U3RhcnREYXRlIjpudWxsLCJwb3N0YWxBZGRyZXNzIjpbXSwicG9zdGFsQ29kZSI6bnVsbCwidGVsZXBob25lTnVtYmVyIjpbXX19"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/unit",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-ALPC"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "unit": {
+            "address": {
+              "address": "Storgatan 1",
+              "zipCode": "12345",
+              "city": "Småmåla"
+            },
+            "businessClassification": [],
+            "businessType": [],
+            "careType": [],
+            "countyCode": null,
+            "countyName": null,
+            "feignedUnit": null,
+            "geographicalCoordinatesRt90": null,
+            "geographicalCoordinatesSweref99": null,
+            "location": null,
+            "mail": "AlfaPC@webcert.invalid.se",
+            "management": [],
+            "municipalityCode": null,
+            "municipalityName": null,
+            "postalAddress": [
+              "Storgatan 1",
+              "Småmåla"
+            ],
+            "postalCode": "12345",
+            "telephoneNumber": [
+              "0101234567890"
+            ],
+            "unitEndDate": null,
+            "unitHsaId": "TSTNMT2321000156-ALPC",
+            "unitName": "Alfa Psykiatricentrum",
+            "unitStartDate": null
+          }
+        },
+        "rawBytes": "eyJ1bml0Ijp7ImFkZHJlc3MiOnsiYWRkcmVzcyI6IlN0b3JnYXRhbiAxIiwiemlwQ29kZSI6IjEyMzQ1IiwiY2l0eSI6IlNtw6Vtw6VsYSJ9LCJidXNpbmVzc0NsYXNzaWZpY2F0aW9uIjpbXSwiYnVzaW5lc3NUeXBlIjpbXSwiY2FyZVR5cGUiOltdLCJjb3VudHlDb2RlIjpudWxsLCJjb3VudHlOYW1lIjpudWxsLCJmZWlnbmVkVW5pdCI6bnVsbCwiZ2VvZ3JhcGhpY2FsQ29vcmRpbmF0ZXNSdDkwIjpudWxsLCJnZW9ncmFwaGljYWxDb29yZGluYXRlc1N3ZXJlZjk5IjpudWxsLCJsb2NhdGlvbiI6bnVsbCwibWFpbCI6IkFsZmFQQ0B3ZWJjZXJ0LmludmFsaWQuc2UiLCJtYW5hZ2VtZW50IjpbXSwibXVuaWNpcGFsaXR5Q29kZSI6bnVsbCwibXVuaWNpcGFsaXR5TmFtZSI6bnVsbCwicG9zdGFsQWRkcmVzcyI6WyJTdG9yZ2F0YW4gMSIsIlNtw6Vtw6VsYSJdLCJwb3N0YWxDb2RlIjoiMTIzNDUiLCJ0ZWxlcGhvbmVOdW1iZXIiOlsiMDEwMTIzNDU2Nzg5MCJdLCJ1bml0RW5kRGF0ZSI6bnVsbCwidW5pdEhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTFBDIiwidW5pdE5hbWUiOiJBbGZhIFBzeWtpYXRyaWNlbnRydW0iLCJ1bml0U3RhcnREYXRlIjpudWxsfX0="
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v2/healthcareunitmembers",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-ALPC"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "healthCareUnitMembers": {
+            "address": null,
+            "archivedHealthCareUnit": null,
+            "feignedHealthCareUnit": null,
+            "healthCareProvider": null,
+            "healthCareUnitEndDate": null,
+            "healthCareUnitHsaId": null,
+            "healthCareUnitMember": [
+              {
+                "address": null,
+                "archivedHealthCareUnitMember": null,
+                "feignedHealthCareUnitMember": null,
+                "healthCareUnitMemberEndDate": null,
+                "healthCareUnitMemberHsaId": "TSTNMT2321000156-ALPM",
+                "healthCareUnitMemberName": "Alfa Psykologiskamottagningen",
+                "healthCareUnitMemberPrescriptionCode": [
+                  "1234567890"
+                ],
+                "healthCareUnitMemberPublicName": null,
+                "healthCareUnitMemberStartDate": null,
+                "healthCareUnitMemberTelephoneNumber": [],
+                "healthCareUnitMemberpostalAddress": [
+                  "Storgatan 1"
+                ],
+                "healthCareUnitMemberpostalCode": "12345"
+              },
+              {
+                "address": null,
+                "archivedHealthCareUnitMember": null,
+                "feignedHealthCareUnitMember": null,
+                "healthCareUnitMemberEndDate": null,
+                "healthCareUnitMemberHsaId": "TSTNMT2321000156-ALBM",
+                "healthCareUnitMemberName": "Alfa Barn och Ungdoms Psykologiska-mottagningen",
+                "healthCareUnitMemberPrescriptionCode": [
+                  "1234567890"
+                ],
+                "healthCareUnitMemberPublicName": null,
+                "healthCareUnitMemberStartDate": null,
+                "healthCareUnitMemberTelephoneNumber": [],
+                "healthCareUnitMemberpostalAddress": [
+                  "Storgatan 1"
+                ],
+                "healthCareUnitMemberpostalCode": "12345"
+              }
+            ],
+            "healthCareUnitName": null,
+            "healthCareUnitPrescriptionCode": [
+              "1234567890"
+            ],
+            "healthCareUnitPublicName": null,
+            "healthCareUnitStartDate": null,
+            "postalAddress": [],
+            "postalCode": null,
+            "telephoneNumber": []
+          }
+        },
+        "rawBytes": "eyJoZWFsdGhDYXJlVW5pdE1lbWJlcnMiOnsiYWRkcmVzcyI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVVbml0IjpudWxsLCJoZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImhlYWx0aENhcmVVbml0RW5kRGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRIc2FJZCI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXIiOlt7ImFkZHJlc3MiOm51bGwsImFyY2hpdmVkSGVhbHRoQ2FyZVVuaXRNZW1iZXIiOm51bGwsImZlaWduZWRIZWFsdGhDYXJlVW5pdE1lbWJlciI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTFBNIiwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJOYW1lIjoiQWxmYSBQc3lrb2xvZ2lza2Ftb3R0YWduaW5nZW4iLCJoZWFsdGhDYXJlVW5pdE1lbWJlclByZXNjcmlwdGlvbkNvZGUiOlsiMTIzNDU2Nzg5MCJdLCJoZWFsdGhDYXJlVW5pdE1lbWJlclB1YmxpY05hbWUiOm51bGwsImhlYWx0aENhcmVVbml0TWVtYmVyU3RhcnREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlclRlbGVwaG9uZU51bWJlciI6W10sImhlYWx0aENhcmVVbml0TWVtYmVycG9zdGFsQWRkcmVzcyI6WyJTdG9yZ2F0YW4gMSJdLCJoZWFsdGhDYXJlVW5pdE1lbWJlcnBvc3RhbENvZGUiOiIxMjM0NSJ9LHsiYWRkcmVzcyI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdE1lbWJlciI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVVbml0TWVtYmVyIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlckVuZERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0TWVtYmVySHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMQk0iLCJoZWFsdGhDYXJlVW5pdE1lbWJlck5hbWUiOiJBbGZhIEJhcm4gb2NoIFVuZ2RvbXMgUHN5a29sb2dpc2thLW1vdHRhZ25pbmdlbiIsImhlYWx0aENhcmVVbml0TWVtYmVyUHJlc2NyaXB0aW9uQ29kZSI6WyIxMjM0NTY3ODkwIl0sImhlYWx0aENhcmVVbml0TWVtYmVyUHVibGljTmFtZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJTdGFydERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0TWVtYmVyVGVsZXBob25lTnVtYmVyIjpbXSwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJwb3N0YWxBZGRyZXNzIjpbIlN0b3JnYXRhbiAxIl0sImhlYWx0aENhcmVVbml0TWVtYmVycG9zdGFsQ29kZSI6IjEyMzQ1In1dLCJoZWFsdGhDYXJlVW5pdE5hbWUiOm51bGwsImhlYWx0aENhcmVVbml0UHJlc2NyaXB0aW9uQ29kZSI6WyIxMjM0NTY3ODkwIl0sImhlYWx0aENhcmVVbml0UHVibGljTmFtZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRTdGFydERhdGUiOm51bGwsInBvc3RhbEFkZHJlc3MiOltdLCJwb3N0YWxDb2RlIjpudWxsLCJ0ZWxlcGhvbmVOdW1iZXIiOltdfX0="
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/unit",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-ALVC"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "unit": {
+            "address": {
+              "address": "Storgatan 1",
+              "zipCode": "12345",
+              "city": "Småmåla"
+            },
+            "businessClassification": [],
+            "businessType": [],
+            "careType": [],
+            "countyCode": null,
+            "countyName": null,
+            "feignedUnit": null,
+            "geographicalCoordinatesRt90": null,
+            "geographicalCoordinatesSweref99": null,
+            "location": null,
+            "mail": "AlfaVC@webcert.invalid.se",
+            "management": [],
+            "municipalityCode": null,
+            "municipalityName": null,
+            "postalAddress": [
+              "Storgatan 1",
+              "Småmåla"
+            ],
+            "postalCode": "12345",
+            "telephoneNumber": [
+              "0101234567890"
+            ],
+            "unitEndDate": null,
+            "unitHsaId": "TSTNMT2321000156-ALVC",
+            "unitName": "Alfa Vårdcentral",
+            "unitStartDate": null
+          }
+        },
+        "rawBytes": "eyJ1bml0Ijp7ImFkZHJlc3MiOnsiYWRkcmVzcyI6IlN0b3JnYXRhbiAxIiwiemlwQ29kZSI6IjEyMzQ1IiwiY2l0eSI6IlNtw6Vtw6VsYSJ9LCJidXNpbmVzc0NsYXNzaWZpY2F0aW9uIjpbXSwiYnVzaW5lc3NUeXBlIjpbXSwiY2FyZVR5cGUiOltdLCJjb3VudHlDb2RlIjpudWxsLCJjb3VudHlOYW1lIjpudWxsLCJmZWlnbmVkVW5pdCI6bnVsbCwiZ2VvZ3JhcGhpY2FsQ29vcmRpbmF0ZXNSdDkwIjpudWxsLCJnZW9ncmFwaGljYWxDb29yZGluYXRlc1N3ZXJlZjk5IjpudWxsLCJsb2NhdGlvbiI6bnVsbCwibWFpbCI6IkFsZmFWQ0B3ZWJjZXJ0LmludmFsaWQuc2UiLCJtYW5hZ2VtZW50IjpbXSwibXVuaWNpcGFsaXR5Q29kZSI6bnVsbCwibXVuaWNpcGFsaXR5TmFtZSI6bnVsbCwicG9zdGFsQWRkcmVzcyI6WyJTdG9yZ2F0YW4gMSIsIlNtw6Vtw6VsYSJdLCJwb3N0YWxDb2RlIjoiMTIzNDUiLCJ0ZWxlcGhvbmVOdW1iZXIiOlsiMDEwMTIzNDU2Nzg5MCJdLCJ1bml0RW5kRGF0ZSI6bnVsbCwidW5pdEhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTFZDIiwidW5pdE5hbWUiOiJBbGZhIFbDpXJkY2VudHJhbCIsInVuaXRTdGFydERhdGUiOm51bGx9fQ=="
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v2/healthcareunitmembers",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-ALVC"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "healthCareUnitMembers": {
+            "address": null,
+            "archivedHealthCareUnit": null,
+            "feignedHealthCareUnit": null,
+            "healthCareProvider": null,
+            "healthCareUnitEndDate": null,
+            "healthCareUnitHsaId": null,
+            "healthCareUnitMember": [
+              {
+                "address": null,
+                "archivedHealthCareUnitMember": null,
+                "feignedHealthCareUnitMember": null,
+                "healthCareUnitMemberEndDate": null,
+                "healthCareUnitMemberHsaId": "TSTNMT2321000156-ALLM",
+                "healthCareUnitMemberName": "Alfa Läkarmottagningen",
+                "healthCareUnitMemberPrescriptionCode": [
+                  "1234567890"
+                ],
+                "healthCareUnitMemberPublicName": null,
+                "healthCareUnitMemberStartDate": null,
+                "healthCareUnitMemberTelephoneNumber": [],
+                "healthCareUnitMemberpostalAddress": [
+                  "Storgatan 1"
+                ],
+                "healthCareUnitMemberpostalCode": "12345"
+              }
+            ],
+            "healthCareUnitName": null,
+            "healthCareUnitPrescriptionCode": [
+              "1234567890"
+            ],
+            "healthCareUnitPublicName": null,
+            "healthCareUnitStartDate": null,
+            "postalAddress": [],
+            "postalCode": null,
+            "telephoneNumber": []
+          }
+        },
+        "rawBytes": "eyJoZWFsdGhDYXJlVW5pdE1lbWJlcnMiOnsiYWRkcmVzcyI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVVbml0IjpudWxsLCJoZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImhlYWx0aENhcmVVbml0RW5kRGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRIc2FJZCI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXIiOlt7ImFkZHJlc3MiOm51bGwsImFyY2hpdmVkSGVhbHRoQ2FyZVVuaXRNZW1iZXIiOm51bGwsImZlaWduZWRIZWFsdGhDYXJlVW5pdE1lbWJlciI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTExNIiwiaGVhbHRoQ2FyZVVuaXRNZW1iZXJOYW1lIjoiQWxmYSBMw6RrYXJtb3R0YWduaW5nZW4iLCJoZWFsdGhDYXJlVW5pdE1lbWJlclByZXNjcmlwdGlvbkNvZGUiOlsiMTIzNDU2Nzg5MCJdLCJoZWFsdGhDYXJlVW5pdE1lbWJlclB1YmxpY05hbWUiOm51bGwsImhlYWx0aENhcmVVbml0TWVtYmVyU3RhcnREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdE1lbWJlclRlbGVwaG9uZU51bWJlciI6W10sImhlYWx0aENhcmVVbml0TWVtYmVycG9zdGFsQWRkcmVzcyI6WyJTdG9yZ2F0YW4gMSJdLCJoZWFsdGhDYXJlVW5pdE1lbWJlcnBvc3RhbENvZGUiOiIxMjM0NSJ9XSwiaGVhbHRoQ2FyZVVuaXROYW1lIjpudWxsLCJoZWFsdGhDYXJlVW5pdFByZXNjcmlwdGlvbkNvZGUiOlsiMTIzNDU2Nzg5MCJdLCJoZWFsdGhDYXJlVW5pdFB1YmxpY05hbWUiOm51bGwsImhlYWx0aENhcmVVbml0U3RhcnREYXRlIjpudWxsLCJwb3N0YWxBZGRyZXNzIjpbXSwicG9zdGFsQ29kZSI6bnVsbCwidGVsZXBob25lTnVtYmVyIjpbXX19"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v2/employee",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-SKAA"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "employee": {
+            "personInformation": [
+              {
+                "age": null,
+                "feignedPerson": false,
+                "gender": null,
+                "givenName": "Anna",
+                "healthCareProfessionalLicence": [
+                  "Sjuksköterska"
+                ],
+                "healthCareProfessionalLicenceSpeciality": [],
+                "middleAndSurName": "Sjuksköterska",
+                "paTitle": [],
+                "personEndDate": null,
+                "personHsaId": "TSTNMT2321000156-SKAA",
+                "personStartDate": null,
+                "protectedPerson": false,
+                "specialityCode": [],
+                "specialityName": [],
+                "title": null
+              }
+            ]
+          }
+        },
+        "rawBytes": "eyJlbXBsb3llZSI6eyJwZXJzb25JbmZvcm1hdGlvbiI6W3siYWdlIjpudWxsLCJmZWlnbmVkUGVyc29uIjpmYWxzZSwiZ2VuZGVyIjpudWxsLCJnaXZlbk5hbWUiOiJBbm5hIiwiaGVhbHRoQ2FyZVByb2Zlc3Npb25hbExpY2VuY2UiOlsiU2p1a3Nrw7Z0ZXJza2EiXSwiaGVhbHRoQ2FyZVByb2Zlc3Npb25hbExpY2VuY2VTcGVjaWFsaXR5IjpbXSwibWlkZGxlQW5kU3VyTmFtZSI6IlNqdWtza8O2dGVyc2thIiwicGFUaXRsZSI6W10sInBlcnNvbkVuZERhdGUiOm51bGwsInBlcnNvbkhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1TS0FBIiwicGVyc29uU3RhcnREYXRlIjpudWxsLCJwcm90ZWN0ZWRQZXJzb24iOmZhbHNlLCJzcGVjaWFsaXR5Q29kZSI6W10sInNwZWNpYWxpdHlOYW1lIjpbXSwidGl0bGUiOm51bGx9XX19"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/credentialinformation",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "personHsaId": "TSTNMT2321000156-SKAA"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "credentialInformation": [
+            {
+              "commission": [
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-SKAA",
+                  "commissionName": "Anna",
+                  "commissionPurpose": "Vård och behandling",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFAMC",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALMC",
+                  "healthCareUnitName": "Alfa Medicincentrum",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                },
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-SKAA",
+                  "commissionName": "Anna",
+                  "commissionPurpose": "STATISTIK",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFAMC",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALMC",
+                  "healthCareUnitName": "Alfa Medicincentrum",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                },
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-SKAA",
+                  "commissionName": "Anna",
+                  "commissionPurpose": "Vård och behandling",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFA",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALVC",
+                  "healthCareUnitName": "Alfa Vårdcentral",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                },
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-SKAA",
+                  "commissionName": "Anna",
+                  "commissionPurpose": "STATISTIK",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFA",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALVC",
+                  "healthCareUnitName": "Alfa Vårdcentral",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                },
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-SKAA",
+                  "commissionName": "Anna",
+                  "commissionPurpose": "Vård och behandling",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFAPC",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALPC",
+                  "healthCareUnitName": "Alfa Psykiatricentrum",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                },
+                {
+                  "archivedHealthCareProvider": null,
+                  "archivedHealthCareUnit": null,
+                  "commissionHsaId": "TSTNMT2321000156-SKAA",
+                  "commissionName": "Anna",
+                  "commissionPurpose": "Vård och behandling",
+                  "commissionRight": [],
+                  "feignedCommission": null,
+                  "feignedHealthCareProvider": null,
+                  "feignedHealthCareUnit": null,
+                  "healthCareProviderEndDate": null,
+                  "healthCareProviderHsaId": "TSTNMT2321000156-ALFA",
+                  "healthCareProviderName": "Alfa Regionen",
+                  "healthCareProviderOrgNo": "2-orgnr-ALFAHC",
+                  "healthCareProviderStartDate": null,
+                  "healthCareUnitEndDate": null,
+                  "healthCareUnitHsaId": "TSTNMT2321000156-ALHC",
+                  "healthCareUnitName": "Alfa Hjärtcentrum",
+                  "healthCareUnitStartDate": null,
+                  "pharmacyIdentifier": null
+                }
+              ],
+              "feignedPerson": null,
+              "givenName": null,
+              "groupPrescriptionCode": [],
+              "healthCareProfessionalLicence": [],
+              "healthCareProfessionalLicenceCode": [],
+              "healthCareProfessionalLicenceSpeciality": [],
+              "healthcareProfessionalLicenseIdentityNumber": null,
+              "hsaSystemRole": [],
+              "middleAndSurName": null,
+              "nursePrescriptionRight": [],
+              "occupationalCode": [],
+              "paTitleCode": [],
+              "personHsaId": "TSTNMT2321000156-SKAA",
+              "personalIdentity": null,
+              "personalPrescriptionCode": null,
+              "protectedPerson": null
+            }
+          ]
+        },
+        "rawBytes": "eyJjcmVkZW50aWFsSW5mb3JtYXRpb24iOlt7ImNvbW1pc3Npb24iOlt7ImFyY2hpdmVkSGVhbHRoQ2FyZVByb3ZpZGVyIjpudWxsLCJhcmNoaXZlZEhlYWx0aENhcmVVbml0IjpudWxsLCJjb21taXNzaW9uSHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LVNLQUEiLCJjb21taXNzaW9uTmFtZSI6IkFubmEiLCJjb21taXNzaW9uUHVycG9zZSI6IlbDpXJkIG9jaCBiZWhhbmRsaW5nIiwiY29tbWlzc2lvblJpZ2h0IjpbXSwiZmVpZ25lZENvbW1pc3Npb24iOm51bGwsImZlaWduZWRIZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImZlaWduZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiaGVhbHRoQ2FyZVByb3ZpZGVyRW5kRGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVByb3ZpZGVySHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMRkEiLCJoZWFsdGhDYXJlUHJvdmlkZXJOYW1lIjoiQWxmYSBSZWdpb25lbiIsImhlYWx0aENhcmVQcm92aWRlck9yZ05vIjoiMi1vcmduci1BTEZBTUMiLCJoZWFsdGhDYXJlUHJvdmlkZXJTdGFydERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0RW5kRGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRIc2FJZCI6IlRTVE5NVDIzMjEwMDAxNTYtQUxNQyIsImhlYWx0aENhcmVVbml0TmFtZSI6IkFsZmEgTWVkaWNpbmNlbnRydW0iLCJoZWFsdGhDYXJlVW5pdFN0YXJ0RGF0ZSI6bnVsbCwicGhhcm1hY3lJZGVudGlmaWVyIjpudWxsfSx7ImFyY2hpdmVkSGVhbHRoQ2FyZVByb3ZpZGVyIjpudWxsLCJhcmNoaXZlZEhlYWx0aENhcmVVbml0IjpudWxsLCJjb21taXNzaW9uSHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LVNLQUEiLCJjb21taXNzaW9uTmFtZSI6IkFubmEiLCJjb21taXNzaW9uUHVycG9zZSI6IlNUQVRJU1RJSyIsImNvbW1pc3Npb25SaWdodCI6W10sImZlaWduZWRDb21taXNzaW9uIjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVByb3ZpZGVyIjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVVuaXQiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckVuZERhdGUiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEZBIiwiaGVhbHRoQ2FyZVByb3ZpZGVyTmFtZSI6IkFsZmEgUmVnaW9uZW4iLCJoZWFsdGhDYXJlUHJvdmlkZXJPcmdObyI6IjItb3JnbnItQUxGQU1DIiwiaGVhbHRoQ2FyZVByb3ZpZGVyU3RhcnREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdEVuZERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0SHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMTUMiLCJoZWFsdGhDYXJlVW5pdE5hbWUiOiJBbGZhIE1lZGljaW5jZW50cnVtIiwiaGVhbHRoQ2FyZVVuaXRTdGFydERhdGUiOm51bGwsInBoYXJtYWN5SWRlbnRpZmllciI6bnVsbH0seyJhcmNoaXZlZEhlYWx0aENhcmVQcm92aWRlciI6bnVsbCwiYXJjaGl2ZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiY29tbWlzc2lvbkhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1TS0FBIiwiY29tbWlzc2lvbk5hbWUiOiJBbm5hIiwiY29tbWlzc2lvblB1cnBvc2UiOiJWw6VyZCBvY2ggYmVoYW5kbGluZyIsImNvbW1pc3Npb25SaWdodCI6W10sImZlaWduZWRDb21taXNzaW9uIjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVByb3ZpZGVyIjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVVuaXQiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckVuZERhdGUiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEZBIiwiaGVhbHRoQ2FyZVByb3ZpZGVyTmFtZSI6IkFsZmEgUmVnaW9uZW4iLCJoZWFsdGhDYXJlUHJvdmlkZXJPcmdObyI6IjItb3JnbnItQUxGQSIsImhlYWx0aENhcmVQcm92aWRlclN0YXJ0RGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdEhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTFZDIiwiaGVhbHRoQ2FyZVVuaXROYW1lIjoiQWxmYSBWw6VyZGNlbnRyYWwiLCJoZWFsdGhDYXJlVW5pdFN0YXJ0RGF0ZSI6bnVsbCwicGhhcm1hY3lJZGVudGlmaWVyIjpudWxsfSx7ImFyY2hpdmVkSGVhbHRoQ2FyZVByb3ZpZGVyIjpudWxsLCJhcmNoaXZlZEhlYWx0aENhcmVVbml0IjpudWxsLCJjb21taXNzaW9uSHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LVNLQUEiLCJjb21taXNzaW9uTmFtZSI6IkFubmEiLCJjb21taXNzaW9uUHVycG9zZSI6IlNUQVRJU1RJSyIsImNvbW1pc3Npb25SaWdodCI6W10sImZlaWduZWRDb21taXNzaW9uIjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVByb3ZpZGVyIjpudWxsLCJmZWlnbmVkSGVhbHRoQ2FyZVVuaXQiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckVuZERhdGUiOm51bGwsImhlYWx0aENhcmVQcm92aWRlckhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEZBIiwiaGVhbHRoQ2FyZVByb3ZpZGVyTmFtZSI6IkFsZmEgUmVnaW9uZW4iLCJoZWFsdGhDYXJlUHJvdmlkZXJPcmdObyI6IjItb3JnbnItQUxGQSIsImhlYWx0aENhcmVQcm92aWRlclN0YXJ0RGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdEhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTFZDIiwiaGVhbHRoQ2FyZVVuaXROYW1lIjoiQWxmYSBWw6VyZGNlbnRyYWwiLCJoZWFsdGhDYXJlVW5pdFN0YXJ0RGF0ZSI6bnVsbCwicGhhcm1hY3lJZGVudGlmaWVyIjpudWxsfSx7ImFyY2hpdmVkSGVhbHRoQ2FyZVByb3ZpZGVyIjpudWxsLCJhcmNoaXZlZEhlYWx0aENhcmVVbml0IjpudWxsLCJjb21taXNzaW9uSHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LVNLQUEiLCJjb21taXNzaW9uTmFtZSI6IkFubmEiLCJjb21taXNzaW9uUHVycG9zZSI6IlbDpXJkIG9jaCBiZWhhbmRsaW5nIiwiY29tbWlzc2lvblJpZ2h0IjpbXSwiZmVpZ25lZENvbW1pc3Npb24iOm51bGwsImZlaWduZWRIZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImZlaWduZWRIZWFsdGhDYXJlVW5pdCI6bnVsbCwiaGVhbHRoQ2FyZVByb3ZpZGVyRW5kRGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVByb3ZpZGVySHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMRkEiLCJoZWFsdGhDYXJlUHJvdmlkZXJOYW1lIjoiQWxmYSBSZWdpb25lbiIsImhlYWx0aENhcmVQcm92aWRlck9yZ05vIjoiMi1vcmduci1BTEZBUEMiLCJoZWFsdGhDYXJlUHJvdmlkZXJTdGFydERhdGUiOm51bGwsImhlYWx0aENhcmVVbml0RW5kRGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRIc2FJZCI6IlRTVE5NVDIzMjEwMDAxNTYtQUxQQyIsImhlYWx0aENhcmVVbml0TmFtZSI6IkFsZmEgUHN5a2lhdHJpY2VudHJ1bSIsImhlYWx0aENhcmVVbml0U3RhcnREYXRlIjpudWxsLCJwaGFybWFjeUlkZW50aWZpZXIiOm51bGx9LHsiYXJjaGl2ZWRIZWFsdGhDYXJlUHJvdmlkZXIiOm51bGwsImFyY2hpdmVkSGVhbHRoQ2FyZVVuaXQiOm51bGwsImNvbW1pc3Npb25Ic2FJZCI6IlRTVE5NVDIzMjEwMDAxNTYtU0tBQSIsImNvbW1pc3Npb25OYW1lIjoiQW5uYSIsImNvbW1pc3Npb25QdXJwb3NlIjoiVsOlcmQgb2NoIGJlaGFuZGxpbmciLCJjb21taXNzaW9uUmlnaHQiOltdLCJmZWlnbmVkQ29tbWlzc2lvbiI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVQcm92aWRlciI6bnVsbCwiZmVpZ25lZEhlYWx0aENhcmVVbml0IjpudWxsLCJoZWFsdGhDYXJlUHJvdmlkZXJFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlUHJvdmlkZXJIc2FJZCI6IlRTVE5NVDIzMjEwMDAxNTYtQUxGQSIsImhlYWx0aENhcmVQcm92aWRlck5hbWUiOiJBbGZhIFJlZ2lvbmVuIiwiaGVhbHRoQ2FyZVByb3ZpZGVyT3JnTm8iOiIyLW9yZ25yLUFMRkFIQyIsImhlYWx0aENhcmVQcm92aWRlclN0YXJ0RGF0ZSI6bnVsbCwiaGVhbHRoQ2FyZVVuaXRFbmREYXRlIjpudWxsLCJoZWFsdGhDYXJlVW5pdEhzYUlkIjoiVFNUTk1UMjMyMTAwMDE1Ni1BTEhDIiwiaGVhbHRoQ2FyZVVuaXROYW1lIjoiQWxmYSBIasOkcnRjZW50cnVtIiwiaGVhbHRoQ2FyZVVuaXRTdGFydERhdGUiOm51bGwsInBoYXJtYWN5SWRlbnRpZmllciI6bnVsbH1dLCJmZWlnbmVkUGVyc29uIjpudWxsLCJnaXZlbk5hbWUiOm51bGwsImdyb3VwUHJlc2NyaXB0aW9uQ29kZSI6W10sImhlYWx0aENhcmVQcm9mZXNzaW9uYWxMaWNlbmNlIjpbXSwiaGVhbHRoQ2FyZVByb2Zlc3Npb25hbExpY2VuY2VDb2RlIjpbXSwiaGVhbHRoQ2FyZVByb2Zlc3Npb25hbExpY2VuY2VTcGVjaWFsaXR5IjpbXSwiaGVhbHRoY2FyZVByb2Zlc3Npb25hbExpY2Vuc2VJZGVudGl0eU51bWJlciI6bnVsbCwiaHNhU3lzdGVtUm9sZSI6W10sIm1pZGRsZUFuZFN1ck5hbWUiOm51bGwsIm51cnNlUHJlc2NyaXB0aW9uUmlnaHQiOltdLCJvY2N1cGF0aW9uYWxDb2RlIjpbXSwicGFUaXRsZUNvZGUiOltdLCJwZXJzb25Ic2FJZCI6IlRTVE5NVDIzMjEwMDAxNTYtU0tBQSIsInBlcnNvbmFsSWRlbnRpdHkiOm51bGwsInBlcnNvbmFsUHJlc2NyaXB0aW9uQ29kZSI6bnVsbCwicHJvdGVjdGVkUGVyc29uIjpudWxsfV19"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

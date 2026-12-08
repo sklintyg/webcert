@@ -1,0 +1,47 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/person",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "personId": "191212121212",
+          "queryCache": true
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "person": {
+            "avliden": false,
+            "efternamn": "Tolvansson",
+            "fornamn": "Tolvan",
+            "mellannamn": "TPU",
+            "personnummer": "191212121212",
+            "postadress": "Svensson, Storgatan 1, PL 1234",
+            "postnummer": "12345",
+            "postort": "Småmåla",
+            "sekretessmarkering": false,
+            "testIndicator": false
+          },
+          "status": "FOUND"
+        },
+        "rawBytes": "eyJwZXJzb24iOnsiYXZsaWRlbiI6ZmFsc2UsImVmdGVybmFtbiI6IlRvbHZhbnNzb24iLCJmb3JuYW1uIjoiVG9sdmFuIiwibWVsbGFubmFtbiI6IlRQVSIsInBlcnNvbm51bW1lciI6IjE5MTIxMjEyMTIxMiIsInBvc3RhZHJlc3MiOiJTdmVuc3NvbiwgU3RvcmdhdGFuIDEsIFBMIDEyMzQiLCJwb3N0bnVtbWVyIjoiMTIzNDUiLCJwb3N0b3J0IjoiU23DpW3DpWxhIiwic2VrcmV0ZXNzbWFya2VyaW5nIjpmYWxzZSwidGVzdEluZGljYXRvciI6ZmFsc2V9LCJzdGF0dXMiOiJGT1VORCJ9"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

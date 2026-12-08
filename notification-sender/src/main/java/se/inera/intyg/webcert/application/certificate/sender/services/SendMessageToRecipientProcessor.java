@@ -1,0 +1,82 @@
+/*
+ * Copyright (C) 2026 Inera AB (http://www.inera.se)
+ *
+ * This file is part of sklintyg (https://github.com/sklintyg).
+ *
+ * sklintyg is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * sklintyg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package se.inera.intyg.webcert.application.certificate.sender.services;
+
+import jakarta.xml.ws.WebServiceException;
+import lombok.RequiredArgsConstructor;
+import org.apache.camel.Body;
+import org.apache.camel.Header;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
+import org.springframework.oxm.UnmarshallingFailureException;
+import se.inera.intyg.webcert.application.common.Constants;
+import se.inera.intyg.webcert.application.common.exception.TemporaryException;
+import se.inera.intyg.webcert.infrastructure.intygstjanst.client.converter.SendMessageToRecipientTypeConverter;
+import se.inera.intyg.webcert.infrastructure.logging.MdcHelper;
+import se.inera.intyg.webcert.infrastructure.logging.MdcLogConstants;
+import se.riv.clinicalprocess.healthcond.certificate.sendMessageToRecipient.v2.SendMessageToRecipientResponderInterface;
+import se.riv.clinicalprocess.healthcond.certificate.sendMessageToRecipient.v2.SendMessageToRecipientResponseType;
+import se.riv.clinicalprocess.healthcond.certificate.sendMessageToRecipient.v2.SendMessageToRecipientType;
+import se.riv.clinicalprocess.healthcond.certificate.v3.ResultType;
+
+@RequiredArgsConstructor
+public class SendMessageToRecipientProcessor {
+
+  private static final Logger LOG = LoggerFactory.getLogger(SendMessageToRecipientProcessor.class);
+
+  private final SendMessageToRecipientResponderInterface sendMessageToRecipientResponder;
+  private final MdcHelper mdcHelper;
+
+  public void process(
+      @Body String xmlBody,
+      @Header(Constants.INTYGS_ID) String intygsId,
+      @Header(Constants.LOGICAL_ADDRESS) String logicalAddress)
+      throws TemporaryException {
+
+    try {
+      MDC.put(MdcLogConstants.TRACE_ID_KEY, mdcHelper.traceId());
+      MDC.put(MdcLogConstants.SPAN_ID_KEY, mdcHelper.spanId());
+      MDC.put(MdcLogConstants.EVENT_CERTIFICATE_ID, intygsId);
+      MDC.put(MdcLogConstants.EVENT_LOGICAL_ADDRESS, logicalAddress);
+
+      SendMessageToRecipientType parameters = SendMessageToRecipientTypeConverter.fromXml(xmlBody);
+      SendMessageToRecipientResponseType response =
+          sendMessageToRecipientResponder.sendMessageToRecipient(logicalAddress, parameters);
+
+      ResultType result = response.getResult();
+
+      switch (result.getResultCode()) {
+        case OK, INFO:
+          return;
+        case ERROR:
+          throw new TemporaryException(
+              "Call to sendMessageToRecipient for intyg '%s' caused an error: '%s', ErrorId: '%s'.  Will retry"
+                  .formatted(intygsId, result.getResultText(), result.getErrorId()));
+      }
+    } catch (UnmarshallingFailureException | WebServiceException e) {
+      throw new TemporaryException(
+          "Call to sendMessageToRecipient for intyg '%s' caused an error: '%s'. Will retry"
+              .formatted(intygsId, e.getMessage()),
+          e);
+    } finally {
+      MDC.clear();
+    }
+  }
+}

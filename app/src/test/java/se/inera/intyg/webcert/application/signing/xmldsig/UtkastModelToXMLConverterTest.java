@@ -1,0 +1,95 @@
+/*
+ * Copyright (C) 2026 Inera AB (http://www.inera.se)
+ *
+ * This file is part of sklintyg (https://github.com/sklintyg).
+ *
+ * sklintyg is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * sklintyg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package se.inera.intyg.webcert.application.signing.xmldsig;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.when;
+
+import java.io.IOException;
+import java.nio.charset.Charset;
+import org.apache.commons.io.IOUtils;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.util.ReflectionTestUtils;
+import se.inera.intyg.common.db.v1.rest.DbModuleApiV1;
+import se.inera.intyg.common.support.modules.converter.InternalConverterUtil;
+import se.inera.intyg.common.support.modules.converter.mapping.UnitMapperUtil;
+import se.inera.intyg.common.support.modules.converter.mapping.UnitMappingConfigLoader;
+import se.inera.intyg.common.support.modules.registry.IntygModuleRegistry;
+import se.inera.intyg.common.support.modules.registry.ModuleNotFoundException;
+import se.inera.intyg.common.support.services.BefattningService;
+import se.inera.intyg.common.ts_bas.v6.rest.TsBasModuleApiV6;
+import se.inera.intyg.common.util.integration.json.CustomObjectMapper;
+
+@ExtendWith({MockitoExtension.class, SpringExtension.class})
+@ContextConfiguration(
+    classes = {
+      BefattningService.class,
+      UnitMappingConfigLoader.class,
+      UnitMapperUtil.class,
+      InternalConverterUtil.class
+    })
+class UtkastModelToXMLConverterTest {
+
+  @Mock private IntygModuleRegistry intygModuleRegistry;
+
+  @InjectMocks private UtkastModelToXMLConverter testee;
+
+  private String jsonModel;
+
+  @Test
+  void testConvertDb() throws ModuleNotFoundException, IOException {
+    loadJsonModel("UtkastModelToXMLConverter/db.json");
+
+    DbModuleApiV1 dbModuleApiV1 = new DbModuleApiV1();
+    ReflectionTestUtils.setField(dbModuleApiV1, "objectMapper", new CustomObjectMapper());
+
+    when(intygModuleRegistry.getModuleApi(anyString(), anyString())).thenReturn(dbModuleApiV1);
+    when(intygModuleRegistry.resolveVersionFromUtlatandeJson(anyString(), anyString()))
+        .thenReturn("1.0");
+    String xml = testee.utkastToXml(jsonModel, "DB");
+    assertNotNull(xml);
+  }
+
+  @Test
+  void testConvertTsBasConcrete() throws IOException, ModuleNotFoundException {
+    loadJsonModel("UtkastModelToXMLConverter/ts-bas.json");
+
+    TsBasModuleApiV6 tsBaModuleApi = new TsBasModuleApiV6();
+    ReflectionTestUtils.setField(tsBaModuleApi, "objectMapper", new CustomObjectMapper());
+
+    when(intygModuleRegistry.getModuleApi(anyString(), anyString())).thenReturn(tsBaModuleApi);
+    when(intygModuleRegistry.resolveVersionFromUtlatandeJson(anyString(), anyString()))
+        .thenReturn("1.0");
+    String xml = testee.utkastToXml(jsonModel, "ts-bas");
+    assertNotNull(xml);
+  }
+
+  private void loadJsonModel(String s) throws IOException {
+    ClassPathResource classPathResource = new ClassPathResource(s);
+    jsonModel = IOUtils.toString(classPathResource.getInputStream(), Charset.forName("UTF-8"));
+  }
+}

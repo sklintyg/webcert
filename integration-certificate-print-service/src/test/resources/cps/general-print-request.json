@@ -1,0 +1,98 @@
+{
+  "categories": [
+    {
+      "id": "KAT_1",
+      "name": "Grund för medicinskt underlag",
+      "questions": [
+        {
+          "id": "1",
+          "name": "Intyget är baserat på",
+          "value": {
+            "type": "TEXT",
+            "text": "Undersökning av patienten"
+          },
+          "subquestions": [
+            {
+              "id": "1.1",
+              "name": "Datum för undersökning",
+              "value": {
+                "type": "TEXT",
+                "text": "2026-11-04"
+              },
+              "subquestions": []
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "name": "Behörigheter",
+          "value": {
+            "type": "LIST",
+            "list": ["Gruppbehörighet I", "Gruppbehörighet II"]
+          },
+          "subquestions": []
+        },
+        {
+          "id": "3",
+          "name": "Perioder",
+          "value": {
+            "type": "TABLE",
+            "headings": ["Från", "Till"],
+            "values": [["2026-01-01", "2026-01-31"]]
+          },
+          "subquestions": []
+        },
+        {
+          "id": "4",
+          "name": "Funktionsnedsättningar",
+          "value": {
+            "type": "LABELED_LIST",
+            "list": [
+              {
+                "type": "LABELED_TEXT",
+                "label": "Syn",
+                "text": "Inga anmärkningar"
+              }
+            ]
+          },
+          "subquestions": []
+        },
+        {
+          "id": "5",
+          "name": "Övriga upplysningar",
+          "value": {
+            "type": "LABELED_TEXT",
+            "label": "Kommentar",
+            "text": "Inget att tillägga"
+          },
+          "subquestions": []
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "name": "Läkarintyg för körkortsinnehav",
+    "fileName": "lakarintyg_for_korkortsinnehav",
+    "version": "1.0",
+    "typeId": "ts-trk1031",
+    "certificateId": "9f3c2b1a-0000-4000-8000-000000000001",
+    "signingDate": "2026-11-05T10:15:30",
+    "sentDate": "2026-11-05T10:20:00",
+    "recipientLogo": "bG9nbw==",
+    "recipientName": "Transportstyrelsen",
+    "recipientId": "TRANSP",
+    "canSendElectronically": true,
+    "applicationOrigin": "Webcert",
+    "personId": "19121212-1212",
+    "description": "Intyget används vid ansökan om körkortstillstånd.",
+    "issuerName": "Ajla Doktor",
+    "issuingUnit": "Alfa vårdcentral",
+    "unitInformation": ["Alfa vårdcentral", "Storgatan 1", "12345 Staden", "0101234567890"],
+    "generalPrintText": {
+      "leftMarginInfoText": "Intyget är utskrivet från Webcert",
+      "draftAlertInfoText": "Detta är en utskrift av ett utkast"
+    },
+    "revoked": false,
+    "watermarkText": "UTKAST"
+  }
+}

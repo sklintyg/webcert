@@ -1,0 +1,86 @@
+/*
+ * Copyright (C) 2026 Inera AB (http://www.inera.se)
+ *
+ * This file is part of sklintyg (https://github.com/sklintyg).
+ *
+ * sklintyg is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * sklintyg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package se.inera.intyg.webcert.testability.auth;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.times;
+
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
+import se.inera.intyg.webcert.application.user.WebCertUserService;
+import se.inera.intyg.webcert.application.user.dto.WebCertUser;
+import se.inera.intyg.webcert.infrastructure.security.auth.bootstrap.AuthoritiesConfigurationTestSetup;
+import se.inera.intyg.webcert.infrastructure.security.model.AuthoritiesConstants;
+import se.inera.intyg.webcert.infrastructure.security.model.Role;
+
+@MockitoSettings(strictness = Strictness.LENIENT)
+@ExtendWith(MockitoExtension.class)
+class UserRoleResourceTest extends AuthoritiesConfigurationTestSetup {
+
+  @Mock private WebCertUserService webCertUserService;
+
+  @InjectMocks private UserResource userResource;
+
+  @Captor private ArgumentCaptor<String> roleArrCaptor;
+
+  @Test
+  void testGetUserRoles() throws Exception {
+    Role role = AUTHORITIES_RESOLVER.getRole(AuthoritiesConstants.ROLE_LAKARE);
+
+    // Given
+    WebCertUser user = Mockito.mock(WebCertUser.class);
+    Map<String, Role> roleHashMap = new HashMap<>();
+    roleHashMap.put(role.getName(), role);
+
+    Mockito.when(user.getRoles()).thenReturn(roleHashMap);
+    Mockito.when(webCertUserService.getUser()).thenReturn(user);
+
+    // When
+    final Collection<String> rolesResponse = userResource.getUserRoles().getBody();
+
+    // Then
+    assertArrayEquals(new String[] {role.getName()}, rolesResponse.toArray());
+  }
+
+  @Test
+  void testSetUserRole() throws Exception {
+    // Given
+    final WebCertUser user = Mockito.mock(WebCertUser.class);
+    Mockito.when(webCertUserService.getUser()).thenReturn(user);
+
+    // When
+    userResource.setUserRole(AuthoritiesConstants.ROLE_LAKARE);
+
+    // Then
+    Mockito.verify(webCertUserService, times(1)).updateUserRole(roleArrCaptor.capture());
+    assertEquals(AuthoritiesConstants.ROLE_LAKARE, roleArrCaptor.getValue());
+  }
+}

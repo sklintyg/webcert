@@ -1,0 +1,251 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/unit",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "hsaId": "TSTNMT2321000156-ALFA"
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "unit": {
+            "address": null,
+            "businessClassification": [],
+            "businessType": [],
+            "careType": [],
+            "countyCode": null,
+            "countyName": null,
+            "feignedUnit": null,
+            "geographicalCoordinatesRt90": null,
+            "geographicalCoordinatesSweref99": null,
+            "location": null,
+            "mail": null,
+            "management": [],
+            "municipalityCode": null,
+            "municipalityName": null,
+            "postalAddress": [],
+            "postalCode": null,
+            "telephoneNumber": [],
+            "unitEndDate": null,
+            "unitHsaId": "TSTNMT2321000156-ALFA",
+            "unitName": "Alfa Regionen",
+            "unitStartDate": null
+          }
+        },
+        "rawBytes": "eyJ1bml0Ijp7ImFkZHJlc3MiOm51bGwsImJ1c2luZXNzQ2xhc3NpZmljYXRpb24iOltdLCJidXNpbmVzc1R5cGUiOltdLCJjYXJlVHlwZSI6W10sImNvdW50eUNvZGUiOm51bGwsImNvdW50eU5hbWUiOm51bGwsImZlaWduZWRVbml0IjpudWxsLCJnZW9ncmFwaGljYWxDb29yZGluYXRlc1J0OTAiOm51bGwsImdlb2dyYXBoaWNhbENvb3JkaW5hdGVzU3dlcmVmOTkiOm51bGwsImxvY2F0aW9uIjpudWxsLCJtYWlsIjpudWxsLCJtYW5hZ2VtZW50IjpbXSwibXVuaWNpcGFsaXR5Q29kZSI6bnVsbCwibXVuaWNpcGFsaXR5TmFtZSI6bnVsbCwicG9zdGFsQWRkcmVzcyI6W10sInBvc3RhbENvZGUiOm51bGwsInRlbGVwaG9uZU51bWJlciI6W10sInVuaXRFbmREYXRlIjpudWxsLCJ1bml0SHNhSWQiOiJUU1ROTVQyMzIxMDAwMTU2LUFMRkEiLCJ1bml0TmFtZSI6IkFsZmEgUmVnaW9uZW4iLCJ1bml0U3RhcnREYXRlIjpudWxsfX0="
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/person",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "personId": "191212121212",
+          "queryCache": true
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "person": {
+            "avliden": false,
+            "efternamn": "Tolvansson",
+            "fornamn": "Tolvan",
+            "mellannamn": "TPU",
+            "personnummer": "191212121212",
+            "postadress": "Svensson, Storgatan 1, PL 1234",
+            "postnummer": "12345",
+            "postort": "Småmåla",
+            "sekretessmarkering": false,
+            "testIndicator": false
+          },
+          "status": "FOUND"
+        },
+        "rawBytes": "eyJwZXJzb24iOnsiYXZsaWRlbiI6ZmFsc2UsImVmdGVybmFtbiI6IlRvbHZhbnNzb24iLCJmb3JuYW1uIjoiVG9sdmFuIiwibWVsbGFubmFtbiI6IlRQVSIsInBlcnNvbm51bW1lciI6IjE5MTIxMjEyMTIxMiIsInBvc3RhZHJlc3MiOiJTdmVuc3NvbiwgU3RvcmdhdGFuIDEsIFBMIDEyMzQiLCJwb3N0bnVtbWVyIjoiMTIzNDUiLCJwb3N0b3J0IjoiU23DpW3DpWxhIiwic2VrcmV0ZXNzbWFya2VyaW5nIjpmYWxzZSwidGVzdEluZGljYXRvciI6ZmFsc2V9LCJzdGF0dXMiOiJGT1VORCJ9"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/persons",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "personIds": [
+            "194011306125",
+            "194111299055"
+          ],
+          "queryCache": true
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "persons": [
+            {
+              "person": {
+                "avliden": false,
+                "efternamn": "Andersson",
+                "fornamn": "Athena",
+                "mellannamn": "React",
+                "personnummer": "194011306125",
+                "postadress": "Grekstigen 90",
+                "postnummer": "65340",
+                "postort": "Karlstad",
+                "sekretessmarkering": false,
+                "testIndicator": false
+              },
+              "status": "FOUND"
+            },
+            {
+              "person": {
+                "avliden": true,
+                "efternamn": "Abrahamsson",
+                "fornamn": "Atlas",
+                "mellannamn": "React",
+                "personnummer": "194111299055",
+                "postadress": "Avlidengatan 456",
+                "postnummer": "65340",
+                "postort": "Karlstad",
+                "sekretessmarkering": false,
+                "testIndicator": false
+              },
+              "status": "FOUND"
+            }
+          ]
+        },
+        "rawBytes": "eyJwZXJzb25zIjpbeyJwZXJzb24iOnsiYXZsaWRlbiI6ZmFsc2UsImVmdGVybmFtbiI6IkFuZGVyc3NvbiIsImZvcm5hbW4iOiJBdGhlbmEiLCJtZWxsYW5uYW1uIjoiUmVhY3QiLCJwZXJzb25udW1tZXIiOiIxOTQwMTEzMDYxMjUiLCJwb3N0YWRyZXNzIjoiR3Jla3N0aWdlbiA5MCIsInBvc3RudW1tZXIiOiI2NTM0MCIsInBvc3RvcnQiOiJLYXJsc3RhZCIsInNla3JldGVzc21hcmtlcmluZyI6ZmFsc2UsInRlc3RJbmRpY2F0b3IiOmZhbHNlfSwic3RhdHVzIjoiRk9VTkQifSx7InBlcnNvbiI6eyJhdmxpZGVuIjp0cnVlLCJlZnRlcm5hbW4iOiJBYnJhaGFtc3NvbiIsImZvcm5hbW4iOiJBdGxhcyIsIm1lbGxhbm5hbW4iOiJSZWFjdCIsInBlcnNvbm51bW1lciI6IjE5NDExMTI5OTA1NSIsInBvc3RhZHJlc3MiOiJBdmxpZGVuZ2F0YW4gNDU2IiwicG9zdG51bW1lciI6IjY1MzQwIiwicG9zdG9ydCI6IkthcmxzdGFkIiwic2VrcmV0ZXNzbWFya2VyaW5nIjpmYWxzZSwidGVzdEluZGljYXRvciI6ZmFsc2V9LCJzdGF0dXMiOiJGT1VORCJ9XX0="
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/v1/persons",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "personIds": [
+            "194011306125",
+            "194111299055",
+            "191212121212"
+          ],
+          "queryCache": true
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "persons": [
+            {
+              "person": {
+                "avliden": false,
+                "efternamn": "Andersson",
+                "fornamn": "Athena",
+                "mellannamn": "React",
+                "personnummer": "194011306125",
+                "postadress": "Grekstigen 90",
+                "postnummer": "65340",
+                "postort": "Karlstad",
+                "sekretessmarkering": false,
+                "testIndicator": false
+              },
+              "status": "FOUND"
+            },
+            {
+              "person": {
+                "avliden": true,
+                "efternamn": "Abrahamsson",
+                "fornamn": "Atlas",
+                "mellannamn": "React",
+                "personnummer": "194111299055",
+                "postadress": "Avlidengatan 456",
+                "postnummer": "65340",
+                "postort": "Karlstad",
+                "sekretessmarkering": false,
+                "testIndicator": false
+              },
+              "status": "FOUND"
+            },
+            {
+              "person": {
+                "avliden": false,
+                "efternamn": "Tolvansson",
+                "fornamn": "Tolvan",
+                "mellannamn": "TPU",
+                "personnummer": "191212121212",
+                "postadress": "Svensson, Storgatan 1, PL 1234",
+                "postnummer": "12345",
+                "postort": "Småmåla",
+                "sekretessmarkering": false,
+                "testIndicator": false
+              },
+              "status": "FOUND"
+            }
+          ]
+        },
+        "rawBytes": "eyJwZXJzb25zIjpbeyJwZXJzb24iOnsiYXZsaWRlbiI6ZmFsc2UsImVmdGVybmFtbiI6IkFuZGVyc3NvbiIsImZvcm5hbW4iOiJBdGhlbmEiLCJtZWxsYW5uYW1uIjoiUmVhY3QiLCJwZXJzb25udW1tZXIiOiIxOTQwMTEzMDYxMjUiLCJwb3N0YWRyZXNzIjoiR3Jla3N0aWdlbiA5MCIsInBvc3RudW1tZXIiOiI2NTM0MCIsInBvc3RvcnQiOiJLYXJsc3RhZCIsInNla3JldGVzc21hcmtlcmluZyI6ZmFsc2UsInRlc3RJbmRpY2F0b3IiOmZhbHNlfSwic3RhdHVzIjoiRk9VTkQifSx7InBlcnNvbiI6eyJhdmxpZGVuIjp0cnVlLCJlZnRlcm5hbW4iOiJBYnJhaGFtc3NvbiIsImZvcm5hbW4iOiJBdGxhcyIsIm1lbGxhbm5hbW4iOiJSZWFjdCIsInBlcnNvbm51bW1lciI6IjE5NDExMTI5OTA1NSIsInBvc3RhZHJlc3MiOiJBdmxpZGVuZ2F0YW4gNDU2IiwicG9zdG51bW1lciI6IjY1MzQwIiwicG9zdG9ydCI6IkthcmxzdGFkIiwic2VrcmV0ZXNzbWFya2VyaW5nIjpmYWxzZSwidGVzdEluZGljYXRvciI6ZmFsc2V9LCJzdGF0dXMiOiJGT1VORCJ9LHsicGVyc29uIjp7ImF2bGlkZW4iOmZhbHNlLCJlZnRlcm5hbW4iOiJUb2x2YW5zc29uIiwiZm9ybmFtbiI6IlRvbHZhbiIsIm1lbGxhbm5hbW4iOiJUUFUiLCJwZXJzb25udW1tZXIiOiIxOTEyMTIxMjEyMTIiLCJwb3N0YWRyZXNzIjoiU3ZlbnNzb24sIFN0b3JnYXRhbiAxLCBQTCAxMjM0IiwicG9zdG51bW1lciI6IjEyMzQ1IiwicG9zdG9ydCI6IlNtw6Vtw6VsYSIsInNla3JldGVzc21hcmtlcmluZyI6ZmFsc2UsInRlc3RJbmRpY2F0b3IiOmZhbHNlfSwic3RhdHVzIjoiRk9VTkQifV19"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

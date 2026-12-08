@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<verification-metadata xmlns="https://schema.gradle.org/dependency-verification" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://schema.gradle.org/dependency-verification https://schema.gradle.org/dependency-verification/dependency-verification-1.3.xsd">
+   <configuration>
+      <verify-metadata>true</verify-metadata>
+      <verify-signatures>false</verify-signatures>
+      <trusted-artifacts>
+         <trust group="^(?!org[.](nodejs|npmjs)$).*$" regex="true" reason="Only node and pnpm, which the frontend build downloads, are verified (app/build.gradle)"/>
+      </trusted-artifacts>
+   </configuration>
+   <components>
+      <component group="org.nodejs" name="node" version="22.20.0">
+         <artifact name="node-22.20.0-aix-ppc64.tar.gz">
+            <sha256 value="6a37b948ef73ae3f9d9ab6eeb4991b8ae4fc09165e1ae967acb0e8467c8ba419" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+         <artifact name="node-22.20.0-darwin-arm64.tar.gz">
+            <sha256 value="cc04a76a09f79290194c0646f48fec40354d88969bec467789a5d55dd097f949" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+         <artifact name="node-22.20.0-darwin-x64.tar.gz">
+            <sha256 value="00df9c5df3e4ec6848c26b70fb47bf96492f342f4bed6b17f12d99b3a45eeecc" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+         <artifact name="node-22.20.0-linux-arm64.tar.gz">
+            <sha256 value="4181609e03dcb9880e7e5bf956061ecc0503c77a480c6631d868cb1f65a2c7dd" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+         <artifact name="node-22.20.0-linux-armv7l.tar.gz">
+            <sha256 value="607380e96e1543c5ca6dc8a9f5575181b2855b8769fb31d646ef9cf27224f300" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+         <artifact name="node-22.20.0-linux-ppc64le.tar.gz">
+            <sha256 value="f96e25a3ef6cbaa992c9bdccaf18684d12fbcbc9751bf0a85407715641f1930e" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+         <artifact name="node-22.20.0-linux-s390x.tar.gz">
+            <sha256 value="53471055edba3c4f2d3a7d8d0a61b43a7b193715791c4ad01a47d99863b98980" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+         <artifact name="node-22.20.0-linux-x64.tar.gz">
+            <sha256 value="eeaccb0378b79406f2208e8b37a62479c70595e20be6b659125eb77dd1ab2a29" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+         <artifact name="node-22.20.0-win-arm64.zip">
+            <sha256 value="b12919e609b4fa1176ba8a155b49f761419a0c7cc97b42e6be09874a3f760ab6" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+         <artifact name="node-22.20.0-win-x64.zip">
+            <sha256 value="bb819d6eb8f5bfda294bbc83a7e4ec6539da67c4233d54b0d655b9248b15e29d" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+         <artifact name="node-22.20.0-win-x86.zip">
+            <sha256 value="b46cf58bae2925d1122975dc758063928eca7b6a28c676bf500ad11599d7fa03" origin="nodejs.org/dist/v22.20.0/SHASUMS256.txt, its signature (SHASUMS256.txt.asc) verified with node release key C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C"/>
+         </artifact>
+      </component>
+      <component group="org.npmjs" name="pnpm" version="9.11.0">
+         <artifact name="pnpm-9.11.0.tgz">
+            <sha512 value="0a203ffaed5a3f63242cd064c8fb5892366c103e328079318f78062f24ea8c9d50bc6a47aa3567cabefd824d170e78fa2745ed1f16b132e16436146b7688f19b" origin="registry.npmjs.org/pnpm/9.11.0 dist.integrity, its registry signature verified with npm key SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA"/>
+         </artifact>
+      </component>
+   </components>
+</verification-metadata>

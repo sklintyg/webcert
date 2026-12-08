@@ -30,9 +30,9 @@
 
   <context:annotation-config/>
 
-  <bean id="processNotificationRequestRouteBuilder" class="se.inera.intyg.webcert.notification_sender.notifications.routes.NotificationRouteBuilder"/>
+  <bean id="processNotificationRequestRouteBuilder" class="se.inera.intyg.webcert.application.notification.sender.routes.NotificationRouteBuilder"/>
 
-  <bean id="notificationAggregator" class="se.inera.intyg.webcert.notification_sender.notifications.services.NotificationAggregator"/>
+  <bean id="notificationAggregator" class="se.inera.intyg.webcert.application.notification.sender.services.NotificationAggregator"/>
 
   <camel:camelContext id="webcertNotification">
     <camel:routeBuilder ref="processNotificationRequestRouteBuilder"/>

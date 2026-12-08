@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number'] {
+    -webkit-appearance: none;
+    margin: 0;
+    -moz-appearance: textfield !important;
+  }
+}
+
+/* The text colour and fonts of IDS 1177-admin for bare links and headings, in light and dark mode
+   as IDS scopes its own base rules. :where() keeps them as specific as an element rule, so a class
+   still wins. */
+:where(.ids--light, .ids--dark) a {
+  color: var(--ids-color-interactive-text-default);
+}
+
+:where(.ids--light, .ids--dark) h1,
+:where(.ids--light, .ids--dark) h2,
+:where(.ids--light, .ids--dark) h3,
+:where(.ids--light, .ids--dark) h4,
+:where(.ids--light, .ids--dark) h5,
+:where(.ids--light, .ids--dark) h6 {
+  color: var(--ids-color-surface-text-on-default);
+  font-family: var(--ids-font-family-heading), sans-serif;
+}
+
+input:disabled + label,
+input:disabled::placeholder {
+  font-style: italic;
+}
+
+.box-shadow {
+  box-shadow:
+    0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+    0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+}
+
+img {
+  max-width: 100%;
+}
+
+.__react_component_tooltip.show {
+  opacity: 1 !important;
+}
+
+.react-datepicker-popper {
+  z-index: 100 !important;
+}
+
+.react-datepicker-popper[data-popper-reference-hidden] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* The spinner's backdrop (SpinnerBackdrop.tsx) covers the whole page, the IDS header included,
+   while a certificate loads or is acted on, so the user cannot leave it midway; the page under it
+   is inert, so the keyboard cannot reach it either. It takes IDS's
+   overlay z-index: above the headers, below the dialogs, tooltips and toasts.
+   It is not IDS's overlay, whose contrast with the spinner's text is too low, but the former
+   inera-core-css ic-backdrop and iu-flex-center classes, their declarations copied here verbatim
+   but the z-index. */
+.wc-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--IDS-Z-OVERLAYS);
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The header, its nav, the patient header, the page content and the footer are full width up to
+   1920px, as Rehabstöd's, rather than IDS's 1280px. All of them take IDS's page width token, set here
+   on them alone. The certificate page's top bar above the patient header takes it too, so it lines up
+   with both (CertificateHeader.tsx). The content's containers under the IDS header, .wc-container,
+   take the box the headers' inner boxes take, IDS's side padding with its breakpoint included, so
+   their edges line up at every width. The start page, under the IDS header, takes .wc-container too,
+   and its IDS footer's inner boxes take the same token and padding, so they line up with the header
+   above. /welcome, which has no IDS header, keeps a 1440px box by Tailwind (Welcome.tsx). */
+header.ids-header-1177-admin,
+.ids-header-patient,
+.wc-certificate-top-bar,
+.wc-container,
+footer.ids-footer-1177-admin {
+  --IDS__MAX-WIDTH: 120rem;
+}
+
+/* The header's skip link is as wide as the header. IDS sizes it by its container token, which
+   :root sets from its own page width, 1280px, so it does not follow the page width set above. The
+   skip link is the only one in the header to take it. */
+header.ids-header-1177-admin {
+  --IDS__CONTAINER-MAX-WIDTH: var(--IDS__MAX-WIDTH);
+}
+
+/* The patient header lies flat on the page, without IDS's elevation shadow. IDS has no prop for it
+   but collapse, which hides the info and the buttons too. The class is doubled so the rule wins
+   over IDS's whichever stylesheet loads last. */
+.ids-header-patient.ids-header-patient {
+  box-shadow: none;
+}
+
+/* On the certificate page (CertificateInfo.tsx), the certificate name sits 0.9rem under the top
+   bar rather than IDS's 1.25rem. On it and on the patient view, the name is set as ids-heading-s
+   rather than IDS's heading-xs. The name is IDS's span, which takes no class, so the rule copies
+   ids-heading-s's tokens; IDS keeps its line height with !important. Both selectors outrank IDS's,
+   whichever stylesheet loads last. */
+.wc-certificate-patient-header.ids-header-patient .ids-patient-header__inner.ids-patient-header__inner {
+  padding-top: 0.9rem;
+}
+
+/* Above 1240px, the certificate page's buttons keep at least 100px from the certificate name; they
+   wrap rather than close in on it. At 1240px and below, IDS's own gap is left, so the buttons keep
+   their room on a narrow screen. */
+@media (min-width: 1240.1px) {
+  .wc-certificate-patient-header.ids-header-patient .ids-patient-header__inner.ids-patient-header__inner {
+    column-gap: 6.25rem;
+  }
+}
+
+/* A long name or patient line wraps within the patient header rather than pushing the buttons out
+   of it. IDS keeps the name and the patient line at their full width (the id's flex-shrink: 0, the
+   patient line's nowrap), so the content may shrink, and the text breaks, mid-word if it must. The
+   class is doubled to outrank IDS's, whichever stylesheet loads last. */
+.ids-header-patient.ids-header-patient .ids-header-patient__content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ids-header-patient.ids-header-patient .ids-header-patient__id {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.ids-header-patient.ids-header-patient .ids-header-patient__name,
+.ids-header-patient.ids-header-patient .ids-header-patient__ssn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ids-header-patient.ids-header-patient .ids-header-patient__name.ids-header-patient__name {
+  font-size: var(--ids-font-size-heading-s);
+  letter-spacing: var(--ids-font-letter-spacing-heading-s);
+  font-weight: var(--ids-font-weight-heading-s);
+}
+
+/* The shorthand padding leaves the vertical padding to the classes beside it: ids-pt-5 and
+   ids-pb-5 outrank this rule. */
+.wc-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--IDS__MAX-WIDTH);
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--IDS__CONTAINER-PADDING);
+}
+
+/* A notice's .wc-container is the content of an InfoBox alert, whose own side padding (Tailwind's
+   px-2, !important) and thin side borders would set its text inside the headers' edges. The alert
+   gives them up so the container's padding alone sets the edge; !important, for px-2, and to win
+   the tie with IDS's per-type border. */
+.ids-alert:has(> .wc-container) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  border-left-width: 0 !important;
+  border-right-width: 0 !important;
+}
+
+/* IDS caps the header avatar at 18rem, which cuts a long unit line off and with it "(Inaktiv)" at
+   its end. Its own token lets it grow to all the room the header leaves it on desktop: the page
+   less the logo, the brand, "Om Webcert" and the paddings. */
+.ids-header-1177-admin-avatar {
+  --IDS-HEADER-1177-ADMIN-AVATAR__MAX-WIDTH: calc(100vw - 30rem);
+}
+
+/* An inactive unit's line on the avatar and the mobile avatar ends with a bold "(Inaktiv)".
+   IDS takes the line as a string and puts it in the line's title too, so the bold part is added
+   here, on IDS's unit line, by WebcertHeaderUser's inactiveUnitClassName. */
+.wc-avatar--inactive-unit .ids-header-1177-admin-avatar__unit::after,
+.wc-avatar--inactive-unit .ids-header-1177-admin-avatar-mobile__unit::after {
+  content: ' (Inaktiv)';
+  font-weight: 700;
+}

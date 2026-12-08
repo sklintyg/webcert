@@ -15,11 +15,6 @@ node_modules
 bower_components
 target
 activemq-data
-web/node_modules/
-web/src/main/webapp/js/coverage/
-web/src/main/webapp/app/webcert.css
-web/src/test/js/coverage/
-web/src/test/coverage/
 build
 .gradle
 node-v*
@@ -30,11 +25,18 @@ typings.json
 out
 test/reports
 
-### Generated AI resources ###
-# Published by .ai-resources/sync.sh (team) and .github/scripts/sync-local-skills.sh (local).
-# Every file in these paths is a copy - edit the source, never the copy. See AGENTS.md.
-/.github/copilot-instructions.md
-/.github/agents/
-/.github/skills/
-/.claude/agents/
-/.claude/skills/
+/.claude/settings.local.json
+/.claude/memory/
+/.claude/worktrees/
+
+### Claude Code ###
+# The team's rules, skills and agents that .ai-resources/sync.sh publishes into .claude/ are
+# excluded per clone, in .git/info/exclude, name by name — so this repository's own, in the
+# same directories, stay tracked. See CLAUDE.md.
+
+# The increment workflow's working files: records and per-increment logs. What must outlive
+# an increment goes into the commit message and the pull request.
+/.increments/
+
+# The frontend bundle, which Vite writes there for :app:processResources (frontend/vite.config.ts).
+/app/src/main/resources/static/

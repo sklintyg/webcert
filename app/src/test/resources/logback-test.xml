@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  ~ Copyright (C) 2025 Inera AB (http://www.inera.se)
+  ~
+  ~ This file is part of sklintyg (https://github.com/sklintyg).
+  ~
+  ~ sklintyg is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ sklintyg is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<configuration>
+
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+      <layout class="se.inera.intyg.webcert.infrastructure.logging.PatternLayoutWithUserContext">
+        <param name="Pattern" value="%date{ISO8601} %session %user %selectedCareUnit - %msg%n" />
+      </layout>
+    </encoder>
+  </appender>
+
+  <logger name="org.springframework" level="error" />
+
+  <logger name="org.hibernate" level="error" />
+
+  <logger name="org.apache.cxf.services" level="error" />
+  
+  <logger name="se.inera.intyg.webcert.testability" level="debug" />
+
+  <logger name="se.inera.intyg.webcert.infrastructure" level="debug" />
+  <logger name="se.inera.intyg.webcert.application" level="debug" />
+  <logger name="se.inera.intyg.common.support.modules" level="debug" />
+
+  <root>
+    <level value="error" />
+    <appender-ref ref="STDOUT" />
+  </root>
+</configuration>

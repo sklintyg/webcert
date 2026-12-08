@@ -1,0 +1,65 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/inera-certificate/internalapi/certificatelist/certificates/doctor",
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "civicRegistrationNumber": "",
+          "hsaId": "TSTNMT2321000156-DRAA",
+          "orderAscending": false,
+          "orderBy": "signedDate",
+          "pageSize": -1,
+          "startFrom": 0,
+          "toDate": null,
+          "types": [
+            "ag7804",
+            "ag114",
+            "luse",
+            "tstrk1009",
+            "af00213",
+            "luae_na",
+            "af00251",
+            "luae_fs",
+            "ts-diabetes",
+            "fk7263",
+            "tstrk1062",
+            "ts-bas",
+            "db",
+            "lisjp",
+            "doi"
+          ],
+          "unitIds": [
+            "TSTNMT2321000156-ALPC",
+            "TSTNMT2321000156-ALBM",
+            "TSTNMT2321000156-ALPM"
+          ]
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "contentType": "application/json",
+        "type": "JSON",
+        "json": {
+          "certificates": [],
+          "errorFromIT": false,
+          "totalCount": 0
+        },
+        "rawBytes": "eyJjZXJ0aWZpY2F0ZXMiOltdLCJlcnJvckZyb21JVCI6ZmFsc2UsInRvdGFsQ291bnQiOjB9"
+      }
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

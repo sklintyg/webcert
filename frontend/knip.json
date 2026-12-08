@@ -1,0 +1,4 @@
+{
+  "ignore": ["**/*/mockServiceWorker.js"],
+  "ignoreDependencies": ["caniuse-lite", "@inera/ids-design"]
+}

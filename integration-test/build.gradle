@@ -1,0 +1,88 @@
+// The integration suite: the application started in-process against MySQL, Redis, ActiveMQ and
+// MockServer in Testcontainers (docs/integration-test/plan-integration-test.md). It is not an
+// adapter: app does not take it, and it takes app as a test dependency only. `build` does not run
+// it; the gate and Jenkins name `integrationtest`, and it needs a Docker host (Podman locally).
+
+dependencies {
+    testImplementation project(':app')
+
+    // The connection details PlatformIT reads; app has them on its runtime classpath only.
+    testImplementation 'org.springframework.boot:spring-boot-activemq'
+    testImplementation 'org.springframework.boot:spring-boot-data-redis'
+    // The handler mapping the port matrix reads; app has it on its runtime classpath only.
+    testImplementation 'org.springframework:spring-webmvc'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+    testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+    testImplementation 'org.testcontainers:testcontainers-activemq'
+    testImplementation 'org.testcontainers:testcontainers-mockserver'
+    testImplementation 'org.testcontainers:testcontainers-mysql'
+    // The browser tests (docs/browser-tests/plan-browser-tests.md).
+    testImplementation 'com.microsoft.playwright:playwright'
+    // The accessibility scan, AxeScanIT (the plan's phase 5): intyg-test-axe's version, which
+    // intyg-bom does not manage.
+    testImplementation 'com.deque.html.axe-core:playwright:4.11.0'
+}
+
+// -PexcludeTags=browser leaves the browser tests out, for a fast local loop; a comma list leaves
+// out several tags.
+def excludedTags = providers.gradleProperty('excludeTags')
+        .map { it.split(',')*.trim().findAll { !it.isEmpty() } }
+        .getOrElse([])
+
+def applicationDir = "${rootProject.projectDir}/devops/dev"
+
+test {
+    enabled = false
+}
+
+// The one browser the browser tests launch: full Chromium (channel "chromium", BrowserTestSupport),
+// without the headless shell, which they do not use. Playwright.create() would otherwise install
+// every browser of its version, Firefox and WebKit too; the suite tells it not to, below.
+def installChromium = tasks.register('installPlaywrightChromium', JavaExec) {
+    description = 'Installs the Chromium the browser tests launch, and no other browser.'
+    classpath = sourceSets.integrationTest.runtimeClasspath
+    mainClass = 'com.microsoft.playwright.CLI'
+    args 'install', '--no-shell', 'chromium'
+    onlyIf('the browser tests run') { !excludedTags.contains('browser') }
+}
+
+testing {
+    suites {
+        integrationTest(JvmTestSuite) {
+            useJUnitJupiter()
+
+            sources {
+                java {
+                    srcDirs = ['src/test/java']
+                }
+                resources {
+                    srcDirs = ['src/test/resources']
+                }
+            }
+            configurations {
+                integrationTestAnnotationProcessor.extendsFrom testAnnotationProcessor
+                integrationTestImplementation.extendsFrom testImplementation
+                integrationTestCompileOnly.extendsFrom testCompileOnly
+            }
+            targets.all {
+                testTask.configure {
+                    shouldRunAfter(test)
+                    // Never taken from the build cache: a hit would pass the suite without
+                    // starting the containers it runs against, which are not its inputs.
+                    outputs.doNotCacheIf('its containers are not inputs') { true }
+                    options { excludeTags(*excludedTags) }
+                    // Chromium comes from installPlaywrightChromium, not Playwright.create().
+                    dependsOn(installChromium)
+                    environment 'PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD', '1'
+                    // Where the browser tests leave a HAR and a screenshot of each test.
+                    systemProperty 'browser-tests.output',
+                            layout.buildDirectory.dir('browser-tests').get().asFile.path
+                    // bootRun's configuration (app/build.gradle): devops/dev's properties and files.
+                    systemProperty 'spring.config.additional-location', "file:${applicationDir}/config/"
+                    systemProperty 'application.dir', applicationDir
+                }
+            }
+        }
+    }
+}
