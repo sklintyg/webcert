@@ -67,7 +67,7 @@
     "eslint-config-react-test": "workspace:*",
     "eslint-plugin-deprecation": "^2.0.0",
     "faker": "5.5.3",
-    "happy-dom": "20.14.5",
+    "happy-dom": "21.0.4",
     "knip": "^5.64.1",
     "postcss": "^8.5.6",
     "prettier": "^3.1.1",
