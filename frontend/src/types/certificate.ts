@@ -298,6 +298,7 @@ export interface ConfigUeCheckboxDateRangeList extends CertificateDataConfig {
   label?: string
   previousDateRangeText?: string
   hideWorkingHours: boolean
+  hideSickLeavePeriodWarning?: boolean
   min?: string
   max?: string
 }

@@ -21,6 +21,9 @@ const setViewportWidth = (width: number) => {
   window.happyDOM.setViewport({ width })
 }
 
+// The period's date row, which places Fr.o.m and t.o.m, and the row that places it beside or under the checkbox.
+const periodRows = () => ({ dates: screen.getByTestId('EN_FJARDEDEL-dates'), row: screen.getByTestId('EN_FJARDEDEL-period') })
+
 const DateRangePickerWrapper = ({ value, ...props }: Omit<ComponentProps<typeof UeCheckboxDateRangeListField>, 'onChange'>) => {
   const [val, setValue] = useState<ValueDateRange>(value)
 
@@ -62,9 +65,10 @@ describe('Date range picker', () => {
     expect(() => renderDefaultComponent()).not.toThrow()
   })
 
-  it("keeps the period's label on one line where the row shrinks it", () => {
+  it("wraps the period's label 24 px before Fr.o.m rather than push the date fields out of the row", () => {
     renderDefaultComponent()
-    expect(screen.getByText('25 procent')).toHaveStyle({ whiteSpace: 'nowrap' })
+    expect(screen.getByText('25 procent')).toHaveStyle({ whiteSpace: 'pre-wrap' })
+    expect(periodRows().row).toHaveStyle({ columnGap: '1.5rem' })
   })
 
   it('sizes each date field to a full date beside its calendar button, not to half the row', () => {
@@ -76,11 +80,18 @@ describe('Date range picker', () => {
     }
   })
 
-  it("stacks the date fields at 1284 px, where beside each other they would crowd the period's label", () => {
-    setViewportWidth(1284)
+  it("makes the period's row a left-aligned column at 1279 px, the date fields under the checkbox in a wrapping row", () => {
+    setViewportWidth(1279)
     renderDefaultComponent()
-    // eslint-disable-next-line testing-library/no-node-access -- the grid that places the two date fields has no role
-    expect(document.getElementById('fromWrapper')?.parentElement).toHaveStyle({ gridTemplateColumns: '1fr' })
+    const { dates, row } = periodRows()
+    expect(row).toHaveStyle({ flexDirection: 'column', alignItems: 'flex-start' })
+    expect(dates).toHaveStyle({ display: 'flex', flexWrap: 'wrap' })
+  })
+
+  it("keeps the date fields beside the period's checkbox at 1280 px", () => {
+    setViewportWidth(1280)
+    renderDefaultComponent()
+    expect(periodRows().row).not.toHaveStyle({ flexDirection: 'column' })
   })
 
   it('Fr.o.m has a valid value after checkbox is clicked', async () => {

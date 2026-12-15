@@ -133,6 +133,30 @@ class GeneralPrintRequestJsonTest {
   }
 
   @Test
+  void shallWriteAQuestionsHeaderAsHeader() {
+    final var question =
+        GeneralPrintQuestion.builder()
+            .id("1")
+            .header("Rubrik")
+            .name("Fråga")
+            .value(new GeneralPrintValue.Text("Svar"))
+            .subquestions(List.of())
+            .build();
+
+    final JsonNode node = mapper.valueToTree(question);
+
+    assertEquals(mapper.readTree("\"Rubrik\""), node.get("header"), node.toString());
+  }
+
+  @Test
+  void shallOmitANullHeader() {
+    final JsonNode node =
+        mapper.valueToTree(question("1", "Fråga", new GeneralPrintValue.Text("Svar"), List.of()));
+
+    assertFalse(node.has("header"), node.toString());
+  }
+
+  @Test
   void shallOmitNullMetadataFields() {
     final var request =
         GeneralPrintRequest.builder()

@@ -164,7 +164,8 @@ class CommonCertificateGeneralPrintTest {
                         CATEGORY_ID,
                         "Kategorin",
                         List.of(
-                            new PrintQuestion(QUESTION_ID, "Frågan", new Text("Ja"), List.of())))),
+                            new PrintQuestion(
+                                QUESTION_ID, null, "Frågan", new Text("Ja"), List.of())))),
                 job.getValue().categories()),
         () -> assertEquals(LAST_PAGE_TEXT, metadata.description()),
         () -> assertEquals(SIGNING_DATE, metadata.signed()),
@@ -522,11 +523,13 @@ class CommonCertificateGeneralPrintTest {
             List.of(
                 new PrintQuestion(
                     WISHES_TO_SHARE_DIAGNOSIS_ID,
+                    null,
                     "Önskar patienten förmedla diagnos?",
                     wishesToShareDiagnosis,
                     List.of()),
-                new PrintQuestion(DIAGNOSES_ID, "Diagnoser", diagnoses, List.of()),
-                new PrintQuestion(OTHER_QUESTION_ID, "Övrig fråga", otherQuestion, List.of()))));
+                new PrintQuestion(DIAGNOSES_ID, null, "Diagnoser", diagnoses, List.of()),
+                new PrintQuestion(
+                    OTHER_QUESTION_ID, null, "Övrig fråga", otherQuestion, List.of()))));
   }
 
   /**

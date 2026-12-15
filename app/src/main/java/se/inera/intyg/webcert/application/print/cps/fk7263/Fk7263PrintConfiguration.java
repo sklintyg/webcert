@@ -38,7 +38,9 @@ import se.inera.intyg.webcert.application.print.cps.port.CpsIntegration;
  * {@link CommonCertificateGeneralPrint} bean. It is active from {@code
  * certificateprintservice.fk7263.v1_0.active.from}, which has no default: Webcert does not start
  * without it. fk7263's module has no texts to read, so the last page's text is the fixed text of
- * {@link Fk7263EntryPoint#MODULE_DETAILED_DESCRIPTION}.
+ * {@link Fk7263EntryPoint#MODULE_DETAILED_DESCRIPTION}. The print is wrapped in an {@link
+ * Fk7263CpsPrint}, which folds the fields as intygstjänst holds them before the general print reads
+ * the model.
  */
 @Configuration(proxyBeanMethods = false)
 public class Fk7263PrintConfiguration {
@@ -51,19 +53,20 @@ public class Fk7263PrintConfiguration {
       CertificateModelReader reader,
       CpsIntegration cpsIntegration,
       DynamicLinkService dynamicLinkService) {
-    return new CommonCertificateGeneralPrint(
-        new CommonCertificateGeneralPrint.Definition(
-            Fk7263EntryPoint.MODULE_ID,
-            "1.0",
-            Fk7263Recipient.FORSAKRINGSKASSAN,
-            new LastPageText.Fixed(Fk7263EntryPoint.MODULE_DETAILED_DESCRIPTION),
-            activeFrom,
-            GeneralPrintTexts.NONE,
-            null),
-        moduleRegistry,
-        typeAheadProvider,
-        reader,
-        cpsIntegration,
-        dynamicLinkService);
+    return new Fk7263CpsPrint(
+        new CommonCertificateGeneralPrint(
+            new CommonCertificateGeneralPrint.Definition(
+                Fk7263EntryPoint.MODULE_ID,
+                "1.0",
+                Fk7263Recipient.FORSAKRINGSKASSAN,
+                new LastPageText.Fixed(Fk7263EntryPoint.MODULE_DETAILED_DESCRIPTION),
+                activeFrom,
+                GeneralPrintTexts.NONE,
+                null),
+            moduleRegistry,
+            typeAheadProvider,
+            reader,
+            cpsIntegration,
+            dynamicLinkService));
   }
 }

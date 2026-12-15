@@ -17,8 +17,11 @@ import {
   parseDayCodes,
   weekCodeReg,
 } from '../../../../utils'
+import { DATES_UNDER_CHECKBOX } from '../datesUnderCheckbox'
 
 const regexArray = [dayCodeReg, weekCodeReg, monthCodeReg]
+
+const FROM_LABEL = 'Fr.o.m'
 
 const DatesWrapper = styled.div`
   display: flex;
@@ -39,6 +42,19 @@ const DatesWrapper = styled.div`
   .ids-datepicker__input-wrapper {
     width: calc(var(--ids-120) + 4.25rem);
   }
+
+  /* Under the checkbox, each label is as wide as "Fr.o.m", the wider, so t.o.m's field lines up under
+     Fr.o.m's when the two stack: a hidden copy of "Fr.o.m" on a line of no height below the label's text.
+     Hidden, it is not part of the label's accessible name. */
+  ${DATES_UNDER_CHECKBOX} {
+    label::after {
+      content: '${FROM_LABEL}';
+      display: block;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+    }
+  }
 `
 /* The space before the next period falls after the period's validation message and working hours,
    not between its row and its message. */
@@ -51,14 +67,14 @@ const DateRangeWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  /* A long period's label ("Helt nedsatt förmåga att delta i aktivitet") wraps 24 px before "Fr.o.m"
+     rather than push the dates out of the card: the date fields keep their width, the label takes the rest. */
+  column-gap: 1.5rem;
 
-  /* the period's label ("25 procent", …) stays on one line where the row shrinks it */
-  .ids-checkbox label {
-    white-space: nowrap;
-  }
-
-  @media (max-width: 820px) {
+  ${DATES_UNDER_CHECKBOX} {
     flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0.5rem;
   }
 `
 const DateGrid = styled.div`
@@ -66,11 +82,12 @@ const DateGrid = styled.div`
   align-items: baseline;
   grid-template-columns: auto auto;
   column-gap: 2rem;
-  /* Beside each other, the two 188 px fields 2rem apart leave "100 procent", the widest label, 28 px before
-     "Fr.o.m" at 1285 px and less than 24 px from about 1279 px down, so they stack at 1284 px and below. */
-  @media (max-width: 1284px) {
-    grid-template-columns: 1fr;
-    grid-gap: 8px;
+  /* Under the checkbox, Fr.o.m and t.o.m stand beside each other where the two fit the card's width and
+     wrap, Fr.o.m above t.o.m, where they do not: on their own width, with no breakpoint of their own. */
+  ${DATES_UNDER_CHECKBOX} {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
   }
 `
 
@@ -175,7 +192,7 @@ export function UeCheckboxDateRangeListField({
 
   return (
     <FieldWrapper>
-      <DateRangeWrapper>
+      <DateRangeWrapper data-testid={`${field}-period`}>
         <Checkbox
           id={`${field}-checkbox`}
           hasValidationError={hasValidationError || validationErrors.length > 0}
@@ -193,11 +210,11 @@ export function UeCheckboxDateRangeListField({
           label={label}
           disabled={disabled}
         />
-        <DateGrid>
+        <DateGrid data-testid={`${field}-dates`}>
           <DatesWrapper id="fromWrapper">
             <DatePickerCustom
               disabled={disabled}
-              label={'Fr.o.m'}
+              label={FROM_LABEL}
               id={`from${field}`}
               textInputRef={fromTextInputRef}
               min={min}

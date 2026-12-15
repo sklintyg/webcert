@@ -25,4 +25,8 @@ import lombok.Builder;
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record GeneralPrintQuestion(
-    String id, String name, GeneralPrintValue value, List<GeneralPrintQuestion> subquestions) {}
+    String id,
+    String header,
+    String name,
+    GeneralPrintValue value,
+    List<GeneralPrintQuestion> subquestions) {}

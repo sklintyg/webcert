@@ -1,6 +1,7 @@
 import { createReducer } from '@reduxjs/toolkit'
 import type { FMBDiagnosisCodeInfo, ValueDateRangeList, ValueDiagnosisList } from '../../types'
 import { sortByIndex } from '../../utils'
+import { resetCertificateState, updateCertificate } from '../certificate/certificateActions'
 import {
   removeFMBDiagnosisCodes,
   setDiagnosisListValue,
@@ -12,6 +13,8 @@ import {
 } from './fmbActions'
 
 interface FMBState {
+  /** The certificate the state belongs to: a certificate with another id starts from the initial state. */
+  certificateId: string
   fmbDiagnosisCodeInfo: FMBDiagnosisCodeInfo[]
   fmbPanelActive: boolean
   sickLeavePeriodWarning: string
@@ -21,6 +24,7 @@ interface FMBState {
 }
 
 const initialState: FMBState = {
+  certificateId: '',
   fmbDiagnosisCodeInfo: [],
   fmbPanelActive: false,
   sickLeavePeriodWarning: '',
@@ -58,6 +62,10 @@ const fmbReducer = createReducer(initialState, (builder) =>
     .addCase(setDiagnosisListValue, (state, action) => {
       state.diagnosisListValue = action.payload
     })
+    .addCase(resetCertificateState, () => initialState)
+    .addCase(updateCertificate, (state, action) =>
+      action.payload.metadata.id === state.certificateId ? state : { ...initialState, certificateId: action.payload.metadata.id }
+    )
 )
 
 export default fmbReducer

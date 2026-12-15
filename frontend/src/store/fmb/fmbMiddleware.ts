@@ -1,8 +1,8 @@
 import { getByType } from '@frontend/utils'
 import type { AnyAction } from '@reduxjs/toolkit'
 import type { Dispatch, Middleware, MiddlewareAPI } from 'redux'
-import type { FMBDiagnosisCodeInfo, ValueDateRangeList, ValueDiagnosisList, ValueType } from '../../types'
-import { CertificateDataValueType, ResourceLinkType } from '../../types'
+import type { Certificate, FMBDiagnosisCodeInfo, ValueDateRangeList, ValueDiagnosisList, ValueType } from '../../types'
+import { CertificateDataValueType, ConfigTypes, ResourceLinkType } from '../../types'
 import { isDateRangeValid } from '../../utils'
 import { apiCallBegan, apiSilentGenericError } from '../api/apiActions'
 import { updateCertificateDataElement } from '../certificate/certificateActions'
@@ -89,7 +89,10 @@ const handleInitializeFMBPanel: Middleware<Dispatch> =
         if (isValueDiagnoses(question.value)) {
           dispatch(setDiagnosisListValue(question.value as ValueDiagnosisList))
         }
-        if (!question.value || !isIcdCodeSystemChosen(question.value)) {
+        if (!question.value) {
+          continue
+        }
+        if (!isIcdCodeSystemChosen(question.value)) {
           return
         }
         getFMBDiagnosisCodes(question.value, getState().ui.uiFMB.fmbDiagnosisCodeInfo, dispatch)
@@ -97,12 +100,19 @@ const handleInitializeFMBPanel: Middleware<Dispatch> =
     }
 
     getValidationForSickLeavePeriod(
+      certificate,
       getState().ui.uiFMB.patientId,
       getState().ui.uiFMB.sickLeavePeriodValue,
       getState().ui.uiFMB.diagnosisListValue,
       dispatch
     )
   }
+
+// A period list can hide the sick leave period warning, as LTS's does: the FMB panel stays, but the period is not validated.
+const isSickLeavePeriodWarningHidden = (certificate: Certificate | undefined) =>
+  Object.values(certificate?.data ?? {}).some(
+    ({ config }) => config.type === ConfigTypes.UE_CHECKBOX_DATE_RANGE_LIST && config.hideSickLeavePeriodWarning === true
+  )
 
 function isValueDiagnoses(value: ValueType | null) {
   return value && value.type === CertificateDataValueType.DIAGNOSIS_LIST
@@ -132,13 +142,16 @@ const filterOnValidSickLeaveValue = (sickLeaveValue: ValueDateRangeList) => {
 }
 
 const getValidationForSickLeavePeriod = (
+  certificate: Certificate | undefined,
   personId: string,
   sickLeaveValue: ValueDateRangeList,
   diagnoses: ValueDiagnosisList,
   dispatch: Dispatch
 ): void => {
   const filteredSickLeaveValue = filterOnValidSickLeaveValue(sickLeaveValue)
-  if (filteredSickLeaveValue && diagnoses && filteredSickLeaveValue.list.length > 0 && diagnoses.list.length > 0) {
+  if (isSickLeavePeriodWarningHidden(certificate)) {
+    dispatch(setPeriodWarning(''))
+  } else if (filteredSickLeaveValue && diagnoses && filteredSickLeaveValue.list.length > 0 && diagnoses.list.length > 0) {
     dispatch(
       validateSickLeavePeriod({
         icd10Codes: getDiagnosisCodes(diagnoses),
@@ -176,6 +189,7 @@ const handleUpdateCertificateDataElement: Middleware<Dispatch> =
         action.payload.value.type === CertificateDataValueType.DIAGNOSIS_LIST)
     ) {
       getValidationForSickLeavePeriod(
+        getCertificate(getState()),
         getState().ui.uiFMB.patientId,
         getState().ui.uiFMB.sickLeavePeriodValue,
         getState().ui.uiFMB.diagnosisListValue,

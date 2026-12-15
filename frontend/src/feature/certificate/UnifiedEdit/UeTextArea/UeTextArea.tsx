@@ -53,10 +53,10 @@ const UeTextArea = ({ question, disabled }: Props) => {
 
   return (
     <>
-      <>{questionConfig.label}</>
       <TextArea
         data-testid={`textarea-${question.id}`}
         disabled={disabled}
+        label={questionConfig.label}
         rows={6}
         hasValidationError={validationErrors.length > 0}
         onChange={handleChange}

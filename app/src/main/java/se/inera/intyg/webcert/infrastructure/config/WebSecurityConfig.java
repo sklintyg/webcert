@@ -97,6 +97,7 @@ import se.inera.intyg.webcert.infrastructure.security.auth.eleg.ElegWebCertUserD
 import se.inera.intyg.webcert.infrastructure.security.cookie.IneraCookieSerializer;
 import se.inera.intyg.webcert.infrastructure.security.filter.ErrorDispatchHeadersFilter;
 import se.inera.intyg.webcert.infrastructure.security.filter.PortGuardFilter;
+import se.inera.intyg.webcert.infrastructure.security.filter.ServiceConsumerAllowListFilter;
 import se.inera.intyg.webcert.infrastructure.security.filter.SessionHidingFilter;
 import se.inera.intyg.webcert.infrastructure.web.FrontendBuild;
 import se.inera.intyg.webcert.infrastructure.web.SpaPaths;
@@ -176,6 +177,12 @@ public class WebSecurityConfig {
 
   @Value("${internal.api.port}")
   private int internalApiPort;
+
+  @Value("${app.security.service-consumer-allow-list.enabled}")
+  private boolean serviceConsumerAllowListEnabled;
+
+  @Value("${app.security.service-consumer-allow-list.hsa-ids}")
+  private List<String> serviceConsumerAllowListHsaIds;
 
   @Bean
   public RelyingPartyRegistrationRepository relyingPartyRegistrationRepository()
@@ -292,6 +299,13 @@ public class WebSecurityConfig {
     // bundleFileChain: an asset's answer must not clear the cache it fills
     http.addFilterAfter(
         new FrontendBuildCacheFilter(frontendBuild.id().orElse(""), portGuard),
+        PortGuardFilter.class);
+    // Behind the port guard, so on the SOAP port it sees only the paths that port serves, and
+    // before any filter that asks for a login. Not in bundleFileChain: no bundle file is served on
+    // the SOAP port
+    http.addFilterAfter(
+        new ServiceConsumerAllowListFilter(
+            soapPort, serviceConsumerAllowListEnabled, serviceConsumerAllowListHsaIds),
         PortGuardFilter.class);
     // The firewall's and the container's errors reach the application only as an error dispatch
     // to the error path, which the header writer skips and which matches this chain alone

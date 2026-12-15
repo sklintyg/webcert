@@ -20,9 +20,8 @@ package se.inera.intyg.webcert.application.print.cps.general;
 
 import static se.inera.intyg.webcert.application.print.cps.PrintConstants.NOT_ANSWERED;
 
-import java.util.HashMap;
+import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
@@ -106,25 +105,27 @@ import se.inera.intyg.webcert.application.print.cps.port.PrintValue.TextList;
  * prints as a table headed "Diagnoskod enligt ICD-10 SE" and an empty heading, a row of code and
  * description per diagnosis in the answer's order, a missing one as an empty text; one whose every
  * diagnosis lacks its code or its description is not answered. A {@code CheckboxMultipleDate}
- * prints as a labeled list: each answered date under its config label in the answer's order, then
- * each config date the answer does not name as not answered, in config order; a date the config
- * does not list fails the print. A {@code DateRange} prints as a table headed by its text and its
- * from and to labels, its one row the two dates, an open end as an empty text; one with neither
- * date is not answered. An {@code Integer} prints as its number and, when it has one, a space and
- * its unit, as common's print does ("100 %"); certificate-service's prints the number alone. An
- * {@code Icf}, which LISJP 1.x has, prints as its codes joined by " - ", a blank line and its text,
- * or as its text alone without codes; one with a blank text is not answered.
+ * prints as a labeled list of its config options in config order, whatever order the answer holds
+ * them in: an option the answer names with its date, a missing date as a null text, and an option
+ * the answer does not name as not answered; a date the config does not list fails the print. A
+ * {@code DateRange} prints as a table headed by its text and its from and to labels, its one row
+ * the two dates, an open end as an empty text; one with neither date is not answered. An {@code
+ * Integer} prints as its number and, when it has one, a space and its unit, as common's print does
+ * ("100 %"); certificate-service's prints the number alone. An {@code Icf}, which LISJP 1.x has,
+ * prints as its codes joined by " - ", a blank line and its text, or as its text alone without
+ * codes; one with a blank text is not answered.
  *
  * <p>A {@code CheckboxDateRangeList} and a {@code RadioMultipleCodeOptionalDropdown}, which AG7804
  * 1.x has, print as certificate-service's general print prints them. A {@code
  * CheckboxDateRangeList} prints as a table headed "Nedsättningsgrad", "Från och med" and "Till och
- * med", a row per period in the answer's order: the grade's config label and the two dates, an open
- * end as an empty text; one without a period that has both dates is not answered. A {@code
- * RadioMultipleCodeOptionalDropdown} prints as the chosen option's label, as a {@code
- * RadioMultipleCode} does; one without a chosen option is not answered. A {@code Dropdown} prints
- * as the chosen item's label, as certificate-service's general print prints its dropdown; one
- * without a chosen item is not answered, though {@link PrintCategoryConverter} leaves such a {@code
- * Dropdown} out of the print. A grade or a code the config does not list fails the print.
+ * med", a row per period in its grade's config order, whatever order the answer holds them in: the
+ * grade's config label and the two dates, an open end as an empty text; one without a period that
+ * has both dates is not answered. A {@code RadioMultipleCodeOptionalDropdown} prints as the chosen
+ * option's label, as a {@code RadioMultipleCode} does; one without a chosen option is not answered.
+ * A {@code Dropdown} prints as the chosen item's label, as certificate-service's general print
+ * prints its dropdown; one without a chosen item is not answered, though {@link
+ * PrintCategoryConverter} leaves such a {@code Dropdown} out of the print. A grade or a code the
+ * config does not list fails the print.
  */
 final class PrintValueConverter {
 
@@ -455,33 +456,36 @@ final class PrintValueConverter {
     if (value == null || value.getList() == null || value.getList().isEmpty()) {
       return notAnswered();
     }
-    final Map<String, String> labels = new HashMap<>();
-    for (final CheckboxMultipleDate checkbox : config.getList()) {
-      if (!labels.containsKey(checkbox.getId())) {
-        labels.put(checkbox.getId(), checkbox.getLabel());
-      }
-    }
+    final Set<String> configIds =
+        config.getList().stream().map(CheckboxMultipleDate::getId).collect(Collectors.toSet());
     final var unknownId =
         value.getList().stream()
             .map(CertificateDataValueDate::getId)
-            .filter(id -> !labels.containsKey(id))
+            .filter(id -> !configIds.contains(id))
             .findFirst();
     if (unknownId.isPresent()) {
       throw codeNotInConfig(unknownId.get(), elementId);
     }
-    final Set<String> selectedIds =
-        value.getList().stream().map(CertificateDataValueDate::getId).collect(Collectors.toSet());
-    final var answered =
-        value.getList().stream()
-            .map(
-                date ->
-                    new LabeledText(
-                        labels.get(date.getId()), Objects.toString(date.getDate(), null)));
-    final var unanswered =
+    return new LabeledList(
         config.getList().stream()
-            .filter(checkbox -> !selectedIds.contains(checkbox.getId()))
-            .map(checkbox -> new LabeledText(checkbox.getLabel(), NOT_ANSWERED));
-    return new LabeledList(Stream.concat(answered, unanswered).toList());
+            .flatMap(checkbox -> checkboxDates(checkbox, value.getList()))
+            .toList());
+  }
+
+  /**
+   * The rows of one config option: its label with each date the answer gives it, a missing date as
+   * a null text, or its label with {@link PrintConstants#NOT_ANSWERED} when the answer does not
+   * name it.
+   */
+  private static Stream<LabeledText> checkboxDates(
+      CheckboxMultipleDate checkbox, List<CertificateDataValueDate> dates) {
+    final var checked =
+        dates.stream().filter(date -> Objects.equals(checkbox.getId(), date.getId())).toList();
+    if (checked.isEmpty()) {
+      return Stream.of(new LabeledText(checkbox.getLabel(), NOT_ANSWERED));
+    }
+    return checked.stream()
+        .map(date -> new LabeledText(checkbox.getLabel(), Objects.toString(date.getDate(), null)));
   }
 
   private static PrintValue dateRange(
@@ -507,9 +511,13 @@ final class PrintValueConverter {
         || value.getList().stream().noneMatch(PrintValueConverter::hasBothEnds)) {
       return notAnswered();
     }
+    final var grades = config.getList().stream().map(CheckboxDateRange::getId).toList();
     return new Table(
         SICK_LEAVE_HEADINGS,
-        value.getList().stream().map(period -> periodRow(elementId, config, period)).toList());
+        value.getList().stream()
+            .sorted(Comparator.comparingInt(period -> grades.indexOf(period.getId())))
+            .map(period -> periodRow(elementId, config, period))
+            .toList());
   }
 
   private static List<String> periodRow(

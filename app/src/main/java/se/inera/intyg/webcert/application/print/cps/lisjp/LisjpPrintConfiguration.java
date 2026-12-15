@@ -41,6 +41,13 @@ import se.inera.intyg.webcert.application.print.cps.port.CpsIntegration;
  * does not start without it. LISJP's last page carries a fixed text, the same for every version,
  * because no key in LISJP's texts holds it. It prints with certificate-print-service's own left
  * margin and draft alert, and has no employer copy: one fails the print.
+ *
+ * <p>Every version prints through a {@link LisjpCpsIntegration} wrapped around the {@link
+ * CpsIntegration} it is given, which prints two questions as {@code common}'s print did: the
+ * motivations {@code 1.2} and {@code 32.1} in Övriga upplysningar {@code 25}, each after its prefix
+ * in a paragraph of its own and not under its own question, and the prognosis time period {@code
+ * 39.1} in days. Only these beans are given the wrapper, so no other certificate type's print
+ * passes through it.
  */
 @Configuration(proxyBeanMethods = false)
 public class LisjpPrintConfiguration {
@@ -148,7 +155,7 @@ public class LisjpPrintConfiguration {
         moduleRegistry,
         typeAheadProvider,
         reader,
-        cpsIntegration,
+        new LisjpCpsIntegration(cpsIntegration),
         dynamicLinkService);
   }
 }

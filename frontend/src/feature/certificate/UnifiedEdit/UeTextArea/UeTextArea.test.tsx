@@ -51,6 +51,22 @@ describe('UeTextArea', () => {
     //   expect(input).toHaveValue('Hello,\nWorld!')
   })
 
+  it("names the textarea by the question's label", () => {
+    const mockQuestion = fakeTextAreaElement({ id: '1', config: { label: 'Beskriv funktionsnedsättningen' }, value: { text: null } })['1']
+
+    renderDefaultComponent({ question: mockQuestion, disabled: false })
+
+    expect(screen.getByRole('textbox', { name: 'Beskriv funktionsnedsättningen' })).toBeInTheDocument()
+  })
+
+  it('renders no label when the question has none', () => {
+    const mockQuestion = fakeTextAreaElement({ id: '1', value: { text: null } })['1']
+
+    renderDefaultComponent({ question: mockQuestion, disabled: false })
+
+    expect(screen.getByRole('textbox')).not.toHaveAccessibleName()
+  })
+
   it('should show character counter if text validation is set', () => {
     const mockQuestion = fakeTextAreaElement({
       id: '1',
@@ -101,7 +117,9 @@ describe('UeTextArea', () => {
   it("marks the textarea invalid, with no message box, when its category's error is shown", () => {
     const category = fakeCategoryElement({
       id: 'category',
-      validationErrors: [fakeCertificateValidationError({ id: 'category', category: 'category', text: 'Beskriv minst en funktionsnedsättning.' })],
+      validationErrors: [
+        fakeCertificateValidationError({ id: 'category', category: 'category', text: 'Beskriv minst en funktionsnedsättning.' }),
+      ],
     })['category']
     const question = fakeTextAreaElement({ id: '1', parent: category.id, value: { text: null } })['1']
     testStore.dispatch(updateCertificate(fakeCertificate({ data: { [category.id]: category, [question.id]: question } })))

@@ -23,8 +23,10 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.apache.commons.lang3.StringUtils;
 import se.inera.intyg.common.support.facade.model.Certificate;
 import se.inera.intyg.common.support.facade.model.CertificateDataElement;
+import se.inera.intyg.common.support.facade.model.config.CertificateDataConfig;
 import se.inera.intyg.common.support.facade.model.config.CertificateDataConfigCategory;
 import se.inera.intyg.common.support.facade.model.config.CertificateDataConfigDropdown;
 import se.inera.intyg.common.support.facade.model.value.CertificateDataValueCode;
@@ -41,6 +43,10 @@ import se.inera.intyg.webcert.application.print.cps.port.PrintValue.Text;
  * everything below it; one whose {@code visible} is null or true is printed. A parentless element
  * that is not a category fails the print. A {@code Header} prints as its name over an empty text,
  * its children nested under it.
+ *
+ * <p>A question is named by its config's {@code text} and carries its config's {@code header},
+ * printed as a heading above the name, when it has one; a null or blank header is sent as none. A
+ * category's header is not printed: a category is named by its {@code text} alone.
  *
  * <p>A {@code Dropdown} below a parent without a chosen item, its value missing or its code's id
  * blank, is left out with everything below it, as certificate-service's general print leaves out an
@@ -91,10 +97,15 @@ public final class PrintCategoryConverter {
             element ->
                 new PrintQuestion(
                     element.getId(),
+                    header(element.getConfig()),
                     element.getConfig().getText(),
                     value(element, replacements),
                     questions(element, elements, replacements)))
         .toList();
+  }
+
+  private static String header(CertificateDataConfig config) {
+    return StringUtils.isBlank(config.getHeader()) ? null : config.getHeader();
   }
 
   private static PrintValue value(

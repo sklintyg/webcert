@@ -97,6 +97,19 @@ describe('DatePickerCustom', () => {
     expect(wrapperWithClass('wc-datepicker')).toHaveClass('react-datepicker')
   })
 
+  it('closes the calendar and reports the date when a day is clicked', async () => {
+    const setDate = vi.fn()
+    renderDatePicker({ setDate })
+
+    await userEvent.click(theTrigger())
+    await userEvent.click(screen.getByLabelText(/ 15 april 1974$/))
+
+    expect(
+      screen.queryAllByRole('generic', { hidden: true }).filter((element) => element.classList.contains('wc-datepicker'))
+    ).toHaveLength(0)
+    expect(setDate).toHaveBeenCalledExactlyOnceWith('1974-04-15')
+  })
+
   // A calendar opened above its field is anchored at its bottom: a month of fewer weeks would move
   // its chevrons. February 2027 spans four weeks and March 2027 five.
   it('keeps six weeks of days in a month of four weeks and in the next', async () => {
@@ -141,6 +154,68 @@ describe('DatePickerCustom', () => {
     renderDatePicker({ additionalStyles: 'x' })
 
     expect(wrapperWithClass('ids-datepicker')).toHaveClass('x')
+  })
+
+  // Two fields side by side, each a month of its own, so each calendar's caption tells whose it is.
+  describe('with two fields', () => {
+    const renderTwoDatePickers = () =>
+      render(
+        <>
+          <DatePickerCustom
+            id="startdatum"
+            label="Startdatum"
+            setDate={vi.fn()}
+            inputString="1974-04-01"
+            textInputOnChange={vi.fn()}
+            displayValidationErrorOutline={false}
+          />
+          <DatePickerCustom
+            id="slutdatum"
+            label="Slutdatum"
+            setDate={vi.fn()}
+            inputString="2027-02-10"
+            textInputOnChange={vi.fn()}
+            displayValidationErrorOutline={false}
+          />
+        </>
+      )
+
+    // The triggers share their name; they come in the order of their fields.
+    const triggerOfStartdatum = () => screen.getAllByRole('button', { name: 'Öppna kalendern' })[0]
+    const triggerOfSlutdatum = () => screen.getAllByRole('button', { name: 'Öppna kalendern' })[1]
+    const theCalendars = () =>
+      screen.queryAllByRole('generic', { hidden: true }).filter((element) => element.classList.contains('wc-datepicker'))
+    const theCaption = (month: string) => screen.queryByText(month, { ignore: '[aria-live]' })
+
+    it("closes the other field's open calendar when a field's trigger is clicked", async () => {
+      renderTwoDatePickers()
+
+      await userEvent.click(triggerOfSlutdatum())
+      await userEvent.click(triggerOfStartdatum())
+
+      expect(theCalendars()).toHaveLength(1)
+      expect(theCaption('april 1974')).toBeInTheDocument()
+    })
+
+    it('closes its calendar on a second click on its trigger', async () => {
+      renderTwoDatePickers()
+
+      await userEvent.click(triggerOfStartdatum())
+      await userEvent.click(triggerOfStartdatum())
+
+      expect(theCalendars()).toHaveLength(0)
+    })
+
+    it('opens its calendar again, and only its own, after another field opened in between', async () => {
+      renderTwoDatePickers()
+
+      await userEvent.click(triggerOfStartdatum())
+      await userEvent.click(triggerOfSlutdatum())
+      await userEvent.click(triggerOfStartdatum())
+
+      expect(theCalendars()).toHaveLength(1)
+      expect(theCaption('april 1974')).toBeInTheDocument()
+    })
   })
 
   describe('the month the calendar opens on', () => {

@@ -3,7 +3,7 @@ import classNames from 'classnames'
 import { endOfToday, isAfter, isValid, parse } from 'date-fns'
 // eslint-disable-next-line import/no-duplicates
 import sv from 'date-fns/locale/sv'
-import { useCallback, useContext, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import DatePicker, { registerLocale, setDefaultLocale } from 'react-datepicker'
 import type { CSSProp } from 'styled-components'
 import styled from 'styled-components'
@@ -45,6 +45,10 @@ const Wrapper = styled.div`
 `
 registerLocale('sv', sv)
 setDefaultLocale('sv')
+
+// The close of the field whose calendar is open, if one is: each field keeps its own open state, so a
+// field that opens its calendar closes the one that is open through this, and at most one is open.
+let closeOpenCalendar: (() => void) | undefined
 
 interface Props {
   disabled?: boolean
@@ -103,6 +107,31 @@ const DatePickerCustom = ({
   light,
 }: Props) => {
   const [open, setOpen] = useState(false)
+  // Stable, so that the slot above tells this field's close from another's by identity.
+  const closeThisCalendar = useCallback(() => setOpen(false), [])
+
+  const openCalendar = () => {
+    if (closeOpenCalendar !== closeThisCalendar) {
+      closeOpenCalendar?.()
+    }
+    closeOpenCalendar = closeThisCalendar
+    setOpen(true)
+  }
+
+  const releaseSlot = useCallback(() => {
+    if (closeOpenCalendar === closeThisCalendar) {
+      closeOpenCalendar = undefined
+    }
+  }, [closeThisCalendar])
+
+  const closeCalendar = () => {
+    releaseSlot()
+    setOpen(false)
+  }
+
+  // A field that leaves the page while its calendar is open is never called to close it.
+  useEffect(() => releaseSlot, [releaseSlot])
+
   const boundryRef = useContext(DatePickerBoundryContext)
   const popperBoundary = boundryRef?.current ?? 'clippingParents'
 
@@ -196,20 +225,20 @@ const DatePickerCustom = ({
                 <button
                   type="button"
                   aria-label="Öppna kalendern"
-                  onClick={() => setOpen(true)}
                   className={classNames('ids-datepicker__trigger', { error: displayValidationErrorOutline })}
-                  onClickCapture={() => setOpen(!open)}
+                  // react-datepicker sets the trigger's onClick to its own, so the toggle is on the capture.
+                  onClickCapture={() => (open ? closeCalendar() : openCalendar())}
                 >
                   <span className="ids-datepicker__trigger-icon" aria-hidden="true" />
                 </button>
               }
               calendarClassName="wc-datepicker"
-              onClickOutside={() => setOpen(false)}
+              onClickOutside={closeCalendar}
               open={open}
               // The date to open to stands in for today as the selected day, so the keyboard starts on a day of the month shown.
               selected={getOpenToDate() ?? getValidDateForPicker(getFullDate(inputString))}
               onSelect={(date: Date) => {
-                setOpen(false)
+                closeCalendar()
                 setDate(formatDateToString(date))
               }}
               showWeekNumbers

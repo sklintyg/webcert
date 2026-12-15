@@ -71,6 +71,7 @@ final class GeneralPrintRequestMapper {
   private static GeneralPrintQuestion toGeneralPrintQuestion(PrintQuestion question) {
     return GeneralPrintQuestion.builder()
         .id(question.id())
+        .header(question.header())
         .name(question.name())
         .value(toGeneralPrintValue(question.value()))
         .subquestions(toGeneralPrintQuestions(question.subquestions()))

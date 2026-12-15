@@ -21,7 +21,10 @@ package se.inera.intyg.webcert.application.print.cps.port;
 import java.util.List;
 import lombok.Builder;
 
-/** A question of the printed certificate: its text, its answer and its subquestions, in order. */
+/**
+ * A question of the printed certificate: its header, its text, its answer and its subquestions, in
+ * order. The header is a heading printed above the text, and null when the question has none.
+ */
 @Builder
 public record PrintQuestion(
-    String id, String name, PrintValue value, List<PrintQuestion> subquestions) {}
+    String id, String header, String name, PrintValue value, List<PrintQuestion> subquestions) {}

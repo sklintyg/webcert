@@ -18,14 +18,24 @@ describe('Character Counter', () => {
     expect(screen.queryByText(TEXT, { exact: false })).not.toBeInTheDocument()
   })
 
-  it('should not render text if limit is too high', () => {
-    renderComponent(1001, '')
-    expect(screen.queryByText('0 av 1001 tecken')).not.toBeInTheDocument()
+  it('should render text if limit is 36', () => {
+    renderComponent(36, '')
+    expect(screen.getByText('0 av 36 tecken')).toBeInTheDocument()
   })
 
-  it('should render text if limit is 1000', () => {
-    renderComponent(1000, '')
-    expect(screen.getByText('0 av 1000 tecken')).toBeInTheDocument()
+  it('should not render text if limit is too high', () => {
+    renderComponent(2001, '')
+    expect(screen.queryByText('0 av 2001 tecken')).not.toBeInTheDocument()
+  })
+
+  it('should render text if limit is 2000', () => {
+    renderComponent(2000, '')
+    expect(screen.getByText('0 av 2000 tecken')).toBeInTheDocument()
+  })
+
+  it('should render text if limit is between 1000 and 2000', () => {
+    renderComponent(1500, '')
+    expect(screen.getByText('0 av 1500 tecken')).toBeInTheDocument()
   })
 
   it('should render text if limit is less than 1000', () => {

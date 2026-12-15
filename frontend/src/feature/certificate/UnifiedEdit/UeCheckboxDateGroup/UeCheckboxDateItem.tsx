@@ -5,14 +5,35 @@ import DatePickerCustom from '../../../../components/Inputs/DatePickerCustom/Dat
 import QuestionValidationTexts from '../../../../components/Validation/QuestionValidationTexts'
 import type { ValidationError, ValueDate } from '../../../../types'
 import { _format } from '../../../../utils'
+import { DATES_UNDER_CHECKBOX } from '../datesUnderCheckbox'
 
 const Wrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: baseline;
+  column-gap: 1.5rem;
   :not(:last-child) {
     padding-bottom: 0.9375rem;
+  }
+
+  /* The checkbox's flex is set here and nowhere else: a Tailwind flex utility on it is !important and
+     would win over both layouts. */
+
+  /* Beside: the checkbox takes the row's free width and wraps a long label 24 px before the date field,
+     which stays at the row's right end. */
+  justify-content: space-between;
+  > .ids-checkbox {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
+  /* Under, at the breakpoint Bedömning shares: the checkbox fills its row, so the field starts the row
+     below, left-aligned with the checkbox. */
+  ${DATES_UNDER_CHECKBOX} {
+    > .ids-checkbox {
+      flex: 0 0 100%;
+      margin-bottom: 0.5rem;
+    }
   }
 `
 

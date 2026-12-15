@@ -1,5 +1,6 @@
 import type { EnhancedStore } from '@reduxjs/toolkit'
 import { render, screen, within } from '@testing-library/react'
+import type { CSSProperties } from 'react'
 import { Provider } from 'react-redux'
 import { fakeCategoryElement, fakeCertificate, fakeCertificateValidationError, fakeTextFieldElement } from '../../faker'
 import { showValidationErrors, updateCertificate } from '../../store/certificate/certificateActions'
@@ -18,6 +19,9 @@ const renderComponent = () => {
     </Provider>
   )
 }
+
+// The IDS spacing token the question units' margin uses, as the IDS stylesheet defines it; the test loads no stylesheet.
+const idsSpacing: CSSProperties & Record<'--ids-20', string> = { '--ids-20': '1.25rem' }
 
 describe('Certificate', () => {
   beforeEach(() => {
@@ -89,6 +93,41 @@ describe('Certificate', () => {
 
     const [categoryCard] = screen.getAllByTestId('certificate-card')
     expect(within(categoryCard).getByText('Kategorin saknar svar')).toBeInTheDocument()
+  })
+
+  it("should keep no gap between a category's last question and the category's validation error", () => {
+    testStore.dispatch(
+      updateCertificate(
+        fakeCertificate({
+          data: {
+            ...fakeCategoryElement({
+              id: 'category',
+              config: { text: 'Kategorins rubrik', description: '' },
+              validationErrors: [
+                fakeCertificateValidationError({ id: 'category', category: 'category', text: 'Besvara minst en av frågorna.' }),
+              ],
+            }),
+            ...fakeTextFieldElement({ id: 'question', parent: 'category', config: { text: 'Frågans rubrik', description: '' } }),
+          },
+        })
+      )
+    )
+    testStore.dispatch(showValidationErrors())
+    render(
+      <Provider store={testStore}>
+        <div style={idsSpacing}>
+          <Certificate />
+        </div>
+      </Provider>
+    )
+
+    const [categoryCard] = screen.getAllByTestId('certificate-card')
+    // eslint-disable-next-line testing-library/no-node-access -- the question's unit, the block that spaces it, has no role
+    const unit = within(categoryCard).getByRole('heading', { name: 'Frågans rubrik' }).closest('section')?.parentElement
+    expect(unit).not.toHaveStyle({ marginBottom: '20px' })
+    expect(unit).not.toHaveStyle({ marginTop: '20px' })
+    // eslint-disable-next-line testing-library/no-node-access -- the validation error is the unit's next sibling, which has no role
+    expect(unit?.nextElementSibling).toHaveTextContent('Besvara minst en av frågorna.')
   })
 
   it('should show the complement notice on a draft that complements a certificate', () => {

@@ -31,6 +31,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import se.inera.intyg.webcert.application.print.cps.port.GeneralPrintJob;
 import se.inera.intyg.webcert.application.print.cps.port.PrintCategory;
 import se.inera.intyg.webcert.application.print.cps.port.PrintMetadata;
@@ -169,6 +171,32 @@ class GeneralPrintRequestMapperTest {
             new GeneralPrintValue.LabeledText("Etikett", "Text med etikett"));
 
     assertEquals(expected, valuesOf(GeneralPrintRequestMapper.toGeneralPrintRequest(job)));
+  }
+
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = "Rubrik")
+  void shouldMapAQuestionsHeader(String header) {
+    final var job =
+        new GeneralPrintJob(
+            List.of(
+                PrintCategory.builder()
+                    .id("KAT_1")
+                    .name("Kategori")
+                    .questions(
+                        List.of(
+                            PrintQuestion.builder().id("1").header(header).name("Fråga").build()))
+                    .build()),
+            NO_METADATA);
+
+    assertEquals(
+        header,
+        GeneralPrintRequestMapper.toGeneralPrintRequest(job)
+            .categories()
+            .getFirst()
+            .questions()
+            .getFirst()
+            .header());
   }
 
   static Stream<Arguments> messageLevels() {

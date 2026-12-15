@@ -38,13 +38,22 @@ import org.springframework.test.context.ContextConfiguration;
  * {@code dev}. The containers and the random ports are {@link IntegrationTest}'s, so this context
  * shares the containers and binds ports of its own.
  *
+ * <p>It turns the service consumer allow list on, with two HSA-IDs, as an environment behind the
+ * mTLS proxy does. No test here sends the proxy's headers but {@code ServiceConsumerAllowListIT},
+ * so every other test also shows that a request without them, as an application inside the cluster
+ * sends it, is served with the list on.
+ *
  * <p>Every class with this annotation shares one application context, the second of the suite.
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @SpringBootTest(
     webEnvironment = WebEnvironment.RANDOM_PORT,
-    properties = "spring.config.import=file:${application.dir}/config/application-dev.properties")
+    properties = {
+      "spring.config.import=file:${application.dir}/config/application-dev.properties",
+      "app.security.service-consumer-allow-list.enabled=true",
+      "app.security.service-consumer-allow-list.hsa-ids=T-ALLOWED-1,T-ALLOWED-2"
+    })
 @ActiveProfiles({"prod", "caching-enabled", "ia-stub", "certificate-analytics-service-active"})
 @ContextConfiguration(
     initializers = {

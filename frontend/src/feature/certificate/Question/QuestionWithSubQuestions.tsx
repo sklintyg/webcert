@@ -11,9 +11,11 @@ interface HighlightedProps {
   highlight: boolean
 }
 
-const Highlighted = styled.div<HighlightedProps>`
-  :not(:last-child) {
-    margin-bottom: var(--ids-20);
+// A unit stands 20 px under the unit above it. The gap is the lower unit's, so what follows the last unit, the
+// category's validation message, keeps IDS's own 16 px; a fixed class, as a highlighted unit's styled class is another.
+const Highlighted = styled.div.attrs({ className: 'question-unit' })<HighlightedProps>`
+  .question-unit + & {
+    margin-top: var(--ids-20);
   }
   :empty {
     display: none;

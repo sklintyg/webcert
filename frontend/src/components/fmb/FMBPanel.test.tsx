@@ -1,13 +1,19 @@
 import type { EnhancedStore } from '@reduxjs/toolkit'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
+import axios from 'axios'
+import MockAdapter from 'axios-mock-adapter'
 import { Provider } from 'react-redux'
 import { MemoryRouter } from 'react-router-dom'
+import { fakeCertificate, fakeCheckboxDateRangeList, fakeDiagnosesElement } from '../../faker'
+import { apiMiddleware } from '../../store/api/apiMiddleware'
+import { updateCertificate } from '../../store/certificate/certificateActions'
 import { configureApplicationStore } from '../../store/configureApplicationStore'
 import { setDiagnosisListValue, updateFMBDiagnosisCodeInfo } from '../../store/fmb/fmbActions'
 import { fmbMiddleware } from '../../store/fmb/fmbMiddleware'
 import { updateDynamicLinks } from '../../store/utils/utilsActions'
-import type { ValueDiagnosisList } from '../../types'
-import { CertificateDataValueType } from '../../types'
+import type { Certificate, ValueDiagnosisList } from '../../types'
+import { CertificateDataValueType, ResourceLinkType } from '../../types'
+import { flushPromises } from '../../utils/flushPromises'
 import FMBPanel from './FMBPanel'
 import bookIllustration from './illustration-book.svg'
 
@@ -230,5 +236,61 @@ describe('FMBPanel', () => {
     testStore.dispatch(updateFMBDiagnosisCodeInfo(fmbDiagnosisCodeInfoResult))
     renderDefaultComponent()
     await expect(screen.getByLabelText(/Description for A01/i)).not.toBeChecked()
+  })
+})
+
+describe('FMBPanel initialisation', () => {
+  let fakeAxios: MockAdapter
+
+  const getCertificateWithFMB = (id: string): Certificate =>
+    fakeCertificate({
+      metadata: { id },
+      links: [{ type: ResourceLinkType.FMB, enabled: true }],
+      data: {
+        ...fakeDiagnosesElement({
+          id: '6',
+          value: { list: [{ id: '1', code: 'F430', description: 'Akut stressreaktion', terminology: 'ICD_10_SE' }] },
+        }),
+        ...fakeCheckboxDateRangeList({
+          id: '32',
+          value: { list: [{ id: 'HELT_NEDSATT', from: '2026-09-24', to: '2026-12-18' }] },
+        }),
+      },
+    })
+
+  const renderPanel = () => (
+    <Provider store={testStore}>
+      <MemoryRouter>
+        <FMBPanel />
+      </MemoryRouter>
+    </Provider>
+  )
+
+  beforeEach(() => {
+    fakeAxios = new MockAdapter(axios)
+    fakeAxios.onGet(/\/api\/fmb\/.*/).reply(200, getFMBDiagnosisCodeInfoResult('F430', 0))
+    fakeAxios.onPost('/api/fmb/validateSickLeavePeriod').reply(200, { message: 'warning' })
+    testStore = configureApplicationStore([apiMiddleware, fmbMiddleware])
+  })
+
+  afterEach(() => {
+    fakeAxios.restore()
+  })
+
+  it('validates the sick leave period once per certificate, not on every render', async () => {
+    testStore.dispatch(updateCertificate(getCertificateWithFMB('draft-1')))
+    const { rerender } = render(renderPanel())
+    await act(() => flushPromises())
+    rerender(renderPanel())
+    await act(() => flushPromises())
+
+    expect(fakeAxios.history.post).toHaveLength(1)
+
+    act(() => {
+      testStore.dispatch(updateCertificate(getCertificateWithFMB('draft-2')))
+    })
+    await act(() => flushPromises())
+
+    expect(fakeAxios.history.post).toHaveLength(2)
   })
 })

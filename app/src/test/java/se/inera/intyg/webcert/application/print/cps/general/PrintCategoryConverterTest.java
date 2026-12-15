@@ -19,6 +19,7 @@
 package se.inera.intyg.webcert.application.print.cps.general;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static se.inera.intyg.webcert.application.print.cps.PrintConstants.NOT_ANSWERED;
@@ -212,7 +213,76 @@ class PrintCategoryConverterTest {
 
     assertEquals(
         List.of(
-            printCategory(CATEGORY_ID, "Kategoritext", printQuestion(QUESTION_ID, "Frågetext"))),
+            printCategory(
+                CATEGORY_ID,
+                "Kategoritext",
+                new PrintQuestion(QUESTION_ID, "Frågerubrik", "Frågetext", UNANSWERED, List.of()))),
+        PrintCategoryConverter.convert(certificate));
+  }
+
+  // LISJP's and AG7804's questions 17, 19, 20 and 35 set a header on a text area or an ICF config.
+  static Stream<Arguments> configsWithAHeader() {
+    return Stream.of(
+        Arguments.of(
+            CertificateDataConfigTextArea.builder()
+                .text("Ange vad syftet är")
+                .header("Pågående medicinska behandlingar/åtgärder.")
+                .build(),
+            "Pågående medicinska behandlingar/åtgärder.",
+            "Ange vad syftet är"),
+        Arguments.of(
+            CertificateDataConfigIcf.builder()
+                .text("Beskriv undersökningsfynd")
+                .header("Funktionsnedsättning")
+                .build(),
+            "Funktionsnedsättning",
+            "Beskriv undersökningsfynd"));
+  }
+
+  @ParameterizedTest
+  @MethodSource("configsWithAHeader")
+  void shallSendAQuestionsHeaderWhateverItsConfigType(
+      CertificateDataConfig config, String expectedHeader, String expectedName) {
+    assertEquals(
+        new PrintQuestion(QUESTION_ID, expectedHeader, expectedName, UNANSWERED, List.of()),
+        printedQuestion(config, null));
+  }
+
+  @ParameterizedTest
+  @NullAndEmptySource
+  @ValueSource(strings = "  ")
+  void shallSendNoHeaderWhenTheConfigsHeaderIsBlank(String header) {
+    final var config = CertificateDataConfigTextArea.builder().text("Fråga").header(header).build();
+
+    assertNull(printedQuestion(config, null).header());
+  }
+
+  @Test
+  void shallKeepASubquestionsHeaderOnTheSubquestion() {
+    final var certificate =
+        certificate(
+            category(CATEGORY_ID, 0, "Kategori"),
+            textField("19", CATEGORY_ID, 1, "Förälder"),
+            element(
+                "19.1",
+                "19",
+                2,
+                CertificateDataConfigTextArea.builder()
+                    .text("Underfråga")
+                    .header("Underrubrik")
+                    .build(),
+                null));
+
+    assertEquals(
+        List.of(
+            printCategory(
+                CATEGORY_ID,
+                "Kategori",
+                printQuestion(
+                    "19",
+                    "Förälder",
+                    new PrintQuestion(
+                        "19.1", "Underrubrik", "Underfråga", UNANSWERED, List.of())))),
         PrintCategoryConverter.convert(certificate));
   }
 
@@ -552,10 +622,12 @@ class PrintCategoryConverterTest {
                 "Kategori",
                 new PrintQuestion(
                     "rubrik",
+                    null,
                     "Rubrik",
                     new Text(""),
                     List.of(
-                        new PrintQuestion("vy", "Vy", new Text("Under rubriken"), List.of()))))),
+                        new PrintQuestion(
+                            "vy", null, "Vy", new Text("Under rubriken"), List.of()))))),
         PrintCategoryConverter.convert(certificate));
   }
 
@@ -579,15 +651,16 @@ class PrintCategoryConverterTest {
             printCategory(
                 CATEGORY_ID,
                 "Kategori",
-                new PrintQuestion("fore", "Vy", new Text("Före meddelandet"), List.of()),
+                new PrintQuestion("fore", null, "Vy", new Text("Före meddelandet"), List.of()),
                 new PrintQuestion(
                     "meddelande",
+                    null,
                     "Synskärpa",
                     new PrintValue.Message(MESSAGE_CONTENT, PrintValue.MessageLevel.OBSERVE),
                     List.of(
                         new PrintQuestion(
-                            "under", "Vy", new Text("Under meddelandet"), List.of()))),
-                new PrintQuestion("efter", "Vy", new Text("Efter meddelandet"), List.of()))),
+                            "under", null, "Vy", new Text("Under meddelandet"), List.of()))),
+                new PrintQuestion("efter", null, "Vy", new Text("Efter meddelandet"), List.of()))),
         PrintCategoryConverter.convert(certificate));
   }
 
@@ -611,6 +684,7 @@ class PrintCategoryConverterTest {
                 new PrintQuestion(
                     "meddelande",
                     null,
+                    null,
                     new PrintValue.Message(MESSAGE_CONTENT, PrintValue.MessageLevel.INFO),
                     List.of()))),
         PrintCategoryConverter.convert(certificate));
@@ -621,6 +695,7 @@ class PrintCategoryConverterTest {
         List.of(
             new PrintQuestion(
                 "meddelande",
+                null,
                 null,
                 new PrintValue.Message(MESSAGE_CONTENT, PrintValue.MessageLevel.INFO),
                 List.of()));
@@ -714,7 +789,7 @@ class PrintCategoryConverterTest {
   }
 
   @Test
-  void shallPrintCheckboxMultipleDatesInValueOrderThenUnansweredInConfigOrder() {
+  void shallPrintCheckboxMultipleDatesInConfigOrder() {
     final var value =
         dateList(
             dateValue("C", LocalDate.of(2024, Month.MARCH, 5)),
@@ -723,9 +798,23 @@ class PrintCategoryConverterTest {
     assertEquals(
         new LabeledList(
             List.of(
-                new LabeledText("Etikett C", "2024-03-05"),
                 new LabeledText("Etikett A", "2024-01-02"),
                 new LabeledText("Etikett B", NOT_ANSWERED),
+                new LabeledText("Etikett C", "2024-03-05"),
+                new LabeledText("Etikett D", NOT_ANSWERED))),
+        printedValue(checkboxMultipleDateConfig(), value));
+  }
+
+  @Test
+  void shallPrintCheckedCheckboxDateWithoutDateAsNullText() {
+    final var value = dateList(dateValue("B", null));
+
+    assertEquals(
+        new LabeledList(
+            List.of(
+                new LabeledText("Etikett A", NOT_ANSWERED),
+                new LabeledText("Etikett B", null),
+                new LabeledText("Etikett C", NOT_ANSWERED),
                 new LabeledText("Etikett D", NOT_ANSWERED))),
         printedValue(checkboxMultipleDateConfig(), value));
   }
@@ -827,21 +916,31 @@ class PrintCategoryConverterTest {
   }
 
   @Test
-  void shallPrintSickLeavePeriodsAsTableInValueOrder() {
+  void shallPrintSickLeavePeriodsAsTableInConfigOrder() {
     final var value =
         sickLeavePeriods(
+            sickLeavePeriod(
+                "TRE_FJARDEDEL",
+                LocalDate.of(2024, Month.JANUARY, 2),
+                LocalDate.of(2024, Month.JANUARY, 31)),
             sickLeavePeriod(
                 "HELT_NEDSATT",
                 LocalDate.of(2024, Month.MARCH, 5),
                 LocalDate.of(2024, Month.APRIL, 30)),
-            sickLeavePeriod("EN_FJARDEDEL", LocalDate.of(2024, Month.MAY, 1), null));
+            sickLeavePeriod("EN_FJARDEDEL", LocalDate.of(2024, Month.MAY, 1), null),
+            sickLeavePeriod(
+                "HALFTEN",
+                LocalDate.of(2024, Month.FEBRUARY, 1),
+                LocalDate.of(2024, Month.MARCH, 4)));
 
     assertEquals(
         new Table(
             List.of("Nedsättningsgrad", "Från och med", "Till och med"),
             List.of(
-                List.of("100 procent", "2024-03-05", "2024-04-30"),
-                List.of("25 procent", "2024-05-01", ""))),
+                List.of("25 procent", "2024-05-01", ""),
+                List.of("50 procent", "2024-02-01", "2024-03-04"),
+                List.of("75 procent", "2024-01-02", "2024-01-31"),
+                List.of("100 procent", "2024-03-05", "2024-04-30"))),
         printedValue(sickLeaveConfig(), value));
   }
 
@@ -923,11 +1022,12 @@ class PrintCategoryConverterTest {
                 "Kategori",
                 new PrintQuestion(
                     PROGNOSIS_ID,
+                    null,
                     "Prognos",
                     new Text(PROGNOSIS_AFTER_DAYS),
                     List.of(
                         new PrintQuestion(
-                            TIME_PERIOD_ID, null, new Text("60 dagar"), List.of()))))),
+                            TIME_PERIOD_ID, null, null, new Text("60 dagar"), List.of()))))),
         PrintCategoryConverter.convert(certificate));
   }
 
@@ -955,6 +1055,7 @@ class PrintCategoryConverterTest {
                 "Kategori",
                 new PrintQuestion(
                     PROGNOSIS_ID,
+                    null,
                     "Prognos",
                     new Text(PROGNOSIS_LIKELY),
                     List.of(printQuestion("39.2", "Syskonfråga"))))),
@@ -1103,19 +1204,25 @@ class PrintCategoryConverterTest {
                 "Kategori",
                 new PrintQuestion(
                     "4",
+                    null,
                     "Diagnos",
                     new Text("Ersatt"),
                     List.of(
-                        new PrintQuestion("4.1", "Underfråga", new Text("Svaret"), List.of()))))),
+                        new PrintQuestion(
+                            "4.1", null, "Underfråga", new Text("Svaret"), List.of()))))),
         PrintCategoryConverter.convert(certificate, Map.of("4", "Ersatt")));
   }
 
   private static PrintValue printedValue(CertificateDataConfig config, CertificateDataValue value) {
+    return printedQuestion(config, value).value();
+  }
+
+  private static PrintQuestion printedQuestion(
+      CertificateDataConfig config, CertificateDataValue value) {
     return PrintCategoryConverter.convert(certificateWithQuestion(config, value))
         .getFirst()
         .questions()
-        .getFirst()
-        .value();
+        .getFirst();
   }
 
   private static Certificate certificateWithQuestion(
@@ -1175,7 +1282,7 @@ class PrintCategoryConverterTest {
 
   private static PrintQuestion printQuestion(
       String id, String name, PrintQuestion... subquestions) {
-    return new PrintQuestion(id, name, UNANSWERED, List.of(subquestions));
+    return new PrintQuestion(id, null, name, UNANSWERED, List.of(subquestions));
   }
 
   private static CertificateDataValueBoolean booleanValue(Boolean selected) {

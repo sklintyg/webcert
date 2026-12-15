@@ -13,10 +13,8 @@
 # The FK7804 draft, the empty one: the form's text areas and working-hours input with no label (the
 # FK7804 fields of intyg-test-axe's "Utkast" row, evidence.md § 7.1). Waits for: a label tied to
 # each field.
-/certificate/{fk7804 draft} | label | [data-testid=textarea-19]
 /certificate/{fk7804 draft} | label | [data-testid=textarea-25]
 /certificate/{fk7804 draft} | label | [data-testid=textarea-37]
-/certificate/{fk7804 draft} | label | [data-testid=textarea-44]
 /certificate/{fk7804 draft} | label | [data-testid=workingHours]
 /certificate/{fk7804 draft} | label | [name=17.1]
 /certificate/{fk7804 draft} | label | [name=35.1]

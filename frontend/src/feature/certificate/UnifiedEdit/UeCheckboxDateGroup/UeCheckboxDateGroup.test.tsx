@@ -1,6 +1,7 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { queryAllByAttribute, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { format } from 'date-fns'
+import { DetachedWindowAPI } from 'happy-dom'
 import { Provider } from 'react-redux'
 import { vi } from 'vitest'
 import { fakeCertificate, fakeCertificateConfig, fakeCertificateValue, fakeCheckboxMultipleDate } from '../../../../faker'
@@ -273,6 +274,50 @@ describe('CheckboxDateGroup component', () => {
     store.dispatch(hideValidationErrors())
     renderComponent(false)
     expect(screen.queryByText(VALIDATION_ERROR)).not.toBeInTheDocument()
+  })
+
+  describe('layout of the date fields', () => {
+    let appStyles: HTMLStyleElement | undefined
+
+    // The window width the CSS media queries see: happy-dom's viewport, which a stubbed innerWidth does not reach.
+    const setViewportWidth = (width: number) => {
+      if (!('happyDOM' in window) || !(window.happyDOM instanceof DetachedWindowAPI)) throw new Error('Not run in happy-dom')
+      window.happyDOM.setViewport({ width })
+    }
+
+    const checkboxWrappers = () => queryAllByAttribute('class', document.body, (classes) => classes.split(' ').includes('ids-checkbox'))
+
+    beforeEach(() => {
+      // Tailwind's flex-1, which happy-dom does not load, important as all of Tailwind's utilities are in this app.
+      appStyles = document.createElement('style')
+      appStyles.textContent = '.flex-1 { flex: 1 1 0% !important; }'
+      document.head.append(appStyles)
+    })
+
+    afterEach(() => {
+      appStyles?.remove()
+      setViewportWidth(1024) // happy-dom's default
+    })
+
+    it('makes every checkbox fill its row at 1279 px', () => {
+      setViewportWidth(1279)
+      renderComponent(false)
+
+      expect(checkboxWrappers()).toHaveLength(DATE_CHECKBOXES.length)
+      for (const checkbox of checkboxWrappers()) {
+        expect(checkbox).toHaveStyle({ flexBasis: '100%' })
+      }
+    })
+
+    it('lets every checkbox share its row with the date field at 1280 px', () => {
+      setViewportWidth(1280)
+      renderComponent(false)
+
+      expect(checkboxWrappers()).toHaveLength(DATE_CHECKBOXES.length)
+      for (const checkbox of checkboxWrappers()) {
+        expect(checkbox).toHaveStyle({ flexBasis: '0%' })
+      }
+    })
   })
 
   describe('dispatching updated values', () => {

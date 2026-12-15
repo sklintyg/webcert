@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import se.inera.intyg.common.lisjp.model.internal.Sjukskrivning.SjukskrivningsGrad;
 import se.inera.intyg.common.support.facade.model.value.CertificateDataValueDateRange;
 import se.inera.intyg.schemas.contract.Personnummer;
 import se.inera.intyg.webcert.application.fmb.dto.Icd10KoderRequest;
@@ -42,9 +41,9 @@ public class ValidateSickLeavePeriodFacadeServiceImpl
 
   @Override
   public String validateSickLeavePeriod(ValidateSickLeavePeriodRequestDTO request) {
+    final var periods = getPeriods(request);
     final var sickLeaveTimeRequest = new MaximalSjukskrivningstidRequest();
     final var codesRequest = getIcd10CodesRequest(request);
-    final var periods = getPeriods(request);
     final var totalDays = getTotalDays(request);
 
     sickLeaveTimeRequest.setIcd10Koder(codesRequest);
@@ -71,21 +70,20 @@ public class ValidateSickLeavePeriodFacadeServiceImpl
     return totalDays;
   }
 
+  /**
+   * The periods to send FMB.
+   *
+   * @throws IllegalArgumentException if a period's degree id is missing or unknown
+   */
   private List<Period> getPeriods(ValidateSickLeavePeriodRequestDTO request) {
     final List<Period> periods = new ArrayList<>();
-    request
-        .getDateRangeList()
-        .getList()
-        .forEach(
-            (dateRange) -> {
-              final var period = new Period();
-              period.setFrom(dateRange.getFrom());
-              period.setTom(dateRange.getTo());
-              final var sjukskrivningsgrad = SjukskrivningsGrad.fromId(dateRange.getId());
-              period.setNedsattning(
-                  Integer.parseInt(sjukskrivningsgrad.getLabel().replace("%", "")));
-              periods.add(period);
-            });
+    for (final var dateRange : request.getDateRangeList().getList()) {
+      final var period = new Period();
+      period.setFrom(dateRange.getFrom());
+      period.setTom(dateRange.getTo());
+      period.setNedsattning(SjukskrivningsGrad.fromId(dateRange.getId()).getNedsattning());
+      periods.add(period);
+    }
     return periods;
   }
 

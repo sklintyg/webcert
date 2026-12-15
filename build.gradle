@@ -6,7 +6,7 @@ plugins {
 }
 
 ext {
-    commonVersion = '4.5.0.4'
+    commonVersion = '4.5.0.6'
     refDataVersion = '2.0.22'
 
     intygClinicalprocessSchemasVersion = "1.0.24.2"

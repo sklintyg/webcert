@@ -13,7 +13,7 @@ const Wrapper = styled.p`
 const CharacterCounter = (props: Props) => {
   const { limit, value } = props
 
-  if (!limit || limit <= 35 || limit > 1000) {
+  if (!limit || limit <= 35 || limit > 2000) {
     return null
   }
 

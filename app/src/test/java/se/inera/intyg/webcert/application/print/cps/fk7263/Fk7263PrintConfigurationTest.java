@@ -35,6 +35,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.boot.convert.ApplicationConversionService;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import se.inera.intyg.common.fk7263.model.internal.Fk7263Utlatande;
 import se.inera.intyg.common.fk7263.support.Fk7263EntryPoint;
 import se.inera.intyg.common.support.facade.model.Certificate;
 import se.inera.intyg.common.support.facade.model.Patient;
@@ -44,11 +45,15 @@ import se.inera.intyg.common.support.facade.model.metadata.CertificateMetadata;
 import se.inera.intyg.common.support.facade.model.metadata.Unit;
 import se.inera.intyg.common.support.model.UtkastStatus;
 import se.inera.intyg.common.support.model.common.internal.GrundData;
+import se.inera.intyg.common.support.model.common.internal.HoSPersonal;
 import se.inera.intyg.common.support.model.common.internal.Utlatande;
+import se.inera.intyg.common.support.model.common.internal.Vardenhet;
 import se.inera.intyg.common.support.modules.registry.IntygModuleRegistry;
 import se.inera.intyg.common.support.modules.support.ApplicationOrigin;
 import se.inera.intyg.common.support.modules.support.api.ModuleApi;
 import se.inera.intyg.common.support.modules.support.facade.TypeAheadProvider;
+import se.inera.intyg.common.util.integration.json.CustomObjectMapper;
+import se.inera.intyg.schemas.contract.Personnummer;
 import se.inera.intyg.webcert.application.config.dynamiclink.service.DynamicLinkService;
 import se.inera.intyg.webcert.application.print.api.PrintRequest;
 import se.inera.intyg.webcert.application.print.cps.CertificateModelReader;
@@ -60,9 +65,10 @@ class Fk7263PrintConfigurationTest {
 
   private static final String V1_0_KEY = "certificateprintservice.fk7263.v1_0.active.from";
   private static final LocalDateTime ACTIVE_FROM = LocalDateTime.of(2026, Month.FEBRUARY, 1, 0, 0);
-  private static final String JSON_MODEL = "{\"id\":\"certificate-id\"}";
+  private static final String JSON_MODEL = jsonModel();
 
   private final IntygModuleRegistry moduleRegistry = mock(IntygModuleRegistry.class);
+  private final ModuleApi moduleApi = mock(ModuleApi.class);
   private final TypeAheadProvider typeAheadProvider = mock(TypeAheadProvider.class);
   private final CertificateModelReader reader = mock(CertificateModelReader.class);
   private final CpsIntegration cpsIntegration = mock(CpsIntegration.class);
@@ -123,6 +129,26 @@ class Fk7263PrintConfigurationTest {
   }
 
   @Test
+  void shallReadTheModelWithItsFieldsFolded() {
+    runner
+        .withPropertyValues(V1_0_KEY + "=2026-02-01T00:00:00")
+        .run(
+            context -> {
+              final var request = givenFk7263CertificateWhoseModuleHasNoTexts();
+
+              context.getBean("fk7263V10Print", CpsCertificatePrint.class).print(request);
+
+              final var json = ArgumentCaptor.forClass(String.class);
+              verify(moduleApi)
+                  .getCertificateFromJson(json.capture(), eq(typeAheadProvider), any());
+              final var read =
+                  new CustomObjectMapper().readValue(json.getValue(), Fk7263Utlatande.class);
+              assertThat(read.getKommentar()).isEqualTo("4b: Annan referens. Övrigt");
+              assertThat(read.getAnnanReferensBeskrivning()).isNull();
+            });
+  }
+
+  @Test
   void shallFailToStartWithoutTheActivationProperty() {
     runner.run(
         context -> {
@@ -144,16 +170,33 @@ class Fk7263PrintConfigurationTest {
             UtkastStatus.SIGNED,
             false,
             List.of());
-    final var moduleApi = mock(ModuleApi.class);
     when(moduleRegistry.getModuleApi("fk7263", "1.0")).thenReturn(moduleApi);
-    when(moduleApi.getCertificateFromJson(eq(JSON_MODEL), eq(typeAheadProvider), any()))
+    when(moduleApi.getCertificateFromJson(any(), eq(typeAheadProvider), any()))
         .thenReturn(certificate());
     when(moduleApi.getTextProvider(any(), any()))
         .thenThrow(new UnsupportedOperationException("fk7263 has no texts"));
     final var utlatande = mock(Utlatande.class);
     when(utlatande.getGrundData()).thenReturn(new GrundData());
-    when(reader.read(request, Utlatande.class)).thenReturn(utlatande);
+    when(reader.read(any(), eq(Utlatande.class))).thenReturn(utlatande);
     return request;
+  }
+
+  /** An FK7263 with a 4b description, which the print folds into field 13. */
+  private static String jsonModel() {
+    final var issuer = new HoSPersonal();
+    issuer.setPersonId("issuer-id");
+    issuer.setVardenhet(new Vardenhet());
+    final var patient = new se.inera.intyg.common.support.model.common.internal.Patient();
+    patient.setPersonId(Personnummer.createPersonnummer("19121212-1212").orElseThrow());
+    final var grundData = new GrundData();
+    grundData.setSkapadAv(issuer);
+    grundData.setPatient(patient);
+    final var utlatande = new Fk7263Utlatande();
+    utlatande.setId("certificate-id");
+    utlatande.setGrundData(grundData);
+    utlatande.setAnnanReferensBeskrivning("Annan referens");
+    utlatande.setKommentar("Övrigt");
+    return new CustomObjectMapper().writeValueAsString(utlatande);
   }
 
   private static Certificate certificate() {

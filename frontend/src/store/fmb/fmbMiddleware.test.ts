@@ -1,7 +1,13 @@
 import type { EnhancedStore } from '@reduxjs/toolkit'
 import axios from 'axios'
 import MockAdapter from 'axios-mock-adapter'
-import { fakeCertificateConfig, fakeCertificateValue, fakeCheckboxDateRangeList, fakeDiagnosesElement } from '../../faker'
+import {
+  fakeCategoryElement,
+  fakeCertificateConfig,
+  fakeCertificateValue,
+  fakeCheckboxDateRangeList,
+  fakeDiagnosesElement,
+} from '../../faker'
 import type {
   Certificate,
   CertificateDataElement,
@@ -197,6 +203,24 @@ const getCertificate = (codes: FMBDiagnoseRequest[], fmbActive?: boolean): Certi
   } as CertificateMetadata,
 })
 
+// The shape of the FK7804 and LTS drafts the backend sends: the questions have integer-like ids (diagnoses '6', the sick leave
+// periods '32'), which iterate first and in numeric order, and the categories ('KAT_1' …) come after them with no value.
+const getDraft = (id: string, diagnosisCodes: string[], periods: { from: string; to: string }[]): Certificate => ({
+  links: [{ type: ResourceLinkType.FMB, enabled: true, name: 'FMB', description: 'FMB' }],
+  data: {
+    ...fakeCategoryElement({ id: 'KAT_1' }),
+    ...fakeDiagnosesElement({
+      id: '6',
+      value: { list: diagnosisCodes.map((code, i) => ({ id: String(i + 1), code, description: code, terminology: 'ICD_10_SE' })) },
+    }),
+    ...fakeCheckboxDateRangeList({
+      id: '32',
+      value: { list: periods.map((period) => ({ id: 'HELT_NEDSATT', ...period })) },
+    }),
+  },
+  metadata: { id, patient: { personId: { type: 'type', id: '191212121212' } } as Patient } as CertificateMetadata,
+})
+
 describe('Test FMB middleware', () => {
   let fakeAxios: MockAdapter
   let testStore: EnhancedStore
@@ -309,9 +333,10 @@ describe('Test FMB middleware', () => {
       const response = { message: 'warning message' }
       fakeAxios.onPost('/api/fmb/validateSickLeavePeriod').reply(200, response)
 
+      testStore.dispatch(updateCertificate(getCertificate([fmbDiagnosisRequest], true)))
+      testStore.dispatch(updateFMBPanelActive(true))
       testStore.dispatch(setPatientId('191212121212'))
       testStore.dispatch(setSickLeavePeriodValue(getDateRangeListValue()))
-      testStore.dispatch(updateCertificate(getCertificate([fmbDiagnosisRequest], true)))
       testStore.dispatch(updateCertificateDataElement(getDiagnosesElement([fmbDiagnosisRequest])))
 
       await flushPromises()
@@ -322,6 +347,8 @@ describe('Test FMB middleware', () => {
     it('shall not show sick leave period warning sick leave period is not valid', async () => {
       const fmbDiagnosisRequest = getFMBDiagnoseRequest('F500', 0)
 
+      testStore.dispatch(updateCertificate(getCertificate([fmbDiagnosisRequest], true)))
+      testStore.dispatch(updateFMBPanelActive(true))
       testStore.dispatch(setPatientId('191212121212'))
       testStore.dispatch(
         setSickLeavePeriodValue(
@@ -336,7 +363,6 @@ describe('Test FMB middleware', () => {
           })
         )
       )
-      testStore.dispatch(updateCertificate(getCertificate([fmbDiagnosisRequest], true)))
       testStore.dispatch(updateCertificateDataElement(getDiagnosesElement([fmbDiagnosisRequest])))
 
       await flushPromises()
@@ -357,9 +383,10 @@ describe('Test FMB middleware', () => {
       const fmbDiagnosisRequest = getFMBDiagnoseRequest('F500', 0)
       fakeAxios.onPost('/api/fmb/validateSickLeavePeriod').reply(200, { message: 'warning message' })
 
+      testStore.dispatch(updateCertificate(getCertificate([fmbDiagnosisRequest], true)))
+      testStore.dispatch(updateFMBPanelActive(true))
       testStore.dispatch(setPatientId('191212121212'))
       testStore.dispatch(setSickLeavePeriodValue(value))
-      testStore.dispatch(updateCertificate(getCertificate([fmbDiagnosisRequest], true)))
       testStore.dispatch(updateCertificateDataElement(getDiagnosesElement([fmbDiagnosisRequest])))
 
       await flushPromises()
@@ -371,9 +398,10 @@ describe('Test FMB middleware', () => {
       const response = { message: 'warning message' }
       fakeAxios.onPost('/api/fmb/validateSickLeavePeriod').reply(200, response)
 
+      testStore.dispatch(updateCertificate(getCertificate([fmbDiagnosisRequest], true)))
+      testStore.dispatch(updateFMBPanelActive(true))
       testStore.dispatch(setPatientId('191212121212'))
       testStore.dispatch(setDiagnosisListValue(getDiagnosisListValue()))
-      testStore.dispatch(updateCertificate(getCertificate([fmbDiagnosisRequest], true)))
       testStore.dispatch(updateCertificateDataElement(getDateRangeListElement()))
 
       await flushPromises()
@@ -500,6 +528,125 @@ describe('Test FMB middleware', () => {
       await flushPromises()
       expect(testStore.getState().ui.uiFMB.fmbDiagnosisCodeInfo.length).toEqual(0)
       expect(fakeAxios.history.get.length).toBe(0)
+    })
+  })
+
+  describe('Handle InitializeFMBPanel', () => {
+    const warning = 'längre än FMBs rekommendation för F430'
+
+    beforeEach(() => {
+      fakeAxios.onGet(/\/api\/fmb\/.*/).reply(200, getResponseWithFMB('F430'))
+      fakeAxios.onPost('/api/fmb/validateSickLeavePeriod').reply(200, { message: warning })
+    })
+
+    it('validates the sick leave period once when categories without a value follow the questions', async () => {
+      testStore.dispatch(updateCertificate(getDraft('draft-1', ['F430'], [{ from: '2026-09-24', to: '2026-12-18' }])))
+      testStore.dispatch(initializeFMBPanel())
+      await flushPromises()
+
+      expect(fakeAxios.history.post).toHaveLength(1)
+      expect(testStore.getState().ui.uiFMB.sickLeavePeriodWarning).toBe(warning)
+    })
+
+    it('clears the previous draft warning when an empty draft with another id is opened', async () => {
+      testStore.dispatch(updateCertificate(getDraft('draft-1', ['F430'], [{ from: '2026-09-24', to: '2026-12-18' }])))
+      testStore.dispatch(initializeFMBPanel())
+      await flushPromises()
+      expect(testStore.getState().ui.uiFMB.sickLeavePeriodWarning).toBe(warning)
+
+      // A disabled FMB link ends the init before any validation, so only the reset on another id can clear the warning.
+      const emptyDraft = getDraft('draft-2', [], [])
+      testStore.dispatch(updateCertificate({ ...emptyDraft, links: [{ ...emptyDraft.links[0], enabled: false }] }))
+      testStore.dispatch(initializeFMBPanel())
+      await flushPromises()
+
+      expect(testStore.getState().ui.uiFMB.sickLeavePeriodWarning).toBe('')
+    })
+
+    it('does not validate the sick leave period when the diagnoses are outside ICD', async () => {
+      // The period ('5') iterates before the diagnoses ('6'), so its value is set before the diagnoses are reached.
+      const certificate: Certificate = {
+        links: [{ type: ResourceLinkType.FMB, enabled: true, name: 'FMB', description: 'FMB' }],
+        data: {
+          ...fakeCheckboxDateRangeList({
+            id: '5',
+            value: { list: [{ id: 'HELT_NEDSATT', from: '2026-09-24', to: '2026-12-18' }] },
+          }),
+          ...fakeDiagnosesElement({
+            id: '6',
+            value: { list: [{ id: '1', code: 'F430', description: 'F430', terminology: 'KSH97-P' }] },
+          }),
+        },
+        metadata: { id: 'draft-1', patient: { personId: { type: 'type', id: '191212121212' } } as Patient } as CertificateMetadata,
+      }
+
+      testStore.dispatch(updateCertificate(certificate))
+      testStore.dispatch(initializeFMBPanel())
+      await flushPromises()
+
+      expect(testStore.getState().ui.uiFMB.sickLeavePeriodValue).not.toBeNull()
+      expect(fakeAxios.history.post).toHaveLength(0)
+    })
+  })
+
+  describe('Handle a period list that hides the sick leave period warning', () => {
+    const warning = 'längre än FMBs rekommendation för F430'
+
+    // The LTS draft: the same shape as getDraft, but its period list asks for no sick leave period warning.
+    const getDraftHidingWarning = (id: string): Certificate => {
+      const draft = getDraft(id, ['F430'], [{ from: '2026-09-24', to: '2026-12-18' }])
+      return {
+        ...draft,
+        data: {
+          ...draft.data,
+          ...fakeCheckboxDateRangeList({
+            id: '32',
+            config: { hideSickLeavePeriodWarning: true },
+            value: { list: [{ id: 'HELT_NEDSATT', from: '2026-09-24', to: '2026-12-18' }] },
+          }),
+        },
+      }
+    }
+
+    beforeEach(() => {
+      fakeAxios.onGet(/\/api\/fmb\/.*/).reply(200, getResponseWithFMB('F430'))
+      fakeAxios.onPost('/api/fmb/validateSickLeavePeriod').reply(200, { message: warning })
+    })
+
+    it('fetches the FMB recommendations but does not validate the sick leave period when the draft is opened', async () => {
+      testStore.dispatch(updateCertificate(getDraftHidingWarning('draft-1')))
+      testStore.dispatch(initializeFMBPanel())
+      await flushPromises()
+
+      expect(testStore.getState().ui.uiFMB.fmbPanelActive).toBe(true)
+      expect(fakeAxios.history.get).toHaveLength(1)
+      expect(fakeAxios.history.post).toHaveLength(0)
+      expect(testStore.getState().ui.uiFMB.sickLeavePeriodWarning).toBe('')
+    })
+
+    it('does not validate the sick leave period when the periods are changed', async () => {
+      const draft = getDraftHidingWarning('draft-1')
+      testStore.dispatch(updateCertificate(draft))
+      testStore.dispatch(initializeFMBPanel())
+      await flushPromises()
+
+      testStore.dispatch(updateCertificateDataElement(draft.data['32']))
+      await flushPromises()
+
+      expect(fakeAxios.history.post).toHaveLength(0)
+    })
+
+    it("clears the previous draft's warning when it is opened", async () => {
+      testStore.dispatch(updateCertificate(getDraft('draft-1', ['F430'], [{ from: '2026-09-24', to: '2026-12-18' }])))
+      testStore.dispatch(initializeFMBPanel())
+      await flushPromises()
+      expect(testStore.getState().ui.uiFMB.sickLeavePeriodWarning).toBe(warning)
+
+      testStore.dispatch(updateCertificate(getDraftHidingWarning('draft-2')))
+      testStore.dispatch(initializeFMBPanel())
+      await flushPromises()
+
+      expect(testStore.getState().ui.uiFMB.sickLeavePeriodWarning).toBe('')
     })
   })
 })

@@ -1,6 +1,7 @@
 import { isEqual } from 'lodash-es'
 import { useEffect, useState } from 'react'
 import PanelHeader from '../../feature/certificate/CertificateSidePanel/PanelHeader'
+import { getCertificate } from '../../store/certificate/certificateSelectors'
 import { initializeFMBPanel } from '../../store/fmb/fmbActions'
 import { getDiagnosisListValue, getFMBDiagnosisCodes } from '../../store/fmb/fmbSelectors'
 import { useAppDispatch, useAppSelector } from '../../store/store'
@@ -17,6 +18,7 @@ import bookIllustration from './illustration-book.svg'
  */
 const FMBPanel = () => {
   const dispatch = useAppDispatch()
+  const certificateId = useAppSelector((state) => getCertificate(state)?.metadata.id)
   const fmbDiagnosisCodes = useAppSelector(getFMBDiagnosisCodes, isEqual)
   const [selectedDiagnosisCode, setSelectedDiagnosisCode] = useState<FMBDiagnosisCodeInfo>()
   const diagnosisValue = useAppSelector(getDiagnosisListValue, isEqual)
@@ -56,9 +58,10 @@ const FMBPanel = () => {
     selectDefaultDiagnosis()
   }
 
+  // certificateId is not read here: it re-initialises the panel when another certificate is opened, and only then.
   useEffect(() => {
     dispatch(initializeFMBPanel())
-  })
+  }, [dispatch, certificateId])
 
   return !isIcd10Chosen ? (
     <div className="flex grow flex-col items-center gap-5 ids-px-5 ids-py-5">

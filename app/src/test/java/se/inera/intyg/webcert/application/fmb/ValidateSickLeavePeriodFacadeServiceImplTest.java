@@ -18,9 +18,12 @@
  */
 package se.inera.intyg.webcert.application.fmb;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
 import java.time.LocalDate;
@@ -29,6 +32,11 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
@@ -37,7 +45,9 @@ import se.inera.intyg.common.support.facade.model.value.CertificateDataValueDate
 import se.inera.intyg.common.support.facade.model.value.CertificateDataValueDateRangeList;
 import se.inera.intyg.webcert.application.common.exception.WebCertServiceErrorCodeEnum;
 import se.inera.intyg.webcert.application.common.exception.WebCertServiceException;
+import se.inera.intyg.webcert.application.fmb.dto.MaximalSjukskrivningstidRequest;
 import se.inera.intyg.webcert.application.fmb.dto.MaximalSjukskrivningstidResponse;
+import se.inera.intyg.webcert.application.fmb.dto.Period;
 import se.inera.intyg.webcert.application.fmb.dto.ValidateSickLeavePeriodRequestDTO;
 
 @ExtendWith(MockitoExtension.class)
@@ -147,5 +157,105 @@ class ValidateSickLeavePeriodFacadeServiceImplTest {
     assertTrue(
         warning.contains(
             "På grund av ett tekniskt fel kan vi just nu inte räkna ut om patienten överskrider FMB:s rekommenderade sjukskrivningslängd."));
+  }
+
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = {"OKAND"})
+  void shallThrowWithoutCallingFmbIfSickLeaveDegreeIsUnknown(String id) {
+    setDateRanges(dateRange(id));
+
+    final var exception =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> validateSickLeavePeriodFacadeService.validateSickLeavePeriod(request));
+
+    assertTrue(exception.getMessage().contains(String.valueOf(id)));
+    verify(fmbDiagnosInformationService, never()).validateSjukskrivningtidForPatient(any());
+  }
+
+  @Test
+  void shallThrowWithoutCallingFmbIfOneOfSeveralSickLeaveDegreesIsUnknown() {
+    setDateRanges(dateRange("HELT_NEDSATT"), dateRange("OKAND"));
+
+    final var exception =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> validateSickLeavePeriodFacadeService.validateSickLeavePeriod(request));
+
+    assertTrue(exception.getMessage().contains("OKAND"));
+    verify(fmbDiagnosInformationService, never()).validateSjukskrivningtidForPatient(any());
+  }
+
+  @Test
+  void shallSendPartialSickLeaveDegreeToFmbAsFiftyPercent() {
+    final var partial = dateRange("DELVIS_NEDSATT");
+    setDateRanges(partial);
+    final var response = new MaximalSjukskrivningstidResponse();
+    response.setOverskriderRekommenderadSjukskrivningstid(true);
+    response.setTotalSjukskrivningstid(3);
+    final var captor = ArgumentCaptor.forClass(MaximalSjukskrivningstidRequest.class);
+    Mockito.doReturn(response)
+        .when(fmbDiagnosInformationService)
+        .validateSjukskrivningtidForPatient(captor.capture());
+
+    final var warning = validateSickLeavePeriodFacadeService.validateSickLeavePeriod(request);
+
+    verify(fmbDiagnosInformationService).validateSjukskrivningtidForPatient(any());
+    final var periods = captor.getValue().getPeriods();
+    assertEquals(1, periods.size());
+    assertEquals(partial.getFrom(), periods.get(0).getFrom());
+    assertEquals(partial.getTo(), periods.get(0).getTom());
+    assertEquals(50, periods.get(0).getNedsattning());
+    assertTrue(warning.contains("Den föreslagna sjukskrivningsperioden"));
+  }
+
+  @Test
+  void shallSendPartialSickLeaveDegreeAsFiftyPercentBesideKnownDegree() {
+    setDateRanges(dateRange("HELT_NEDSATT"), dateRange(" DELVIS_NEDSATT "));
+    final var response = new MaximalSjukskrivningstidResponse();
+    response.setOverskriderRekommenderadSjukskrivningstid(false);
+    final var captor = ArgumentCaptor.forClass(MaximalSjukskrivningstidRequest.class);
+    Mockito.doReturn(response)
+        .when(fmbDiagnosInformationService)
+        .validateSjukskrivningtidForPatient(captor.capture());
+
+    validateSickLeavePeriodFacadeService.validateSickLeavePeriod(request);
+
+    verify(fmbDiagnosInformationService).validateSjukskrivningtidForPatient(any());
+    assertEquals(
+        List.of(100, 50),
+        captor.getValue().getPeriods().stream().map(Period::getNedsattning).toList());
+  }
+
+  @ParameterizedTest
+  @CsvSource({"HELT_NEDSATT, 100", "TRE_FJARDEDEL, 75", "HALFTEN, 50", "EN_FJARDEDEL, 25"})
+  void shallSendSickLeaveDegreeToFmbAsItsPercentage(String id, int expectedNedsattning) {
+    setDateRanges(dateRange(id));
+    final var response = new MaximalSjukskrivningstidResponse();
+    response.setOverskriderRekommenderadSjukskrivningstid(false);
+    final var captor = ArgumentCaptor.forClass(MaximalSjukskrivningstidRequest.class);
+    Mockito.doReturn(response)
+        .when(fmbDiagnosInformationService)
+        .validateSjukskrivningtidForPatient(captor.capture());
+
+    validateSickLeavePeriodFacadeService.validateSickLeavePeriod(request);
+
+    assertEquals(
+        List.of(expectedNedsattning),
+        captor.getValue().getPeriods().stream().map(Period::getNedsattning).toList());
+  }
+
+  private static CertificateDataValueDateRange dateRange(String id) {
+    return CertificateDataValueDateRange.builder()
+        .from(LocalDate.now())
+        .to(LocalDate.now().plusDays(2))
+        .id(id)
+        .build();
+  }
+
+  private void setDateRanges(CertificateDataValueDateRange... dateRanges) {
+    request.setDateRangeList(
+        CertificateDataValueDateRangeList.builder().list(List.of(dateRanges)).build());
   }
 }

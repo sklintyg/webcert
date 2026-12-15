@@ -71,6 +71,18 @@ describe('TextArea', () => {
     expect(theTextArea()).not.toHaveAttribute('aria-invalid')
   })
 
+  it("labels the textarea with IDS's label when label is set", () => {
+    render(<TextArea name="svar" label="Beskriv" />)
+    const textarea = screen.getByRole('textbox', { name: 'Beskriv' })
+    expect(screen.getByText('Beskriv')).toHaveClass('ids-label')
+    expect(wrapperWithClass('ids-textarea')).toContainElement(textarea)
+  })
+
+  it('labels a textarea that has no name', () => {
+    render(<TextArea label="Beskriv" />)
+    expect(screen.getByRole('textbox', { name: 'Beskriv' })).toBeInTheDocument()
+  })
+
   it('renders the character counter inside the IDS textarea wrapper', () => {
     renderTextArea({ maxLength: 100, value: 'Hej' })
     expect(wrapperWithClass('ids-textarea')).toContainElement(screen.getByText('3 av 100 tecken'))

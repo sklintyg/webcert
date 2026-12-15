@@ -32,8 +32,8 @@ const renderComponent = () => {
 // The IDS spacing token the block's margin uses, as the IDS stylesheet defines it; the test loads no stylesheet.
 const idsSpacing: CSSProperties & Record<'--ids-20', string> = { '--ids-20': '1.25rem' }
 
-// Renders each question as a unit of its own, in order, and returns the first unit's block.
-const renderBlock = (...questionIds: string[]) => {
+// Renders each question as a unit of its own, in order, and returns the units' blocks.
+const renderBlocks = (...questionIds: string[]) => {
   testStore.dispatch(
     updateCertificate(
       fakeCertificate({
@@ -55,7 +55,7 @@ const renderBlock = (...questionIds: string[]) => {
     </Provider>
   )
   // eslint-disable-next-line testing-library/no-node-access -- the block that spaces a question from the one above has no role
-  return screen.getByTestId('category').firstElementChild
+  return Array.from(screen.getByTestId('category').children)
 }
 
 const createComplement = ({ questionId = '', message = '' }): Complement => ({
@@ -126,11 +126,18 @@ describe('QuestionWithSubQuestions', () => {
   })
 
   it('keeps a cause-of-death question at the common gap', () => {
-    expect(renderBlock('9.1')).not.toHaveStyle({ marginTop: '20px' })
+    const [lone] = renderBlocks('9.1')
+    expect(lone).not.toHaveStyle({ marginTop: '20px' })
   })
 
   it('spaces a question unit 20 px from the next', () => {
-    expect(renderBlock('9.1', '10.1')).toHaveStyle({ marginBottom: '20px' })
+    const [, second] = renderBlocks('9.1', '10.1')
+    expect(second).toHaveStyle({ marginTop: '20px' })
+  })
+
+  it('leaves no gap under a question unit', () => {
+    const [first] = renderBlocks('9.1', '10.1')
+    expect(first).not.toHaveStyle({ marginBottom: '20px' })
   })
 
   it('Should return null if parentQuestion is false or not visible', () => {
